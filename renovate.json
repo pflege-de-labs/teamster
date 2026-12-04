@@ -153,21 +153,21 @@
       "automerge": false
     },
     {
-      "description": "A templ bump changes the generated *_templ.go, and the hosted app cannot run `make generate` (postUpgradeTasks need a self-hosted Renovate), so it gets its own pull request that waits for a person. Once the self-hosted Renovate covers this org, replace this with a postUpgradeTasks running make generate.",
-      "matchManagers": [
-        "gomod"
+      "description": "templ, Tailwind and sqlc write committed output, so their bumps regenerate it on the branch before CI's generated-output check sees it (ADR 0112).",
+      "matchDepNames": [
+        "github.com/a-h/templ",
+        "tailwindlabs/tailwindcss",
+        "sqlc-dev/sqlc"
       ],
-      "matchPackageNames": [
-        "github.com/a-h/templ"
-      ],
-      "groupName": "templ",
-      "automerge": false,
-      "prBodyNotes": [
-        "Run `make generate` on this branch, commit and push — CI fails with `generated output is stale` until the committed templ output matches this version."
-      ]
+      "postUpgradeTasks": {
+        "commands": [
+          "make generate"
+        ],
+        "executionMode": "branch"
+      }
     },
     {
-      "description": "The Tailwind and sqlc CLIs pinned in the Makefile write committed output: the stylesheet and the sqlc-generated Go. The hosted app cannot run `make generate`, so their bumps wait for a person, like templ's. Once the self-hosted Renovate covers this org, replace this with a postUpgradeTasks running make generate.",
+      "description": "With the output regenerated, CI's generated-output check proves a Tailwind or sqlc bump within a major like any other, so it merges itself.",
       "matchManagers": [
         "custom.regex"
       ],
@@ -175,10 +175,11 @@
         "tailwindlabs/tailwindcss",
         "sqlc-dev/sqlc"
       ],
-      "automerge": false,
-      "prBodyNotes": [
-        "Run `make generate` on this branch, commit and push — CI fails with `generated output is stale` until the committed output matches this version."
-      ]
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "automerge": true
     },
     {
       "description": "A vendor manifest bump only moves the version; the checksum still needs `make vendor-record` by hand, so this never merges itself.",
