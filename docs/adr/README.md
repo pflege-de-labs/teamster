@@ -99,7 +99,7 @@ Architectural decisions are recorded here, one file per decision, in
 | [0082](0082-naming-people-takes-permission.md) | Naming people in a message takes permission | Accepted |
 | [0083](0083-broadcasts-run-in-the-background.md) | A broadcast reaches everyone, in the background | Accepted |
 | [0084](0084-an-alertmanager-notification-is-one-event.md) | An Alertmanager notification is one event | Accepted |
-| [0089](0089-renovate-runs-as-the-hosted-app.md) | Renovate runs as the hosted app | Accepted |
+| [0089](0089-renovate-runs-as-the-hosted-app.md) | Renovate runs as the hosted app | Superseded by [0112](0112-renovate-runs-self-hosted.md) |
 | [0090](0090-ci-and-release-use-shared-workflows.md) | CI and release use the shared labs workflows | Accepted |
 | [0091](0091-sprig-template-functions.md) | Templates get sprig's hermetic functions | Accepted |
 | [0092](0092-identity-brokering-api-v2-with-v1-fallback.md) | Prefer Keycloak's Identity Brokering API V2, fall back to V1 | Accepted |
@@ -122,3 +122,4 @@ Architectural decisions are recorded here, one file per decision, in
 | [0109](0109-principals-with-one-searchable-picker.md) | Name principals with one searchable picker | Accepted |
 | [0110](0110-answer-access-questions-with-the-authorizer.md) | Answer access questions with the authorizer | Accepted |
 | [0111](0111-look-up-principals-past-the-first-page.md) | Look up principals past the first page of users | Accepted |
+| [0112](0112-renovate-runs-self-hosted.md) | Renovate runs self-hosted and regenerates committed output | Accepted |

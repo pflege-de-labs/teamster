@@ -1,6 +1,6 @@
 # 0089. Renovate runs as the hosted app
 
-* Status: Accepted
+* Status: Superseded by [0112](0112-renovate-runs-self-hosted.md)
 * Date: 2026-10-08
 
 ## Context
