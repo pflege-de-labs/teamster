@@ -38,9 +38,8 @@ Teamster uses two separate credentials, and rotating one never touches the other
 
 * **The Graph registration** (`graph.*`) reads. Graph does not let an application post to
   channels, so this one never posts.
-* **The bot registration** (`bot.*`) posts. Every card goes out through it, which is why nothing
-  reaches Teams without the bot, and why the Teams app has to be installed in every team a route
-  posts to.
+* **The bot registration** (`bot.*`) posts. Every card goes out through it. So nothing reaches Teams
+  without the bot, and the Teams app has to be installed in every team a route posts to.
 
 See [Grant the Microsoft Graph permissions](../../guides/graph-permissions/) and
 [Set up the Teams bot](../../guides/teams-bot/).

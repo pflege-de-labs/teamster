@@ -69,8 +69,8 @@ Keine eigenen Flags.
 teamster export [-o FILE] [flags]
 ```
 
-Schreibt die Konfiguration – Vorlagen, Ziele, Routen, Berechtigungen und Standardvorlagen – als
-JSON-Bundle. Der Befehl liest die Datenbank direkt und funktioniert daher auch bei einer
+Schreibt die Konfiguration als JSON-Bundle. Es enthält Vorlagen, Ziele, Routen, Berechtigungen und
+Standardvorlagen. Der Befehl liest die Datenbank direkt und funktioniert daher auch bei einer
 angehaltenen Installation.
 
 | Flag | Umgebungsvariable | Standard | Beschreibung |
@@ -163,8 +163,8 @@ teamster completion zsh  > "${fpath[1]}/_teamster"
 teamster completion fish > ~/.config/fish/completions/teamster.fish
 ```
 
-In bash vervollständigt ein Enum-Flag zum Wert seiner Umgebungsvariablen statt zu den Werten, die
-es akzeptiert. zsh und fish bieten die akzeptierten Werte an.
+In bash vervollständigt ein Enum-Flag zum Wert seiner Umgebungsvariablen. Es vervollständigt nicht
+zu den Werten, die das Flag akzeptiert. zsh und fish bieten die akzeptierten Werte an.
 
 ## Siehe auch {#see-also}
 

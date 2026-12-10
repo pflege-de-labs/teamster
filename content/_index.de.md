@@ -16,9 +16,9 @@ layout: hextra-home
 
 <div class="hx:mb-12">
 {{< hextra/hero-subtitle >}}
-  Teamster empfängt Webhooks von Prometheus Alertmanager und anderen Absendern, wählt anhand der
-  Labels einen Teams-Kanal oder Chat und hält je Alarm oder Alarmgruppe eine Adaptive Card
-  aktuell, bis sie aufgelöst sind.
+  Teamster empfängt Webhooks von Prometheus Alertmanager und anderen Absendern. Es wählt anhand der
+  Labels einen Teams-Kanal oder Chat. Es hält je Alarm oder Alarmgruppe eine Adaptive Card aktuell,
+  bis sie aufgelöst sind.
 {{< /hextra/hero-subtitle >}}
 </div>
 

@@ -5,7 +5,7 @@ weight: 3
 
 Installieren Sie Teamster mit dem Helm-Chart in einen Kubernetes-Cluster. Das Chart wird als
 OCI-Artefakt unter `oci://ghcr.io/pflege-de-labs/charts/teamster` veröffentlicht und unabhängig von
-der Anwendung versioniert; seine `appVersion` nennt das Teamster-Release, dessen Image es
+der Anwendung versioniert. Seine `appVersion` nennt das Teamster-Release, dessen Image es
 standardmäßig verwendet.
 
 ## Bevor Sie beginnen {#before-you-start}
@@ -60,7 +60,7 @@ an. Fahren Sie dann mit den Schritten für Ziel, Route und Token aus dem
   Bindestrichen.
 * **Ein Secret mit Zugangsdaten**, gebaut aus `credentials` und als `TEAMSTER_*`-Umgebungsvariablen
   übergeben. Teamster liest eine Umgebungsvariable nur, wenn keine Konfigurationsdatei denselben
-  Schlüssel setzt; ein Secret gehört daher nie unter `config.settings`.
+  Schlüssel setzt. Ein Secret gehört daher nie unter `config.settings`.
 * **Ein Service** auf Port `8080`. Veröffentlichen Sie ihn mit `ingress.enabled` oder über die
   Gateway API mit `httpRoute.external.enabled` und `httpRoute.internal.enabled`.
 

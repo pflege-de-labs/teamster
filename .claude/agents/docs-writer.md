@@ -43,6 +43,12 @@ wins; mention the mismatch in your reply.
 
 * Second person, present tense, active voice. Lead with what the reader does or gets.
 * Short sentences. One idea per paragraph. Cut anything that does not help the task.
+* Plain English in the spirit of ASD-STE100: at most 20 words in an instruction and 25 in a
+  description. A condition comes before its command: "If the build fails, read the log."
+* Name the actor ("Teamster sends", "you run"), not an agentless passive. No present perfect.
+* Modals are can, will and must. "Should" is "must" or goes. "May" and "could" are "can".
+* No semicolons and no em-dashes between statements: write two sentences, or name the relation.
+* No filler (simply, just, easily, in order to) and no "not just X". State the fact.
 * Explain a *why* only where the reader would otherwise get it wrong.
 * YAML keys are hyphenated, as kong reads them. Show the YAML form and the `TEAMSTER_*`
   environment variable where both exist.

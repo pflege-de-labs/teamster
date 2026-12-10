@@ -3,9 +3,9 @@ title: Keycloak für die Anmeldung an der Verwaltung einrichten
 weight: 18
 ---
 
-Richten Sie einen Keycloak-Client ein, damit sich Personen mit ihrem Realm-Konto an Teamster
-anmelden, ihre Rolle aus einer Keycloak-Rolle erhalten und auf Wunsch aus ihren eigenen Teams und
-Kanälen wählen können.
+Richten Sie einen Keycloak-Client ein. Personen melden sich dann mit ihrem Realm-Konto an Teamster
+an und erhalten ihre Rolle aus einer Keycloak-Rolle. Auf Wunsch können sie aus ihren eigenen Teams
+und Kanälen wählen.
 
 Dies ist die Anmeldung für **Personen**. Die Entra-Zugangsdaten unter `graph.*` sind eine
 Maschinen-Anmeldung zum Posten von Karten und haben damit nichts zu tun. Was auf Seiten von
@@ -34,10 +34,10 @@ Sie dann `auth.oidc-client-secret`.
 
 ### Rollen anlegen {#create-the-roles}
 
-Legen Sie Rollen mit genau den Namen `admin`, `editor` und `viewer` an, als Realm-Rollen oder als
-Client-Rollen am Client `teamster`, und weisen Sie sie Ihren Betreibern zu. Rollen mit anderen
-Namen erreichen Teamster ebenfalls, gewähren aber nichts, bis eine Cedar-Richtlinie sie nennt;
-siehe [Rollen und Zugriff verwalten](../roles/).
+Legen Sie Rollen mit genau den Namen `admin`, `editor` und `viewer` an. Das können Realm-Rollen oder
+Client-Rollen am Client `teamster` sein. Weisen Sie sie Ihren Betreibern zu. Rollen mit anderen
+Namen erreichen Teamster ebenfalls, gewähren aber nichts, bis eine Cedar-Richtlinie sie nennt. Siehe
+[Rollen und Zugriff verwalten](../roles/).
 
 ### Teamster auf den Realm zeigen lassen {#point-teamster-at-the-realm}
 
@@ -67,7 +67,7 @@ häufigste Weg, alle auszusperren, und dann bleibt nur die lokale Anmeldung als 
 
 Melden Sie sich unter **/admin** an. **Benutzerinfo** im Menü unter Ihrem Namen listet jede Rolle,
 die das Token trug. Die eigenen Realm-Rollen von Keycloak wie `offline_access` und
-`default-roles-<realm>` erscheinen dort ebenfalls; keine Richtlinie erwähnt sie, daher gewähren sie
+`default-roles-<realm>` erscheinen dort ebenfalls. Keine Richtlinie erwähnt sie, daher gewähren sie
 nichts.
 
 {{% /steps %}}
@@ -95,8 +95,8 @@ Clients des Realms teilen.
 
 Fügen Sie dem eigenen Scope des Clients einen Mapper **Group Membership** mit dem Token-Claim-Namen
 `groups` hinzu, oder setzen Sie `auth.groups-claim` auf den gewählten Namen. Lokale Gruppen können
-dann diese Anbietergruppen nennen; siehe
-[Rollen und Zugriff verwalten](../roles/#collect-people-in-groups).
+dann diese Anbietergruppen nennen. Siehe [Rollen und Zugriff
+verwalten](../roles/#collect-people-in-groups).
 
 ## Den eigenen Teams-Chat jedes Benutzers finden {#find-each-users-own-teams-chat}
 
@@ -149,12 +149,15 @@ die eigenen Teams des Administrators und deren Kanäle.
 
 Um das gespeicherte Token zu lesen, braucht das Keycloak-Konto des Administrators die Rolle
 `read-token` des Clients `broker`. Stored Tokens Readable gewährt sie nur Benutzern, die sich danach
-zum ersten Mal über die Verknüpfung anmelden. Bestehenden Benutzern weisen Sie sie unter
-**Users → user → Role mapping** zu (nach Client `broker` filtern), über eine Gruppe oder mit einem
-Hardcoded-Role-Mapper an der Verknüpfung (siehe [Als Code](#as-code)).
+zum ersten Mal über die Verknüpfung anmelden. Bestehenden Benutzern weisen Sie die Rolle auf einem
+von drei Wegen zu:
+
+* Unter **Users → user → Role mapping** (nach Client `broker` filtern).
+* Über eine Gruppe.
+* Mit einem Hardcoded-Role-Mapper an der Verknüpfung (siehe [Als Code](#as-code)).
 
 Ist am Client `teamster` *Full Scope Allowed* ausgeschaltet, fügen Sie die Rolle auch seinem eigenen
-Scope hinzu, sonst fehlt sie im Token.
+Scope hinzu. Sonst fehlt sie im Token.
 
 ### Delegierte Berechtigungen in Entra erteilen {#grant-the-delegated-permissions-in-entra}
 
@@ -183,7 +186,7 @@ gespeichert wurde, fehlen die Scopes oder die Rolle.
 {{% /steps %}}
 
 Um einen Benutzer zu prüfen, öffnen Sie **Clients → `teamster` → Client scopes → Evaluate**, wählen
-den Benutzer und sehen sich das erzeugte Access-Token an. Es sollte
+den Benutzer und sehen sich das erzeugte Access-Token an. Es muss
 `"resource_access": {"broker": {"roles": ["read-token"]}}` enthalten.
 
 Fehlt die Rolle, protokolliert Teamster
@@ -196,8 +199,8 @@ auf V1 zurück.
 
 ### Identity Brokering API V2 {#identity-brokering-api-v2}
 
-Keycloak 26.6 hat V2 als Preview eingeführt, 26.7 unterstützt sie. Sie ist standardmäßig aus;
-starten Sie Keycloak mit:
+Keycloak 26.6 hat V2 als Preview eingeführt, 26.7 unterstützt sie. Sie ist standardmäßig aus.
+Starten Sie Keycloak mit:
 
 ```text
 --features=identity-brokering-api:v2
@@ -216,17 +219,17 @@ Tokens Readable und die Mapper, die die Rolle vergeben, sind daher nicht nötig.
 | | Allowed Identity Providers for External Tokens | der Alias der Verknüpfung, z. B. `microsoft` |
 
 Ein öffentlicher Client kann V2 nicht aufrufen. Geben Sie Teamster das Secret des Clients als
-`auth.oidc-client-secret` (`TEAMSTER_AUTH_OIDC_CLIENT_SECRET`); ohne es versucht Teamster nur V1.
+`auth.oidc-client-secret` (`TEAMSTER_AUTH_OIDC_CLIENT_SECRET`). Ohne es versucht Teamster nur V1.
 Weitere Teamster-Einstellungen ändern sich nicht.
 
 Teamster sendet die V2-Anfrage mit den Zugangsdaten des Clients an `{issuer}/broker/{alias}/token`.
 Antwortet Keycloak darauf mit einem Fehler, versucht Teamster es mit V1 erneut. Ist Keycloak nicht
 erreichbar, gibt es keinen weiteren Versuch. Schlagen beide fehl, enthält das Protokoll beide
-Antworten, z. B. `identity brokering API v2: broker token request failed: {"error":"invalid_client",
+Antworten, zum Beispiel `identity brokering API v2: broker token request failed: {"error":"invalid_client",
 "error_description":"Client not allowed to retrieve token for the provider"}; v1: …`.
 
 Als Code besteht die Berechtigung aus zwei Client-Attributen, `external.token.enabled` und
-`external.token.idp`; mehrere Aliase trennen Sie mit `##`. Mit Terraform, am
+`external.token.idp`. Mehrere Aliase trennen Sie mit `##`. Mit Terraform, am
 `keycloak_openid_client` aus [Als Code](#as-code):
 
 ```hcl
@@ -254,11 +257,11 @@ spec:
 
 ### Als Code {#as-code}
 
-Diese Ressourcen richten die Entra-Verknüpfung mit Store Tokens, Stored Tokens Readable und den
-Graph-Scopes ein, gewähren `read-token` bei jeder Anmeldung über die Verknüpfung und behalten den
-Scope `roles` am Client, der `resource_access.broker.roles` ins Access-Token bringt. Ersetzen Sie
-`my-realm`, den Mandanten und die Zugangsdaten. Der Alias `microsoft` muss zu
-`auth.broker.idp-alias` passen.
+Diese Ressourcen tun drei Dinge. Sie richten die Entra-Verknüpfung mit Store Tokens, Stored Tokens
+Readable und den Graph-Scopes ein. Sie gewähren `read-token` bei jeder Anmeldung über die
+Verknüpfung. Sie behalten den Scope `roles` am Client, der `resource_access.broker.roles` ins
+Access-Token bringt. Ersetzen Sie `my-realm`, den Mandanten und die Zugangsdaten. Der Alias
+`microsoft` muss zu `auth.broker.idp-alias` passen.
 
 Sie verwenden den generischen OpenID-Connect-Anbieter, weil der Microsoft-Anbieter von Keycloak nur
 wenige Identitätsanbieter-Mapper unterstützt.
@@ -507,17 +510,17 @@ spec:
 {{< /tab >}}
 {{< /tabs >}}
 
-Mit eingeschaltetem *Full Scope Allowed* erreicht jede Rolle des Benutzers das Token: Setzen Sie es
+Mit eingeschaltetem *Full Scope Allowed* erreicht jede Rolle des Benutzers das Token. Setzen Sie es
 auf `true` und lassen Sie die Ressource für den Rollen-Mapper weg.
 
-Um `read-token` über eine Gruppe statt über den Hardcoded-Role-Mapper zu gewähren, legen Sie eine
-Gruppe an, die die Rolle hält (nicht abschließend), und an der Verknüpfung einen
-Hardcoded-Group-Mapper mit `syncMode` `FORCE`. Die
-[Keycloak-Notizen im Repository](https://github.com/pflege-de-labs/teamster/blob/main/docs/keycloak.md#granting-read-token-through-a-group)
+Um `read-token` über eine Gruppe statt über den Hardcoded-Role-Mapper zu gewähren, legen Sie zwei
+Dinge an. Das eine ist eine Gruppe, die die Rolle hält (nicht abschließend). Das andere ist ein
+Hardcoded-Group-Mapper an der Verknüpfung mit `syncMode` `FORCE`. Die [Keycloak-Notizen im
+Repository](https://github.com/pflege-de-labs/teamster/blob/main/docs/keycloak.md#granting-read-token-through-a-group)
 enthalten beide Varianten.
 
 ## Abgelehnte Anmeldung untersuchen {#troubleshoot-a-refused-login}
 
-Eine abgelehnte Anmeldung nennt den Claim, wo Teamster gesucht hat und welche Werte es gefunden
-hat. Um ein Token direkt zu sehen, prüfen Sie es in der Kontokonsole des Realms, oder schalten Sie
-das Event-Logging von Keycloak ein und lesen Sie die Ereignisse `CODE_TO_TOKEN`.
+Eine abgelehnte Anmeldung nennt den Claim, wo Teamster gesucht hat und welche Werte es gefunden hat.
+Um ein Token direkt zu sehen, prüfen Sie es in der Kontokonsole des Realms. Oder schalten Sie das
+Event-Logging von Keycloak ein und lesen Sie die Ereignisse `CODE_TO_TOKEN`.

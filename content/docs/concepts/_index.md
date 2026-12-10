@@ -3,7 +3,7 @@ title: Concepts
 weight: 4
 ---
 
-How Teamster decides where an alert goes, what it remembers about it, and who may change what.
+How Teamster decides where an alert goes, what it remembers about it, and who can change what.
 
 {{< cards >}}
   {{< card

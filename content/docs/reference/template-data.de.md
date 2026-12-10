@@ -82,8 +82,8 @@ Jeder Eintrag von `.Event.Alertmanager.Alerts`:
 | `.GeneratorURL` | String | `alerts[].generatorURL` |
 | `.Fingerprint` | String | `alerts[].fingerprint` |
 
-Die Kernfelder stammen aus der Gruppe: `.Event.Key` ist ein Hash von `groupKey`, `.Event.Labels`
-stammt aus `commonLabels` und `.Event.State` aus `status` (`firing` wird `open`, `resolved` wird
+Die Kernfelder stammen aus der Gruppe. `.Event.Key` ist ein Hash von `groupKey`, und `.Event.Labels`
+stammt aus `commonLabels`. `.Event.State` stammt aus `status` (`firing` wird `open`, `resolved` wird
 `closed`, alles andere bleibt leer). Für Nutzdaten, denen diese Felder fehlen, siehe
 [Alertmanager](../webhook-payloads/#alertmanager).
 
@@ -165,13 +165,14 @@ Welche Felder gefüllt sind, hängt vom Chat ab:
 | Kanal | Keine |
 
 Nach einem Upgrade von einem Release ohne diese Felder erhält eine Person, die bereits im
-Verzeichnis steht, sie beim nächsten Installationslauf (`bot.reconcile-interval`) oder wenn eine
-Nachricht sie nach Ablauf von `bot.directory-ttl` erneut nachschlägt. Bis dahin sind sie leer.
+Verzeichnis steht, sie in einem von zwei Fällen. Der erste Fall ist der nächste Installationslauf
+(`bot.reconcile-interval`). Der zweite Fall ist eine Nachricht, die die Person nach Ablauf von
+`bot.directory-ttl` erneut nachschlägt. Bis dahin sind die Felder leer.
 
 ### Das Ereignis, das eine Person sieht {#the-event-a-person-sees}
 
-Wenn eine Route an die in einer Nachricht genannten Personen zustellt, wird die Nachricht jeder
-Person aus einer Kopie des Ereignisses gerendert, die nur sie nennt:
+Wenn eine Route an die in einer Nachricht genannten Personen zustellt, rendert Teamster die
+Nachricht jeder Person aus einer Kopie des Ereignisses, die nur diese Person nennt:
 
 * `.Event.Universal.Recipients` enthält nur die Adressen, die diese Person genannt haben.
 * Das Label `teamster_recipient` in `.Event.Labels`, `.Event.Alertmanager.CommonLabels` und den
@@ -191,9 +192,11 @@ Ein Kanal und eine Route an einen einzelnen verknüpften Chat sehen das ganze Er
 | `cardParts` | `cardParts <card>` | Den Inhalt einer Adaptive Card, etwa `.Event.Card`, als `.Texts`, `.Facts` und `.Actions`; siehe unten. |
 | `default` | `default <value> <fallback>` | `value`, wenn es ein nicht leerer String ist, sonst `fallback`, wenn das ein String ist, sonst einen leeren String. Funktioniert auch mit einem fehlenden Map-Schlüssel. |
 
-Die eingebauten Funktionen von `text/template` stehen ebenfalls zur Verfügung: `and`, `or`, `not`,
-`len`, `index`, `slice`, `print`, `printf`, `println`, `html`, `js`, `urlquery`, `call` und die
-Vergleiche `eq`, `ne`, `lt`, `le`, `gt`, `ge`.
+Die eingebauten Funktionen von `text/template` stehen ebenfalls zur Verfügung:
+
+* `and`, `or`, `not`, `len`, `index`, `slice`
+* `print`, `printf`, `println`, `html`, `js`, `urlquery`, `call`
+* Die Vergleiche `eq`, `ne`, `lt`, `le`, `gt`, `ge`
 
 Ebenso die Funktionen von [sprig](https://masterminds.github.io/sprig/) – für Strings, reguläre
 Ausdrücke, Listen, Dicts, Semver und mehr – mit diesen Ausnahmen:

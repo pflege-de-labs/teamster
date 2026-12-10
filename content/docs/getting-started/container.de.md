@@ -45,7 +45,7 @@ docker run --rm -p 8080:8080 --read-only \
 * `/data` ist der einzige Pfad, in den der Dienst schreibt, daher funktioniert `--read-only`.
   `TEAMSTER_DATABASE_PATH` legt die SQLite-Datenbank bereits auf `/data/teamster.db`.
 * Einstellungen können statt aus der Datei aus `TEAMSTER_*`-Umgebungsvariablen kommen. Ein Wert in
-  der eingebundenen Datei hat Vorrang vor der Variable; halten Sie Secrets deshalb aus der Datei
+  der eingebundenen Datei hat Vorrang vor der Variable. Halten Sie Secrets deshalb aus der Datei
   heraus.
 * Das Image läuft als UID `65532` und hat weder Shell noch Paketmanager. Per `exec` gibt es darin
   nichts zu tun: Diagnostizieren Sie über die Container-Logs.
@@ -64,11 +64,11 @@ ohne Vorlage gesendet werden, verlinken dorthin. Der Wert muss eine absolute `ht
 
 Beide sind ohne Authentifizierung erreichbar und beantworten `HEAD` ebenso wie `GET`.
 
-* Liveness ignoriert die Datenbank. Ein Neustart des Prozesses bringt keine Datenbank zurück; er
+* Liveness ignoriert die Datenbank. Ein Neustart des Prozesses bringt keine Datenbank zurück. Er
   macht aus einem Ausfall nur eine Crash-Schleife.
 * Readiness ignoriert Microsoft Graph. Die Instanz bei unerreichbarem Graph aus der Rotation zu
-  nehmen, würde die Verwaltungsoberfläche genau dann schließen, wenn Sie sehen wollen, warum die
-  Zustellung fehlschlägt.
+  nehmen, schließt die Verwaltungsoberfläche genau dann, wenn Sie sehen wollen, warum die Zustellung
+  fehlschlägt.
 * Readiness schlägt fehl, sobald das Herunterfahren beginnt. So schickt ein Rolling Update keinen
   Traffic mehr, bevor der Prozess keinen mehr annimmt.
 

@@ -4,8 +4,8 @@ weight: 3
 ---
 
 Install Teamster into a Kubernetes cluster with the Helm chart. The chart is published as an OCI
-artifact at `oci://ghcr.io/pflege-de-labs/charts/teamster` and versioned independently of the
-application; its `appVersion` names the Teamster release its image defaults to.
+artifact at `oci://ghcr.io/pflege-de-labs/charts/teamster`. It is versioned independently of the
+application. Its `appVersion` names the Teamster release its image defaults to.
 
 ## Before you start
 

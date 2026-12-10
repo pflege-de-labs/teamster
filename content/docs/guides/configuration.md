@@ -5,12 +5,12 @@ weight: 1
 
 Teamster reads its settings from YAML files, environment variables and command line flags. This
 guide shows where each comes from and which one wins. Every key, its default and its environment
-variable are listed in the [configuration reference](../../reference/configuration/);
-`teamster --help` prints the same list.
+variable are listed in the [configuration reference](../../reference/configuration/). `teamster
+--help` prints the same list.
 
 ## Put the config file where Teamster finds it
 
-Teamster searches these files in order, following the XDG Base Directory Specification:
+Teamster searches these files in order, as the XDG Base Directory Specification defines:
 
 1. `$XDG_CONFIG_DIRS/teamster/config.yaml` (default `/etc/xdg/teamster/config.yaml`)
 2. `$XDG_CONFIG_HOME/teamster/config.yaml` (default `~/.config/teamster/config.yaml`)
@@ -45,8 +45,8 @@ graph:
 ```
 
 Teamster ignores keys it does not know. A misspelled required key shows up as a validation error at
-startup; a misspelled optional key silently keeps its default. If a setting seems to have no
-effect, check its spelling against the [reference](../../reference/configuration/).
+startup. A misspelled optional key silently keeps its default. If a setting seems to have no effect,
+check its spelling against the [reference](../../reference/configuration/).
 
 ## Keep secrets in environment variables
 
@@ -108,7 +108,7 @@ graph:
 
 The bot has the same knobs for the Bot Framework: `bot.token-url`, `bot.scope` and
 `bot.metadata-url`. A sovereign cloud changes those together too. `bot.metadata-url` must stay an
-`https` URL; see [Set up the Teams bot](../teams-bot/).
+`https` URL. See [Set up the Teams bot](../teams-bot/).
 
 ## Set the admin UI language
 
@@ -125,8 +125,8 @@ page. The choice is kept in a cookie. **Browser default** (the globe) goes back 
 `Accept-Language`.
 
 To change wording or add a language without waiting for a release, point `ui.locale-dir` at a
-directory of JSON files named for their language, such as `de.json` or `pt-BR.json`. Each entry
-overrides one built-in text:
+directory of JSON files. Name each file for its language, such as `de.json` or `pt-BR.json`. Each
+entry overrides one built-in text:
 
 ```json
 { "nav.routing": "Wegefindung" }
@@ -138,10 +138,10 @@ responses, API errors and log lines are always in English.
 ## Show times in your own time zone
 
 The admin UI shows times in UTC, with the zone named. To see them in your browser's zone, pick
-**Browser time** in the user menu; **UTC** switches back. The choice is kept in a cookie, per
+**Browser time** in the user menu. **UTC** switches back. The choice is kept in a cookie, per
 browser.
 
-Browser time needs JavaScript; without it, times stay in UTC. API responses and logs are always in
+Browser time needs JavaScript. Without it, times stay in UTC. API responses and logs are always in
 UTC. There is no server-side setting for this.
 
 ## Install shell completion
@@ -154,8 +154,8 @@ teamster completion zsh  > "${fpath[1]}/_teamster"
 teamster completion fish > ~/.config/fish/completions/teamster.fish
 ```
 
-The script is generated from the command tree, so it knows every command, every flag and the values
-of an enum flag: `--database-driver <TAB>` offers `sqlite` and `postgres`. Regenerate it after an
+The script is generated from the command tree. It knows every command, every flag and the values of
+an enum flag: `--database-driver <TAB>` offers `sqlite` and `postgres`. Regenerate it after an
 upgrade to pick up new flags.
 
 {{< callout type="info" >}}

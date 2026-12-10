@@ -3,8 +3,8 @@ title: Configure sign-in to the admin UI
 weight: 17
 ---
 
-Let people sign in to **/admin** through your OpenID Connect provider, keep the local login as the
-way back in, and optionally let each admin pick from their own Teams and channels.
+Let people sign in to **/admin** through your OpenID Connect provider. Keep the local login as the
+way back in. Optionally, let each admin pick from their own Teams and channels.
 
 The admin UI needs a session. Two ways to get one:
 
@@ -23,8 +23,8 @@ admin:
 ```
 
 As environment variables: `TEAMSTER_ADMIN_USERNAME` and `TEAMSTER_ADMIN_PASSWORD`. Keep them
-configured after you add a provider: they are the way in when the provider is unreachable or the
-claim is wrong. A user cannot disable the local login.
+configured after you add a provider, because they are the way in when the provider is unreachable or
+the claim is wrong. A user cannot disable the local login.
 
 ## Add an OIDC provider
 
@@ -60,8 +60,8 @@ auth:
 | `auth.default-role` | `TEAMSTER_AUTH_DEFAULT_ROLE` | empty |
 | `auth.session-ttl` | `TEAMSTER_AUTH_SESSION_TTL` | `12h` |
 
-Teamster refuses to start when the redirect URL is not absolute: a bare path would be sent to the
-provider verbatim and rejected there.
+Teamster refuses to start when the redirect URL is not absolute, because a bare path reaches the
+provider verbatim and the provider rejects it.
 
 ### Name the roles claim
 
@@ -78,16 +78,16 @@ A role called `admin`, `editor` or `viewer` in the claim is that role in Teamste
 claim names none of them gets `auth.default-role`:
 
 * `viewer` lets everyone the provider authenticates read the configuration.
-* Empty lets them sign in with no access. They are shown a page telling them to ask an
+* Empty lets them sign in with no access. Teamster shows them a page that tells them to ask an
   administrator for a role. Use this when everyone in the realm can reach the client.
 
-See [Manage roles and access](../roles/) for what each role may do.
+See [Manage roles and access](../roles/) for what each role can do.
 
 ### Sign in
 
-Open **/admin** and choose **Sign in with your identity provider**. The header names who is
-signed in and their Teamster role. **User info**, in the menu under the name, lists everything the
-provider sent: every role, the granted scopes, the groups and the token each was found in.
+Open **/admin** and choose **Sign in with your identity provider**. The header names who is signed
+in and their Teamster role. **User info**, in the menu under the name, lists everything the provider
+sent. It shows every role, the granted scopes, the groups and the token each was found in.
 
 {{% /steps %}}
 
@@ -95,7 +95,7 @@ A role is decided at sign-in and travels with the session. A change at the provi
 next time that person signs in, or when the session expires after `auth.session-ttl`.
 
 **/admin/logout** ends the Teamster session only. The provider's session survives, so signing back
-in may not ask for a password.
+in does not always ask for a password.
 
 ## Let admins pick their own Teams and channels
 
@@ -119,15 +119,15 @@ auth:
 | `auth.broker.token-encryption-key` | `TEAMSTER_AUTH_BROKER_TOKEN_ENCRYPTION_KEY` |
 
 It needs `auth.oidc-discovery-url`. The key belongs to Teamster alone: it encrypts the Keycloak
-tokens Teamster stores in its database, and Keycloak never sees it. Give every replica the same
-key, and keep it as durable as any other secret. Losing it makes the stored tokens unreadable, and
-the picker falls back to the tenant-wide list; logins and deliveries are not affected.
+tokens Teamster stores in its database, and Keycloak never sees it. Give every replica the same key,
+and keep it as durable as any other secret. Losing it makes the stored tokens unreadable, and the
+picker falls back to the tenant-wide list. Logins and deliveries are not affected.
 
 A local login, or an OIDC login through a realm with no Entra federation, never sees the toggle.
 
 Keycloak needs Store Tokens, Stored Tokens Readable, the `broker` client's `read-token` role and the
 delegated Graph scopes. On Keycloak 26.6 and later, Teamster can instead use Identity Brokering API
 V2: set `auth.oidc-client-secret` and allow the client to retrieve external tokens. It tries V2
-first and falls back to V1; without the secret it uses V1 only. See
-[Configure Keycloak: delegated Teams and channels](../keycloak/#let-admins-pick-their-own-teams-and-channels)
-and [ADR 0037](https://github.com/pflege-de-labs/teamster/blob/main/docs/adr/0037-delegated-teams-via-keycloak-broker-token.md).
+first and falls back to V1. Without the secret it uses V1 only. See [Configure Keycloak: delegated
+Teams and channels](../keycloak/#let-admins-pick-their-own-teams-and-channels) and [ADR
+0037](https://github.com/pflege-de-labs/teamster/blob/main/docs/adr/0037-delegated-teams-via-keycloak-broker-token.md).

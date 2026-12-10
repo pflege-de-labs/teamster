@@ -18,10 +18,10 @@ configuration in a repository, or carry it to another installation or database.
 Because the bundle holds no credentials, you can commit it beside the rest of a deployment's
 configuration. Where the bundle lands:
 
-* Issue new webhook tokens; see [Authenticate webhook senders](../webhook-tokens/).
-* Records the bundle creates are owned by the admins until someone shares them; see
-  [Manage roles and sharing](../roles/).
-* People link their chats again; see [Set up the Teams bot](../teams-bot/#link-a-persons-chat).
+* Issue new webhook tokens. See [Authenticate webhook senders](../webhook-tokens/).
+* Records the bundle creates are owned by the admins until someone shares them. See [Manage roles
+  and sharing](../roles/).
+* People link their chats again. See [Set up the Teams bot](../teams-bot/#link-a-persons-chat).
 
 {{< callout type="warning" >}}
 An import refuses a bundle with a route that delivers to a person, rather than creating a route
@@ -37,8 +37,8 @@ teamster export -o teamster.json
 ```
 
 `teamster export` reads the database directly, so it works whether or not the server runs. Without
-`-o` it writes to stdout. It never migrates the schema; a database with pending migrations is
-refused. The command line export carries Team and channel ids only, without their names.
+`-o` it writes to stdout. It never migrates the schema. It refuses a database with pending
+migrations. The command line export carries Team and channel ids only, without their names.
 
 Over HTTP, as an admin:
 

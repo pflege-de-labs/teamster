@@ -18,10 +18,10 @@ with fewer.
 Both registrations sign in with a client secret through the client credentials flow. Certificates
 and federated credentials are not supported.
 
-The bot registration holds no Graph permissions. It posts to any team, and messages any person,
-that has Teamster's Teams app installed, and edits what it posted. Set it up with
-[Set up the Teams bot](../teams-bot/). The Keycloak broker token is the signed-in admin's own
-token; see [Configure Keycloak](../keycloak/).
+The bot registration holds no Graph permissions. It posts to any team, and messages any person, that
+has Teamster's Teams app installed, and edits what it posted. Set it up with [Set up the Teams
+bot](../teams-bot/). The Keycloak broker token is the signed-in admin's own token. See [Configure
+Keycloak](../keycloak/).
 
 Keep the two registrations apart. Each secret is then revoked and rotated without touching the
 other. [ADR 0066](https://github.com/pflege-de-labs/teamster/blob/main/docs/adr/0066-keep-separate-graph-and-bot-registrations.md)
@@ -51,8 +51,8 @@ keeps the old token for up to an hour.
 * `User.ReadBasic.All` is not enough for `bot.global-install`. It cannot read or filter
   `accountEnabled` and `userType`, and Graph answers the member listing with
   `403 Authorization_RequestDenied`.
-* Grant the tenant-wide `TeamsAppInstallation` permissions, not the `Self` variants Graph may list
-  in a refusal. The `Self` variants cover only a Teams app tied to the Graph registration, and
+* Grant the tenant-wide `TeamsAppInstallation` permissions, not the `Self` variants that Graph can
+  list in a refusal. The `Self` variants cover only a Teams app tied to the Graph registration, and
   Teamster's app belongs to the bot registration.
 
 ### Do not grant posting permissions
@@ -62,7 +62,7 @@ these for Teamster:
 
 * `Teamwork.Migrate.All` is the only way to post as an application, and it is for importing message
   history.
-* `ChannelMessage.UpdatePolicyViolation.All` is the only way to edit as an application, and it may
+* `ChannelMessage.UpdatePolicyViolation.All` is the only way to edit as an application, and it can
   change only a message's `policyViolation` field.
 
 ## Know what a leaked secret exposes
@@ -89,17 +89,17 @@ Each of these works on its own.
    `TeamsAppInstallation.ReadWriteForUser.All`. `bot.global-install` then only finds the chats of
    people the policy installed the app for, and `/admin/people` shows the others as failed.
    `User.Read.All` is still required to list members.
-5. **Grant the install permission only for the rollout.** Run **Install for all users** once,
-   revoke `TeamsAppInstallation.ReadWriteForUser.All`, and restart. Later runs only find chats; new
-   members need the setup policy or another temporary grant.
+5. **Grant the install permission only for the rollout.** Run **Install for all users** once, revoke
+   `TeamsAppInstallation.ReadWriteForUser.All`, and restart. Later runs only find chats. New members
+   need the setup policy or another temporary grant.
 6. **Leave `bot.global-install` off** if people link their chat themselves. `User.Read.All`,
    `TeamsAppInstallation.ReadWriteForUser.All` and `AppCatalog.Read.All` are then unused.
 7. **Delegated pickers** through the Keycloak broker add each admin's own teams and channels to the
    pickers. They do not replace the tenant-wide list, so you cannot drop `Team.ReadBasic.All` or
    `Channel.ReadBasic.All` without losing it.
-8. **Outside Teamster:** short secret lifetimes, rotating the two secrets on separate schedules,
-   and, with Entra Workload ID, conditional access that limits where each registration's tokens may
-   be requested from.
+8. **Outside Teamster:** use short secret lifetimes and rotate the two secrets on separate
+   schedules. With Entra Workload ID, you can also use conditional access to limit where each
+   registration's tokens can be requested from.
 
 ### Choose a profile
 

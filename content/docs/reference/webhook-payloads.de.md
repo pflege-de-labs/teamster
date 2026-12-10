@@ -18,11 +18,11 @@ was sie antworten.
 | `GET /healthz` | keine | — | — |
 | `GET /readyz` | keine | — | — |
 
-`/bot/messages` wird nur registriert, wenn der Bot konfiguriert ist. Microsoft ruft ihn auf, kein
-Absender sollte es tun. Sein Körper ist auf 256 KiB begrenzt.
+`/bot/messages` wird nur registriert, wenn der Bot konfiguriert ist. Microsoft ruft ihn auf. Er ist
+kein Endpunkt für Absender. Sein Körper ist auf 256 KiB begrenzt.
 
 `/healthz` antwortet `200 ok`, solange der Prozess läuft. `/readyz` antwortet `200 ok` oder `503`
-mit `shutting down` bzw. `database unreachable`. Beide akzeptieren `GET` und `HEAD`.
+mit `shutting down` oder `database unreachable`. Beide akzeptieren `GET` und `HEAD`.
 
 Jede Antwort trägt einen Header `X-Request-ID`. Dieselbe ID wird als `request_id` protokolliert.
 
@@ -78,9 +78,9 @@ Ein Label `teamster_recipient`, das nicht alle Alarme gemeinsam haben, fehlt in 
 Teamster führt dann die Werte von `teamster_recipient` aus allen Alarmen im Label des Ereignisses
 zusammen, sodass eine adressierte Route alle erreicht, die die Gruppe nennt.
 
-Ist die Benachrichtigung zugestellt, schließt Teamster außerdem für jeden als `resolved` gemeldeten
-Alarm die Karte, die ein Release bis 0.11.0 für diesen Alarm allein gepostet hat. Scheitert das,
-wird es protokolliert, und die Anfrage schlägt nicht fehl.
+Hat Teamster die Benachrichtigung zugestellt, schließt es außerdem die Karte, die ein Release bis
+0.11.0 für diesen Alarm allein gepostet hat. Das gilt für jeden als `resolved` gemeldeten Alarm.
+Scheitert das, wird es protokolliert, und die Anfrage schlägt nicht fehl.
 
 ## Universell {#universal}
 

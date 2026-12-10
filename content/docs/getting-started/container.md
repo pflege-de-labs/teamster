@@ -59,10 +59,10 @@ must be an absolute `http` or `https` URL.
 
 Both are unauthenticated and answer `HEAD` as well as `GET`.
 
-* Liveness ignores the database. Restarting the process does not bring a database back; it only
+* Liveness ignores the database. Restarting the process does not bring a database back. It only
   turns an outage into a crash loop.
 * Readiness ignores Microsoft Graph. Taking the instance out of rotation when Graph is unreachable
-  would close the admin UI exactly when you want to see why delivery fails.
+  closes the admin UI exactly when you want to see why delivery fails.
 * Readiness fails as soon as a shutdown begins, so a rolling update stops sending traffic before
   the process stops accepting it.
 

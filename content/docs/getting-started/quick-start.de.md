@@ -20,7 +20,7 @@ Sie benötigen:
 * `curl` sowie entweder Docker oder einen Linux- oder macOS-Rechner, auf dem das Binary läuft.
 
 {{< callout type="info" >}}
-Teamster startet auch ohne den Bot, aber dann erreicht keine Karte einen Kanal: Jede Zustellung
+Teamster startet auch ohne den Bot, aber dann erreicht keine Karte einen Kanal. Jede Zustellung
 schlägt mit einem `502` fehl, der meldet, dass der Bot nicht konfiguriert ist.
 {{< /callout >}}
 

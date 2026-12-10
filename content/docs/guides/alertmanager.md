@@ -3,11 +3,11 @@ title: Send alerts from Alertmanager
 weight: 10
 ---
 
-Point a Prometheus Alertmanager receiver at Teamster, and each group of alerts arrives in Teams as
-one card that is updated while its alerts fire and closed when they resolve.
+Point a Prometheus Alertmanager receiver at Teamster. Each group of alerts then arrives in Teams as
+one card. Teamster updates the card while its alerts fire and closes it when they resolve.
 
-You need a running Teamster and a token that may send to the Alertmanager webhook. See
-[Authenticate a webhook sender](../webhook-tokens/) to issue one.
+You need a running Teamster and a token that can send to the Alertmanager webhook. See [Authenticate
+a webhook sender](../webhook-tokens/) to issue one.
 
 ## Configure the receiver
 
@@ -16,9 +16,9 @@ You need a running Teamster and a token that may send to the Alertmanager webhoo
 ### Issue a token
 
 Sign in to the admin UI, open **/admin/tokens** and name the token after the sender (for example
-`alertmanager-prod`). Under **May send to** both webhooks start ticked; untick
-`/webhook/universal`, so the token reaches `/webhook/alertmanager` only. Copy the token at once:
-it is shown only this once.
+`alertmanager-prod`). Under **May send to** both webhooks start ticked. Untick `/webhook/universal`,
+so the token reaches `/webhook/alertmanager` only. Copy the token at once: it is shown only this
+once.
 
 Store it where Alertmanager can read it, for example in a Kubernetes Secret:
 

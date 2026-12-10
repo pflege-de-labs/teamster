@@ -20,18 +20,18 @@ The channel the sender posts into must exist as a destination in Teamster. Creat
 
 ### Create the endpoint
 
-Under **Configuration → Webhooks**, press **New webhook**, pick the destination and give the URL
-two readable segments for the team and the channel. Segments are lower case letters, digits and
-hyphens, up to 64 characters, starting and ending with a letter or digit.
+Under **Configuration → Webhooks**, press **New webhook**, pick the destination and give the URL two
+readable segments for the team and the channel. Segments are lower case letters, digits and hyphens,
+up to 64 characters. They start and end with a letter or digit.
 
 Saving opens the webhook's page, with the full URL, token included, in a banner. It is shown once.
 Teamster stores only a digest of the token and cannot show it again, so copy it now. Reloading the
 page shows the webhook without the token, and does not create a second one.
 
-The URL starts with `server.webhook-url` when it is set, and otherwise with the scheme and host
-you read the admin UI on. If the admin UI sits on its own hostname, set `server.webhook-url` to
-the address senders reach, or the URL names a host they cannot. A URL already handed out with the
-wrong host needs correcting in the sender; the token stays the same.
+The URL starts with `server.webhook-url` when it is set, and otherwise with the scheme and host you
+read the admin UI on. If the admin UI sits on its own hostname, set `server.webhook-url` to the
+address senders reach. Otherwise the URL names a host that they cannot reach. A URL already handed
+out with the wrong host needs correcting in the sender. The token stays the same.
 
 ### Point the sender at it
 
@@ -56,14 +56,14 @@ the old URL stops working at once. The page shows the new URL once, as it did on
 ## Change, share or delete an endpoint
 
 Open the endpoint from the list under **Configuration → Webhooks**. Its page shows the URL path
-without the token, the destination and the template, each linked to its page, and a link to the
+without the token, the destination and the template, each linked to its page. It also links to the
 route Teamster keeps for it.
 
-* **Edit** turns the page into the form, in place. Changing the segments changes the URL path; the
+* **Edit** turns the page into the form, in place. Changing the segments changes the URL path. The
   token stays. If saving fails, the form keeps what you typed.
 * **Delete** removes the endpoint.
-* The page also shows who the endpoint is shared with and lets you change it; see
-  [Ownership and sharing](../../concepts/ownership/).
+* The page also shows who the endpoint is shared with and lets you change it. See [Ownership and
+  sharing](../../concepts/ownership/).
 
 ## What the sender may post
 
@@ -132,7 +132,7 @@ are in the repository.
 
 By default the payload is posted as it came, followed by a small card saying that no template is
 defined. To shape it, pick a **Template** when you create or edit the endpoint. Only templates that
-handle Teams V2 payloads are offered; see [Write templates](../templates/).
+handle Teams V2 payloads are offered. See [Write templates](../templates/).
 
 In such a template:
 
@@ -165,14 +165,14 @@ from a preset**. Check it in the preview against **Teams V2 webhook card with lo
 
 ### Use it
 
-Choose the template in the endpoint's form. To fix every endpoint without a template of its own,
-choose it as the Teams V2 template under **Default template per webhook** instead; see
-[Write templates](../templates/#set-the-default-template-per-webhook).
+Choose the template in the endpoint's form. Or choose it as the Teams V2 template under **Default
+template per webhook**. That fixes every endpoint without a template of its own. See [Write
+templates](../templates/#set-the-default-template-per-webhook).
 
 {{% /steps %}}
 
 The presets are never stored on their own: a new installation's Teams V2 default still passes the
-card through. Only the card's texts, facts and `Action.OpenUrl` links survive; see
+card through. Only the card's texts, facts and `Action.OpenUrl` links survive. See
 [`cardParts`](../../reference/template-data/#cardparts).
 
 ## Send the messages to more channels
@@ -195,18 +195,18 @@ Create a route with a selector of the three labels, or with `teamster_source=tea
 the others to match several endpoints. Pick the destination and template. Both routes now deliver
 the message.
 
-To add a condition, make the route a child of the endpoint's route and add a label of its own to
-the selector, or leave the selector empty to receive everything the endpoint's route does. A child
-is as well as its parent; it cannot be greedy.
+To add a condition, make the route a child of the endpoint's route and add a label of its own to the
+selector. To receive everything that the endpoint's route receives, leave the selector empty. A
+child delivers as well as its parent. It cannot be greedy.
 
 {{% /steps %}}
 
 {{< callout type="info" >}}
 A child of the endpoint's route always delivers as well as it, so the endpoint's own channel keeps
-receiving its messages. The route has **Child routes deliver as well as this route, never instead
-of it** ticked and locked, and saving a greedy child under it is refused. A greedy child that
-existed before this rule now delivers as well as the route, and saving it again is refused until
-you clear greedy. The endpoint cannot be deleted while it has child routes. See
+receiving its messages. The route has **Child routes deliver as well as this route, never instead of
+it** ticked and locked. Teamster refuses to save a greedy child under it. A greedy child that
+existed before this rule now delivers as well as the route, and saving it again is refused until you
+clear greedy. The endpoint cannot be deleted while it has child routes. See
 [Routing]({{< ref "/docs/concepts/routing" >}}).
 {{< /callout >}}
 

@@ -81,8 +81,8 @@ Each entry of `.Event.Alertmanager.Alerts`:
 | `.GeneratorURL` | string | `alerts[].generatorURL` |
 | `.Fingerprint` | string | `alerts[].fingerprint` |
 
-The core fields come from the group: `.Event.Key` is a hash of `groupKey`, `.Event.Labels` comes from
-`commonLabels`, and `.Event.State` from `status` (`firing` is `open`, `resolved` is `closed`,
+The core fields come from the group. `.Event.Key` is a hash of `groupKey`, and `.Event.Labels` comes
+from `commonLabels`. `.Event.State` comes from `status` (`firing` is `open`, `resolved` is `closed`,
 anything else is empty). See [Alertmanager](../webhook-payloads/#alertmanager) for payloads that
 leave these out.
 
@@ -162,9 +162,9 @@ Which fields are filled depends on the chat:
 | Linked chat whose person is not in the directory | Only `ID` and `DisplayName` |
 | Channel | None |
 
-After an upgrade from a release without these fields, a person already in the directory gets them
-at the next install run (`bot.reconcile-interval`), or when a message looks them up again after
-`bot.directory-ttl`. Until then they are empty.
+After an upgrade from a release without these fields, a person already in the directory gets them in
+one of two cases. The first case is the next install run (`bot.reconcile-interval`). The second is
+when a message looks the person up again after `bot.directory-ttl`. Until then the fields are empty.
 
 ### The event a person sees
 
@@ -189,12 +189,14 @@ A channel, and a route to one linked chat, sees the whole event.
 | `cardParts` | `cardParts <card>` | The content of an Adaptive Card, such as `.Event.Card`, as `.Texts`, `.Facts` and `.Actions`; see below. |
 | `default` | `default <value> <fallback>` | `value` when it is a non-empty string, otherwise `fallback` when that is a string, otherwise an empty string. Works on a missing map key. |
 
-The built-in functions of `text/template` are available as well: `and`, `or`, `not`, `len`,
-`index`, `slice`, `print`, `printf`, `println`, `html`, `js`, `urlquery`, `call`, and the
-comparisons `eq`, `ne`, `lt`, `le`, `gt`, `ge`.
+The built-in functions of `text/template` are available as well:
 
-So are the [sprig](https://masterminds.github.io/sprig/) functions — strings, regular expressions,
-lists, dicts, semver and more — except these:
+* `and`, `or`, `not`, `len`, `index`, `slice`
+* `print`, `printf`, `println`, `html`, `js`, `urlquery`, `call`
+* The comparisons `eq`, `ne`, `lt`, `le`, `gt`, `ge`
+
+So are the [sprig](https://masterminds.github.io/sprig/) functions for strings, regular expressions,
+lists, dicts, semver and more, except these:
 
 | Left out | Why |
 | --- | --- |
@@ -203,9 +205,9 @@ lists, dicts, semver and more — except these:
 | `now`, `ago`, `date`, `dateInZone`, `dateModify`, `htmlDate`, `htmlDateInZone`, the `rand…` functions, `uuidv4` | They read the clock or randomness, so a template would not render the same twice. Use `.Now` for the time. |
 | `bcrypt`, `htpasswd`, `derivePassword`, `encryptAES`, `decryptAES`, the `gen…` and `buildCustomCert` functions | They cost CPU on every preview and have no use in a message. |
 
-`toJSON` and `default` are Teamster's own and take precedence over sprig's. Mind the argument
-order of `default`: the value comes first. The pipeline form from sprig's documentation,
-`.x | default "y"`, always yields `"y"`; write `default .x "y"`.
+`toJSON` and `default` are Teamster's own and take precedence over sprig's. Mind the argument order
+of `default`: the value comes first. The pipeline form from sprig's documentation, `.x | default
+"y"`, always yields `"y"`. Write `default .x "y"`.
 
 ```gotemplate
 {{ default .Event.Labels.severity "unknown" }}
@@ -226,7 +228,7 @@ order of `default`: the value comes first. The pipeline form from sprig's docume
 
 A message without a card gives empty lists. Images, inputs and other actions are not extracted, and
 texts and facts lose their order relative to each other. Take the first text with `first $p.Texts`
-and the others with `rest $p.Texts`; `index $p.Texts 0` fails on an empty list.
+and the others with `rest $p.Texts`. `index $p.Texts 0` fails on an empty list.
 
 ## See also
 

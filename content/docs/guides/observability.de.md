@@ -84,17 +84,17 @@ metrics:
       release: kube-prometheus-stack
 ```
 
-Das Chart bindet den Listener an alle Schnittstellen, veröffentlicht einen Port `metrics` am
-Service und lehnt eine Loopback-`addr` ab. Lassen Sie mit einer NetworkPolicy nur Prometheus zu.
-Für OTLP setzen Sie `otlp-endpoint` unter `config.settings.metrics`; reiner Push erzeugt keinen
-Port und keinen ServiceMonitor. Siehe [Helm-Values](../../reference/helm-values/).
+Das Chart bindet den Listener an alle Schnittstellen, veröffentlicht einen Port `metrics` am Service
+und lehnt eine Loopback-`addr` ab. Lassen Sie mit einer NetworkPolicy nur Prometheus zu. Für OTLP
+setzen Sie `otlp-endpoint` unter `config.settings.metrics`. Reiner Push erzeugt keinen Port und
+keinen ServiceMonitor. Siehe [Helm-Values](../../reference/helm-values/).
 
 {{< /tab >}}
 {{< /tabs >}}
 
 Jeder Schlüssel steht mit seiner Variablen `TEAMSTER_METRICS_*` unter
 [Konfiguration](../../reference/configuration/). Teamster startet nicht mit `enabled: true`,
-`prometheus: false` und ohne `otlp-endpoint`, weil dann nichts exportiert würde.
+`prometheus: false` und ohne `otlp-endpoint`, weil dann nichts exportiert wird.
 
 ### Auf das alarmieren, was einen Menschen braucht {#alert-on-what-needs-a-person}
 
@@ -116,7 +116,7 @@ sum by (route) (increase(teamster_deliveries_total{outcome="app_missing"}[15m]))
 ```
 
 Go-Laufzeitmetriken tragen die Namen von OpenTelemetry, etwa `go_memory_used_bytes`, nicht die
-`go_memstats_*`, die ein älteres Dashboard womöglich erwartet.
+`go_memstats_*`, die ein älteres Dashboard erwarten kann.
 
 ### Drosselung von einem hängenden Lauf unterscheiden {#tell-throttling-from-a-stuck-run}
 
@@ -133,8 +133,8 @@ sum by (api) (rate(teamster_throttled_total[5m]))
 histogram_quantile(0.95, sum(rate(teamster_pacing_wait_seconds[5m])))
 ```
 
-Wird der Bot Connector oft gedrosselt, senken Sie `bot.pacing.rate`; prüfen Sie bei mehreren
-Replikaten, dass ihre Raten zusammen das Budget des Mandanten nicht übersteigen. Siehe
+Wird der Bot Connector oft gedrosselt, senken Sie `bot.pacing.rate`. Stellen Sie bei mehreren
+Replikaten sicher, dass ihre Raten zusammen das Budget des Mandanten nicht übersteigen. Siehe
 [Aufrufe an Teams takten](../teams-bot/#pace-the-calls-to-teams).
 
 ### Native Histogramme in Prometheus einschalten {#enable-native-histograms-in-prometheus}
@@ -188,11 +188,11 @@ readinessProbe:
 
 Das Helm-Chart setzt sie standardmäßig.
 
-* Liveness ignoriert die Datenbank absichtlich. Ein Neustart bringt keine Datenbank zurück; er
-  macht aus einem Ausfall eine Crash-Schleife.
-* Readiness ignoriert Microsoft Graph absichtlich. Die Instanz aus der Rotation zu nehmen, wenn
-  Graph ausfällt, würde die Verwaltungsoberfläche genau dann schließen, wenn Sie sehen wollen,
-  warum die Zustellung scheitert.
+* Liveness ignoriert die Datenbank absichtlich. Ein Neustart bringt keine Datenbank zurück. Er macht
+  aus einem Ausfall eine Crash-Schleife.
+* Readiness ignoriert Microsoft Graph absichtlich. Wenn Graph ausfällt, schließt das Herausnehmen
+  der Instanz aus der Rotation die Verwaltungsoberfläche genau dann, wenn Sie sehen wollen, warum
+  die Zustellung scheitert.
 * Readiness schlägt fehl, sobald ein Herunterfahren beginnt. So hört ein Rolling Update auf,
   Verkehr zu senden, bevor der Prozess aufhört, ihn anzunehmen.
 

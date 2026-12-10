@@ -7,9 +7,8 @@ Use the universal webhook for any sender that is not Alertmanager: a CI job, a c
 monitoring tool with a generic webhook. The sender posts labels to route on and attributes to
 render, and Teamster does the rest.
 
-The endpoint is `POST /webhook/universal`, authenticated with `Authorization: Bearer <token>`.
-Issue a token at **/admin/tokens** and, under **May send to**, leave only `/webhook/universal`
-ticked; see
+The endpoint is `POST /webhook/universal`, authenticated with `Authorization: Bearer <token>`. Issue
+a token at **/admin/tokens** and, under **May send to**, leave only `/webhook/universal` ticked. See
 [Authenticate a webhook sender](../webhook-tokens/).
 
 ## Send a one-off message
@@ -27,7 +26,7 @@ curl -H "Authorization: Bearer <token>" -H 'Content-Type: application/json' \
 Routes select on `labels`. Templates read `attributes` as `.Event.Universal.Attributes`.
 
 {{< callout type="warning" >}}
-A message without a `state` that the sender retries after a `502` is delivered again to every
+If the sender retries a message without a `state` after a `502`, Teamster delivers it again to every
 target, because nothing identifies it as the same message. Use a `state` and a `key` when a
 duplicate matters.
 {{< /callout >}}
@@ -65,10 +64,10 @@ A sender that already knows what to say can skip writing a template. Add any of 
 | `text` | Message text, Markdown, sanitized like a template's |
 | `card` | An Adaptive Card JSON object |
 
-They are used only when the matching route has no template. A route with a template renders
-through it and ignores the three fields. A message with no template and none of the three fields
-still goes out with Teamster's built-in message: a title from `summary` or `alertname`, the state
-and description, and the event as a JSON block.
+They are used only when the matching route has no template. A route with a template renders through
+it and ignores the three fields. If a message has no template and none of the three fields, it still
+goes out with Teamster's built-in message. That message has a title from `summary` or `alertname`,
+the state and description, and the event as a JSON block.
 
 Every message sent without a template is followed by a small card saying so. Set
 `server.external-url` (`TEAMSTER_SERVER_EXTERNAL_URL`) to the admin UI's address, and that card

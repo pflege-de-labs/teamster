@@ -68,8 +68,8 @@ No flags of its own.
 teamster export [-o FILE] [flags]
 ```
 
-Writes the configuration — templates, destinations, routes, grants and default templates — as a
-JSON bundle. It reads the database directly, so it works on a stopped installation.
+Writes the configuration as a JSON bundle. It contains templates, destinations, routes, grants and
+default templates. It reads the database directly, so it works on a stopped installation.
 
 | Flag | Environment variable | Default | Description |
 | --- | --- | --- | --- |
@@ -161,8 +161,8 @@ teamster completion zsh  > "${fpath[1]}/_teamster"
 teamster completion fish > ~/.config/fish/completions/teamster.fish
 ```
 
-In bash, an enum flag completes to the value of its environment variable rather than to the values
-it accepts. zsh and fish offer the accepted values.
+In bash, an enum flag completes to the value of its environment variable. It does not complete to
+the values the flag accepts. zsh and fish offer the accepted values.
 
 ## See also
 

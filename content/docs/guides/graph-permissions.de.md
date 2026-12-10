@@ -20,9 +20,8 @@ Zertifikate und föderierte Anmeldeinformationen werden nicht unterstützt.
 
 Die Bot-Registrierung hat keine Graph-Berechtigungen. Sie postet in jedes Team und schreibt jeder
 Person, sofern dort die Teams-App von Teamster installiert ist, und bearbeitet, was sie gepostet
-hat. Richten Sie sie mit [Den Teams-Bot einrichten](../teams-bot/) ein. Das
-Keycloak-Broker-Token ist das eigene Token des angemeldeten Administrators; siehe
-[Keycloak konfigurieren](../keycloak/).
+hat. Richten Sie sie mit [Den Teams-Bot einrichten](../teams-bot/) ein. Das Keycloak-Broker-Token
+ist das eigene Token des angemeldeten Administrators. Siehe [Keycloak konfigurieren](../keycloak/).
 
 Halten Sie die beiden Registrierungen getrennt. Dann lässt sich jedes Secret widerrufen und
 rotieren, ohne das andere zu berühren.
@@ -55,9 +54,8 @@ Zustimmung neu, sonst behält es das alte Token bis zu einer Stunde.
   `userType` weder lesen noch filtern, und Graph beantwortet die Mitgliederliste mit
   `403 Authorization_RequestDenied`.
 * Erteilen Sie die tenantweiten `TeamsAppInstallation`-Berechtigungen, nicht die `Self`-Varianten,
-  die Graph in einer Ablehnung womöglich nennt. Die `Self`-Varianten decken nur eine Teams-App ab,
-  die an die Graph-Registrierung gebunden ist, und die App von Teamster gehört zur
-  Bot-Registrierung.
+  die Graph in einer Ablehnung nennen kann. Die `Self`-Varianten decken nur eine Teams-App ab, die
+  an die Graph-Registrierung gebunden ist, und die App von Teamster gehört zur Bot-Registrierung.
 
 ### Keine Berechtigungen zum Posten erteilen {#do-not-grant-posting-permissions}
 
@@ -102,11 +100,11 @@ Jede dieser Maßnahmen wirkt für sich allein.
    `User.Read.All`, `TeamsAppInstallation.ReadWriteForUser.All` und `AppCatalog.Read.All` werden
    dann nicht gebraucht.
 7. **Delegierte Auswahllisten** über den Keycloak-Broker ergänzen die Auswahllisten um die eigenen
-   Teams und Kanäle jedes Administrators. Sie ersetzen die tenantweite Liste nicht; ohne
+   Teams und Kanäle jedes Administrators. Sie ersetzen die tenantweite Liste nicht. Ohne
    `Team.ReadBasic.All` oder `Channel.ReadBasic.All` geht diese verloren.
-8. **Außerhalb von Teamster:** kurze Laufzeiten der Secrets, Rotation der beiden Secrets nach
-   getrennten Zeitplänen und, mit Entra Workload ID, bedingter Zugriff, der einschränkt, von wo die
-   Token jeder Registrierung angefordert werden dürfen.
+8. **Außerhalb von Teamster:** Wählen Sie kurze Laufzeiten für die Secrets und rotieren Sie die
+   beiden Secrets nach getrennten Zeitplänen. Mit Entra Workload ID können Sie außerdem über
+   bedingten Zugriff einschränken, von wo die Token jeder Registrierung angefordert werden dürfen.
 
 ### Ein Profil wählen {#choose-a-profile}
 

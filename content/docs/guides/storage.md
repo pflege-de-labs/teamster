@@ -30,7 +30,7 @@ database:
 ```
 
 `database.path` (`TEAMSTER_DATABASE_PATH`) defaults to `teamster.db` in the working directory. The
-container image sets `TEAMSTER_DATABASE_PATH=/data/teamster.db`; mount a volume at `/data`.
+container image sets `TEAMSTER_DATABASE_PATH=/data/teamster.db`. Mount a volume at `/data`.
 
 With the Helm chart, the chart owns `database.path`, runs a StatefulSet with a volume claim, and
 refuses `replicaCount` above 1. `persistence.enabled=false` runs on an `emptyDir`, which loses all
@@ -101,9 +101,9 @@ Under `postgres`, the chart runs a Deployment and rolls replicas with a surge po
 
 ## Run schema migrations
 
-The schema is versioned. By default, starting the server applies whatever is missing, so an upgrade
-needs no extra step. On Postgres, an advisory lock keeps two instances starting together from both
-applying migrations.
+The schema is versioned. By default, the server applies whatever is missing when it starts, so an
+upgrade needs no extra step. On Postgres, an advisory lock keeps two instances starting together
+from both applying migrations.
 
 To run migrations by hand:
 
@@ -125,10 +125,11 @@ is behind:
 | `verify` | Refuse to start, naming `teamster migrate up`. |
 | `off` | Open the database as it is. |
 
-Set `verify` when a schema change should be a step you watch: a deployment that runs
-`teamster migrate up` before rolling out the new version, or one whose database user may not change
-the schema. With the Helm chart, set `config.settings.database.migrate=verify` and run the command
-from a Job in `extraObjects`; the chart has no migration hook.
+Set `verify` when you want to watch each schema change as a step of its own. Two examples are a
+deployment that runs `teamster migrate up` before it rolls out the new version, and one whose
+database user cannot change the schema. With the Helm chart, set
+`config.settings.database.migrate=verify` and run the command from a Job in `extraObjects`. The
+chart has no migration hook.
 
 `teamster export` never migrates, whatever the setting. It refuses a database with pending
 migrations instead.
@@ -136,9 +137,9 @@ migrations instead.
 ## Move from SQLite to Postgres
 
 {{< callout type="warning" >}}
-Only the configuration moves: templates, destinations, routes and permission grants. Sessions,
-login flows and open alerts stay behind. Everyone signs in again, and an alert open during the cut
-over gets a second card in Teams; its close never edits the first. Close what you can first.
+Only the configuration moves: templates, destinations, routes and permission grants. Sessions, login
+flows and open alerts stay behind. Everyone signs in again. An alert open during the cut over gets a
+second card in Teams, and its close never edits the first. Close what you can first.
 {{< /callout >}}
 
 {{% steps %}}

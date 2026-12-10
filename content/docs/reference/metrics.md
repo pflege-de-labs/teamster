@@ -3,8 +3,8 @@ title: Metrics
 weight: 5
 ---
 
-Every metric Teamster exports, its type and its attributes. Metrics are off unless
-`metrics.enabled` is set; see [Configuration](../configuration/#metrics).
+Every metric Teamster exports, its type and its attributes. Metrics are off unless `metrics.enabled`
+is set. See [Configuration](../configuration/#metrics).
 
 ## Names
 

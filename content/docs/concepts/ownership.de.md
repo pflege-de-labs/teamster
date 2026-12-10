@@ -3,10 +3,10 @@ title: Rollen und Eigentum
 weight: 3
 ---
 
-Teamster entscheidet in zwei Ebenen, wer was darf: eine **Rolle**, die aus Ihrem Identitätsanbieter
-kommt und für die gesamte Konfiguration gilt, und **Berechtigungen an einzelnen Datensätzen**, die
-Eigentümer vergeben. Beide werden als [Cedar](https://www.cedarpolicy.com/)-Richtlinien ausgewertet,
-die in das Binary eingebaut sind. Wie Sie Rollen zuweisen, Datensätze teilen und Gruppen verwalten,
+Teamster entscheidet in zwei Ebenen, wer was darf. Eine **Rolle** kommt aus Ihrem Identitätsanbieter
+und gilt für die gesamte Konfiguration. **Berechtigungen an einzelnen Datensätzen** vergeben die
+Eigentümer. Beide werden als [Cedar](https://www.cedarpolicy.com/)-Richtlinien ausgewertet, die in
+das Binary eingebaut sind. Wie Sie Rollen zuweisen, Datensätze teilen und Gruppen verwalten,
 beschreibt [Rollen und Zugriff verwalten](../../guides/roles/).
 
 ## Rollen {#roles}
@@ -19,14 +19,14 @@ Drei Rollen sind eingebaut; jede schließt die darunterliegende ein:
 | `editor` (**Bearbeiter**) | die Konfiguration lesen und ändern |
 | `viewer` (**Betrachter**) | sie lesen und den eigenen Chat verknüpfen oder die Verknüpfung aufheben |
 
-**Rollen werden eins zu eins über den Namen zugeordnet.** Eine Rolle `editor` beim Anbieter ist
-die Teamster-Rolle `editor`. Eine Rolle mit einem anderen Namen, etwa `auditor`, kommt unter ihrem
-eigenen Namen an. Sie gewährt nichts, solange keine Richtlinie sie nennt; deshalb ist es sicher,
+**Rollen werden eins zu eins über den Namen zugeordnet.** Eine Rolle `editor` beim Anbieter ist die
+Teamster-Rolle `editor`. Eine Rolle mit einem anderen Namen, etwa `auditor`, kommt unter ihrem
+eigenen Namen an. Sie gewährt nichts, solange keine Richtlinie sie nennt. Deshalb ist es sicher,
 alle Rollen durchzureichen.
 
 **Die Rolle wird bei der Anmeldung festgelegt** und reist mit der Sitzung. Eine Änderung beim
-Anbieter gilt ab der nächsten Anmeldung der Person. Wer in seinem Claim keine der drei Rollen
-trägt, erhält `auth.default-role`; bleibt der Wert leer, meldet sich die Person ohne Zugriff an.
+Anbieter gilt ab der nächsten Anmeldung der Person. Wer in seinem Claim keine der drei Rollen trägt,
+erhält `auth.default-role`. Bleibt der Wert leer, meldet sich die Person ohne Zugriff an.
 
 **Die lokale Anmeldung ist immer Administrator.** Sie ist der Weg zurück, wenn der
 Identitätsanbieter ausgefallen oder sein Claim falsch ist.
@@ -78,10 +78,10 @@ Gruppen gehören zu einer Installation: Ein Konfigurationspaket nimmt sie nicht 
 
 ## Zugriff auf Webhooks {#webhook-access}
 
-An einen Webhook zu senden ist eine eigene Berechtigung. Bearbeiter und Administratoren dürfen
-beide Webhooks verwenden. Alle anderen brauchen eine Webhook-Stufe, die ihnen, ihrer Gruppe oder
-ihrer Rolle gewährt wurde: **keine**, **Alertmanager**, **Universal**, **beide Webhooks** oder
-**beide, und Token verwalten**; letztere Stufe verwaltet zusätzlich die Token aller.
+An einen Webhook zu senden ist eine eigene Berechtigung. Bearbeiter und Administratoren dürfen beide
+Webhooks verwenden. Alle anderen brauchen eine Webhook-Stufe, die ihnen, ihrer Gruppe oder ihrer
+Rolle gewährt wurde: **keine**, **Alertmanager**, **Universal**, **beide Webhooks** oder **beide,
+und Token verwalten**. Letztere Stufe verwaltet zusätzlich die Token aller.
 
 Ein Webhook-Token sendet nur dorthin, wohin sein Ersteller senden darf, und das wird bei jeder
 Anfrage erneut geprüft. Wird der Ersteller deaktiviert oder verliert er seine Stufe, sind seine
@@ -89,14 +89,14 @@ Token sofort widerrufen. Siehe
 [Einen Webhook-Absender authentifizieren](../../guides/webhook-tokens/).
 
 Personen in einer Nachricht zu nennen ist ebenfalls eine Berechtigung. Jeder darf sich selbst
-nennen; andere zu nennen erfordert eine Freigabe, die Administratoren haben. Ein Token nennt
+nennen. Andere zu nennen erfordert eine Freigabe, die Administratoren haben. Ein Token nennt
 Personen nur, soweit seine eigene Nachrichtenstufe und die Berechtigung seines Erstellers es beide
-erlauben. Siehe
-[Jemanden Personen anschreiben lassen](../../guides/roles/#let-someone-message-people).
+erlauben. Siehe [Jemanden Personen anschreiben
+lassen](../../guides/roles/#let-someone-message-people).
 
 ## Jede Änderung wird aufgezeichnet {#every-change-is-recorded}
 
-Änderungen an Berechtigungen, Gruppenmitgliedschaften und deaktivierten Benutzern werden in das
-Änderungsprotokoll geschrieben. Eine Änderung einer Gruppenmitgliedschaft wird in derselben
-Transaktion aufgezeichnet: Lässt sich der Eintrag nicht schreiben, findet die Änderung nicht statt.
-Siehe [Ein Änderungsprotokoll führen](../../guides/audit-trail/).
+Teamster schreibt Änderungen an Berechtigungen, Gruppenmitgliedschaften und deaktivierten Benutzern
+in das Änderungsprotokoll. Es zeichnet eine Änderung einer Gruppenmitgliedschaft in derselben
+Transaktion auf: Lässt sich der Eintrag nicht schreiben, findet die Änderung nicht statt. Siehe [Ein
+Änderungsprotokoll führen](../../guides/audit-trail/).

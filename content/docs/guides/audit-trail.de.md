@@ -3,16 +3,27 @@ title: Änderungsprotokoll führen
 weight: 20
 ---
 
-Halten Sie fest, wer was an der Konfiguration von Teamster geändert hat, lesen Sie es in der
+Halten Sie fest, wer was an der Konfiguration von Teamster geändert hat. Lesen Sie es in der
 Verwaltungsoberfläche, und exportieren Sie es in eine Datei oder nach NATS JetStream für Ihr SIEM.
 
-Das Änderungsprotokoll ist aus, bis Sie es konfigurieren. Ist es an, wird jede Änderung
-aufgezeichnet: Vorlagen, Ziele, Routen, Webhook-Endpunkte, Zugriffstoken, MCP-Token, Berechtigungen,
-Gruppen, die Standardvorlage und das Standardziel, verknüpfte Chats und angeforderte
-Installationsläufe. Ein Ereignis nennt, wer die Änderung vorgenommen hat, wie sich die Person
-angemeldet hat (`session`, `basic` oder `cli`), die Request-ID und den Datensatz vorher und
-nachher. Eine Änderung, die ein KI-Assistent über [MCP](../mcp/) vornimmt, trägt `via` = `mcp`.
-Zugangsdaten sind nie enthalten.
+Das Änderungsprotokoll ist aus, bis Sie es konfigurieren. Ist es an, zeichnet Teamster jede Änderung
+an Folgendem auf:
+
+* Vorlagen
+* Ziele
+* Routen
+* Webhook-Endpunkte
+* Zugriffstoken
+* MCP-Token
+* Berechtigungen
+* Gruppen
+* die Standardvorlage und das Standardziel
+* verknüpfte Chats
+* angeforderte Installationsläufe
+
+Ein Ereignis nennt, wer die Änderung vorgenommen hat. Es nennt auch die Anmeldeart (`session`,
+`basic` oder `cli`), die Request-ID und den Datensatz vorher und nachher. Eine Änderung, die ein
+KI-Assistent über [MCP](../mcp/) vornimmt, trägt `via` = `mcp`. Zugangsdaten sind nie enthalten.
 
 ## Protokoll in der Datenbank führen {#keep-the-trail-in-the-database}
 
@@ -51,7 +62,7 @@ audit:
   prune-interval: "1h"
 ```
 
-Beide Grenzen gelten; maßgeblich ist die, die zuerst erreicht wird.
+Beide Grenzen gelten. Maßgeblich ist die, die zuerst erreicht wird.
 
 ## Ereignisse zusätzlich in eine Datei schreiben {#also-write-events-to-a-file}
 
@@ -107,9 +118,9 @@ sie später einschaltet, bekommt keine älteren Ereignisse nachgeliefert.
 
 ### NATS-Ausfälle mit Backfill überbrücken {#ride-out-nats-outages-with-backfill}
 
-Mit Backfill ist das Protokoll in der Datenbank der Puffer: Ereignisse werden daraus der Reihe nach
-veröffentlicht, und die Position steht in der Datenbank. Teamster holt auf, sobald NATS wieder da
-ist, auch nach einem Neustart.
+Mit Backfill ist das Protokoll in der Datenbank der Puffer: Teamster veröffentlicht Ereignisse
+daraus der Reihe nach und hält die Position in der Datenbank. Teamster holt auf, sobald NATS wieder
+da ist, auch nach einem Neustart.
 
 ```yaml
 audit:
@@ -137,7 +148,7 @@ Auf Kubernetes kann das Helm-Chart den Stream und dauerhafte Consumer als
 
 {{< callout type="warning" >}}
 Installieren Sie zuerst NACK. Das Chart installiert weder dessen CRDs noch dessen
-JetStream-Controller. Ohne die CRDs schlägt die Installation fehl; ohne den Controller werden die
+JetStream-Controller. Ohne die CRDs schlägt die Installation fehl. Ohne den Controller werden die
 Ressourcen nie abgeglichen.
 {{< /callout >}}
 
@@ -178,7 +189,7 @@ nack:
   verweist auf einen bestehenden. NACK gleicht `Account`-Ressourcen nur mit
   `jetstream.controlLoop=true` ab.
 * Das Chart lehnt `nack.stream.enabled` zusammen mit `audit.nats.create-stream` ab, weil NACK
-  rückgängig machen würde, was Teamster einstellt.
+  rückgängig macht, was Teamster einstellt.
 
 Übergeben Sie Teamsters eigene NATS-Zugangsdaten in `credentials.extra.TEAMSTER_AUDIT_NATS_URL`,
 oder hängen Sie eine Creds-Datei mit `volumes` und `volumeMounts` ein und nennen Sie sie in
@@ -187,7 +198,7 @@ oder hängen Sie eine Creds-Datei mit `volumes` und `volumeMounts` ein und nenne
 
 ## Verlorene Ereignisse überwachen {#watch-for-lost-events}
 
-Ein fehlgeschlagener Eintrag ins Änderungsprotokoll lässt die Änderung nie scheitern. Er wird
-protokolliert und in `teamster.audit.failed` gezählt, und Ereignisse, die aus einer vollen
-Warteschlange verworfen werden, zählt `teamster.audit.dropped`, beide nach `sink`. Alarmieren Sie
-auf beide; siehe [Teamster überwachen](../observability/).
+Ein fehlgeschlagener Eintrag ins Änderungsprotokoll lässt die Änderung nie scheitern. Teamster
+protokolliert ihn und zählt ihn in `teamster.audit.failed`. Ereignisse, die aus einer vollen
+Warteschlange verworfen werden, zählt es in `teamster.audit.dropped`. Beide Zähler gelten nach
+`sink`. Alarmieren Sie auf beide. Siehe [Teamster überwachen](../observability/).
