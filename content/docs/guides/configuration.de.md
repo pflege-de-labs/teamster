@@ -6,7 +6,7 @@ weight: 1
 Teamster liest seine Einstellungen aus YAML-Dateien, Umgebungsvariablen und Kommandozeilenflags.
 Diese Anleitung zeigt, woher jede Einstellung kommt und welche gewinnt. Alle Schlüssel mit ihrem
 Standardwert und ihrer Umgebungsvariable stehen in der
-[Konfigurationsreferenz](../../reference/configuration/); `teamster --help` gibt dieselbe Liste aus.
+[Konfigurationsreferenz](../../reference/configuration/). `teamster --help` gibt dieselbe Liste aus.
 
 ## Die Konfigurationsdatei dort ablegen, wo Teamster sie findet {#put-the-config-file-where-teamster-finds-it}
 
@@ -45,7 +45,7 @@ graph:
 ```
 
 Unbekannte Schlüssel ignoriert Teamster. Ein falsch geschriebener Pflichtschlüssel fällt beim Start
-als Validierungsfehler auf; ein falsch geschriebener optionaler Schlüssel behält stillschweigend
+als Validierungsfehler auf. Ein falsch geschriebener optionaler Schlüssel behält stillschweigend
 seinen Standardwert. Scheint eine Einstellung wirkungslos, prüfen Sie ihre Schreibweise anhand der
 [Referenz](../../reference/configuration/).
 
@@ -112,7 +112,7 @@ graph:
 
 Der Bot hat dieselben Stellschrauben für das Bot Framework: `bot.token-url`, `bot.scope` und
 `bot.metadata-url`. Auch diese ändert eine souveräne Cloud gemeinsam. `bot.metadata-url` muss eine
-`https`-URL bleiben; siehe [Den Teams-Bot einrichten](../teams-bot/).
+`https`-URL bleiben. Siehe [Den Teams-Bot einrichten](../teams-bot/).
 
 ## Die Sprache der Verwaltungsoberfläche festlegen {#set-the-admin-ui-language}
 
@@ -130,8 +130,8 @@ Anmeldeseite. Die Wahl wird in einem Cookie gespeichert. **Browsereinstellung** 
 kehrt zu `Accept-Language` zurück.
 
 Um Formulierungen zu ändern oder eine Sprache hinzuzufügen, ohne auf ein Release zu warten, richten
-Sie `ui.locale-dir` auf ein Verzeichnis mit JSON-Dateien, die nach ihrer Sprache benannt sind, etwa
-`de.json` oder `pt-BR.json`. Jeder Eintrag überschreibt einen eingebauten Text:
+Sie `ui.locale-dir` auf ein Verzeichnis mit JSON-Dateien. Benennen Sie jede Datei nach ihrer
+Sprache, etwa `de.json` oder `pt-BR.json`. Jeder Eintrag überschreibt einen eingebauten Text:
 
 ```json
 { "nav.routing": "Wegefindung" }
@@ -143,10 +143,10 @@ fällt also auf. Webhook-Antworten, API-Fehler und Logzeilen sind immer auf Engl
 ## Zeiten in Ihrer eigenen Zeitzone anzeigen {#show-times-in-your-own-time-zone}
 
 Die Verwaltungsoberfläche zeigt Zeiten in UTC, mit genannter Zone. Um sie in der Zeitzone Ihres
-Browsers zu sehen, wählen Sie im Kontomenü **Browserzeit**; **UTC** schaltet zurück. Die Wahl wird
+Browsers zu sehen, wählen Sie im Kontomenü **Browserzeit**. **UTC** schaltet zurück. Die Wahl wird
 je Browser in einem Cookie gespeichert.
 
-Die Browserzeit braucht JavaScript; ohne JavaScript bleiben die Zeiten in UTC. API-Antworten und
+Die Browserzeit braucht JavaScript. Ohne JavaScript bleiben die Zeiten in UTC. API-Antworten und
 Logs sind immer in UTC. Eine serverseitige Einstellung dafür gibt es nicht.
 
 ## Shell-Vervollständigung installieren {#install-shell-completion}
@@ -159,7 +159,7 @@ teamster completion zsh  > "${fpath[1]}/_teamster"
 teamster completion fish > ~/.config/fish/completions/teamster.fish
 ```
 
-Das Skript wird aus dem Befehlsbaum erzeugt und kennt daher jeden Befehl, jedes Flag und die Werte
+Das Skript wird aus dem Befehlsbaum erzeugt. Es kennt daher jeden Befehl, jedes Flag und die Werte
 eines Enum-Flags: `--database-driver <TAB>` bietet `sqlite` und `postgres` an. Erzeugen Sie es nach
 einem Upgrade neu, damit neue Flags dazukommen.
 

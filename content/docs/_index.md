@@ -3,7 +3,7 @@ title: Documentation
 ---
 
 Teamster receives alerts from Prometheus Alertmanager and from any system that can send a JSON
-webhook, picks a Microsoft Teams channel or chat for each one by its labels, and posts an Adaptive
+webhook. It picks a Microsoft Teams channel or chat for each one by its labels and posts an Adaptive
 Card there. It keeps track of every open alert, so the card is updated when the alert changes and
 when it clears.
 

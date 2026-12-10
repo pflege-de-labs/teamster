@@ -19,16 +19,16 @@ dem sie stehen. Dieselbe Liste, mit den Standardwerten des laufenden Builds, gib
 Von höchster zu niedrigster Priorität:
 
 1. Kommandozeilen-Flags.
-2. Konfigurationsdateien. Eine spätere Datei überschreibt eine frühere; `--config` kommt zuletzt.
+2. Konfigurationsdateien. Eine spätere Datei überschreibt eine frühere. `--config` kommt zuletzt.
 3. Umgebungsvariablen. Eine Variable wird nur gelesen, wenn keine Konfigurationsdatei den
    Schlüssel setzt.
 4. Eingebaute Standardwerte.
 
 {{< callout type="warning" >}}
-Ein Geheimnis in einer Konfigurationsdatei hat Vorrang vor der Umgebungsvariablen, die es
-eigentlich liefern soll. Halten Sie `webhook.token`, `admin.password`, `graph.client-secret`,
-`bot.client-secret`, `auth.oidc-client-secret`, `auth.broker.token-encryption-key` und
-`database.postgres.password` aus der Datei heraus und übergeben Sie sie als `TEAMSTER_*`-Variablen.
+Ein Geheimnis in einer Konfigurationsdatei hat Vorrang vor der Umgebungsvariablen, für dasselbe
+Geheimnis. Halten Sie `webhook.token`, `admin.password`, `graph.client-secret`, `bot.client-secret`,
+`auth.oidc-client-secret`, `auth.broker.token-encryption-key` und `database.postgres.password` aus
+der Datei heraus und übergeben Sie sie als `TEAMSTER_*`-Variablen.
 {{< /callout >}}
 
 ## Orte der Konfigurationsdatei {#config-file-locations}

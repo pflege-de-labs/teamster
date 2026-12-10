@@ -3,8 +3,8 @@ title: Configure Keycloak for the admin login
 weight: 18
 ---
 
-Set up a Keycloak client so people sign in to Teamster with their realm account, get their role
-from a Keycloak role, and, optionally, pick from their own Teams and channels.
+Set up a Keycloak client. People then sign in to Teamster with their realm account and get their
+role from a Keycloak role. Optionally, they can pick from their own Teams and channels.
 
 This is the login for **people**. The Entra credentials under `graph.*` are a machine credential
 for posting cards and are unrelated. The Teamster side is described in
@@ -32,8 +32,8 @@ binding the flow to Teamster. A confidential client works too: set `auth.oidc-cl
 ### Create the roles
 
 Create roles named exactly `admin`, `editor` and `viewer`, as realm roles or as client roles on the
-`teamster` client, and assign them to your operators. Roles with other names reach Teamster too,
-but grant nothing until a Cedar policy names them; see [Manage roles and access](../roles/).
+`teamster` client, and assign them to your operators. Roles with other names reach Teamster too, but
+grant nothing until a Cedar policy names them. See [Manage roles and access](../roles/).
 
 ### Point Teamster at the realm
 
@@ -63,16 +63,16 @@ common way to lock everyone out, and the local login is then the only way back i
 
 Sign in at **/admin**. **User info**, in the menu under your name, lists every role the token
 carried. Keycloak's own realm roles, such as `offline_access` and `default-roles-<realm>`, appear
-there too; no policy mentions them, so they grant nothing.
+there too. No policy mentions them, so they grant nothing.
 
 {{% /steps %}}
 
-No mapper changes are needed. Keycloak's built-in role mappers put the roles in the access token,
-and Teamster reads the claim from the ID token, then userinfo, then the access token.
+No mapper changes are needed. Keycloak's built-in role mappers put the roles in the access token.
+Teamster reads the claim from the ID token first, then from userinfo, then from the access token.
 
 ## Put the roles in the ID token instead
 
-If you would rather the roles travel in the ID token, add a mapper to the client's dedicated scope:
+To put the roles in the ID token, add a mapper to the client's dedicated scope:
 
 1. **Clients → `teamster` → Client scopes → `teamster-dedicated` → Add mapper → By
    configuration**.
@@ -86,9 +86,9 @@ shares.
 
 ## Show groups
 
-Add a **Group Membership** mapper to the client's dedicated scope with token claim name `groups`,
-or set `auth.groups-claim` to the name you chose. Local groups can then name these provider groups;
-see [Manage roles and access](../roles/#collect-people-in-groups).
+Add a **Group Membership** mapper to the client's dedicated scope with token claim name `groups`, or
+set `auth.groups-claim` to the name you chose. Local groups can then name these provider groups. See
+[Manage roles and access](../roles/#collect-people-in-groups).
 
 ## Find each user's own Teams chat
 
@@ -106,13 +106,13 @@ to `email` when `email_verified` is true. That is enough in most tenants.
 
 ## Let admins pick their own Teams and channels
 
-With `auth.broker.enabled`, the Destinations picker offers each admin their own Teams and channels,
-using the Entra token Keycloak stored for their login. This works only when Keycloak brokers the
-login against Entra.
+With `auth.broker.enabled`, the Destinations picker offers each admin their own Teams and channels.
+It uses the Entra token that Keycloak stored for their login. This works only when Keycloak brokers
+the login against Entra.
 
 Two logins are involved, and each asks for its own scopes. Teamster asks Keycloak for
-`auth.oidc-scopes`; leave that alone. Keycloak asks Entra for the scopes on the identity provider
-link, and that is where the Graph scopes go.
+`auth.oidc-scopes`. Do not change that setting. Keycloak asks Entra for the scopes on the identity
+provider link, and that is where the Graph scopes go.
 
 {{% steps %}}
 
@@ -139,12 +139,14 @@ Teams and their channels.
 
 Reading the stored token needs the `broker` client's `read-token` role on the admin's Keycloak
 account. Stored Tokens Readable grants it only to users who first sign in through the link
-afterwards. For existing users, assign it under **Users → user → Role mapping** (filter by client
-`broker`), through a group, or with a hardcoded role mapper on the link (see
-[As code](#as-code)).
+afterwards. For existing users, assign the role in one of three ways:
 
-If the `teamster` client has *Full Scope Allowed* off, add the role to its dedicated scope too, or
-it is left out of the token.
+* Under **Users → user → Role mapping** (filter by client `broker`).
+* Through a group.
+* With a hardcoded role mapper on the link (see [As code](#as-code)).
+
+If the `teamster` client has *Full Scope Allowed* off, add the role to its dedicated scope too.
+Otherwise Keycloak leaves the role out of the token.
 
 ### Grant the delegated permissions in Entra
 
@@ -173,19 +175,19 @@ the role.
 {{% /steps %}}
 
 To check a user, open **Clients → `teamster` → Client scopes → Evaluate**, pick the user and look at
-the generated access token. It should carry
+the generated access token. It must carry
 `"resource_access": {"broker": {"roles": ["read-token"]}}`.
 
 If the role is missing, Teamster logs
 `broker token request failed: {"errorMessage":"Client [teamster] not authorized to retrieve tokens
 from identity provider [microsoft]."}` and the picker shows nothing.
 
-This is the Identity Brokering API V1, which Keycloak serves by default. Keycloak 26.6 and later
-can serve [V2](#identity-brokering-api-v2) instead; Teamster tries V2 first and falls back to V1.
+This is the Identity Brokering API V1, which Keycloak serves by default. Keycloak 26.6 and later can
+serve [V2](#identity-brokering-api-v2) instead. Teamster tries V2 first and falls back to V1.
 
 ### Identity Brokering API V2
 
-Keycloak 26.6 added V2 as a preview, and 26.7 supports it. It is off by default; start Keycloak
+Keycloak 26.6 added V2 as a preview, and 26.7 supports it. It is off by default. Start Keycloak
 with:
 
 ```text
@@ -205,7 +207,7 @@ Readable and the mappers granting the role are not needed. Instead:
 | | Allowed Identity Providers for External Tokens | the link's alias, e.g. `microsoft` |
 
 A public client cannot call V2. Give Teamster the client's secret as `auth.oidc-client-secret`
-(`TEAMSTER_AUTH_OIDC_CLIENT_SECRET`); without it, Teamster only tries V1. No other Teamster setting
+(`TEAMSTER_AUTH_OIDC_CLIENT_SECRET`). Without it, Teamster only tries V1. No other Teamster setting
 changes.
 
 Teamster sends the V2 request, with the client's credentials, to
@@ -214,9 +216,9 @@ Keycloak cannot be reached, it does not retry. If both fail, the log holds both 
 `identity brokering API v2: broker token request failed: {"error":"invalid_client",
 "error_description":"Client not allowed to retrieve token for the provider"}; v1: …`.
 
-As code, the capability is two client attributes, `external.token.enabled` and
-`external.token.idp`; separate several aliases with `##`. With Terraform, on the
-`keycloak_openid_client` from [As code](#as-code):
+As code, the capability is two client attributes, `external.token.enabled` and `external.token.idp`.
+Separate several aliases with `##`. With Terraform, on the `keycloak_openid_client` from [As
+code](#as-code):
 
 ```hcl
 resource "keycloak_openid_client" "teamster" {
@@ -243,10 +245,11 @@ spec:
 
 ### As code
 
-These resources set up the Entra link with Store Tokens, Stored Tokens Readable and the Graph
-scopes, grant `read-token` at every login through the link, and keep the `roles` scope on the
-client, which puts `resource_access.broker.roles` into the access token. Replace `my-realm`, the
-tenant and the credentials. The alias `microsoft` must match `auth.broker.idp-alias`.
+These resources do three things. They set up the Entra link with Store Tokens, Stored Tokens
+Readable and the Graph scopes. They grant `read-token` at every login through the link. They keep
+the `roles` scope on the client, which puts `resource_access.broker.roles` into the access token.
+Replace `my-realm`, the tenant and the credentials. The alias `microsoft` must match
+`auth.broker.idp-alias`.
 
 They use the generic OpenID Connect provider, because Keycloak's Microsoft provider supports few
 identity provider mappers.
@@ -497,9 +500,10 @@ spec:
 With *Full Scope Allowed* on, every role the user holds reaches the token: set it to `true` and
 drop the role mapper resource.
 
-To grant `read-token` through a group instead of the hardcoded role mapper, create a group holding
-the role (non-exhaustively) and a hardcoded group mapper on the link with `syncMode` `FORCE`. The
-[Keycloak notes in the repository](https://github.com/pflege-de-labs/teamster/blob/main/docs/keycloak.md#granting-read-token-through-a-group)
+To grant `read-token` through a group instead of the hardcoded role mapper, create two things. One
+is a group that holds the role (non-exhaustively). The other is a hardcoded group mapper on the link
+with `syncMode` `FORCE`. The [Keycloak notes in the
+repository](https://github.com/pflege-de-labs/teamster/blob/main/docs/keycloak.md#granting-read-token-through-a-group)
 have both variants.
 
 ## Troubleshoot a refused login

@@ -68,9 +68,10 @@ Felder hinzu:
 | `card` | Ein Adaptive-Card-JSON-Objekt |
 
 Sie werden nur verwendet, wenn die zutreffende Route keine Vorlage hat. Eine Route mit Vorlage
-rendert über diese und ignoriert die drei Felder. Eine Nachricht ohne Vorlage und ohne eines der
-drei Felder geht trotzdem hinaus, mit der eingebauten Nachricht von Teamster: einem Titel aus
-`summary` oder `alertname`, dem Zustand und der Beschreibung sowie dem Ereignis als JSON-Block.
+rendert über diese und ignoriert die drei Felder. Hat eine Nachricht keine Vorlage und keines der
+drei Felder, geht sie trotzdem hinaus, mit der eingebauten Nachricht von Teamster. Diese hat einen
+Titel aus `summary` oder `alertname`, den Zustand und die Beschreibung sowie das Ereignis als
+JSON-Block.
 
 Auf jede Nachricht ohne Vorlage folgt eine kleine Karte, die darauf hinweist. Setzen Sie
 `server.external-url` (`TEAMSTER_SERVER_EXTERNAL_URL`) auf die Adresse der

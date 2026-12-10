@@ -38,7 +38,7 @@ Siehe [Alarme aus Alertmanager senden](../alertmanager/) oder
 
 {{% /steps %}}
 
-MCP-Token für KI-Assistenten sind eine eigene Art, die Sie auf derselben Seite erstellen; siehe
+MCP-Token für KI-Assistenten sind eine eigene Art, die Sie auf derselben Seite erstellen. Siehe
 [Einen KI-Assistenten über MCP anbinden](../mcp/).
 
 Sie sehen und widerrufen die Tokens, die Sie erstellt haben. Webhook-Administratoren und
@@ -64,23 +64,24 @@ curl -u <admin-user>:<admin-password> -X DELETE http://localhost:8080/api/tokens
 
 ### Ein Token hängt an seinem Ersteller {#a-token-answers-to-its-creator}
 
-Jede Verwendung prüft zweierlei: Der Bereich des Tokens muss den Webhook nennen, und sein Ersteller
-muss ihn mit den Rollen und Gruppen seiner letzten Anmeldung noch verwenden dürfen. Wird der
-Ersteller deaktiviert, aus einer Gruppe entfernt oder verliert er seine Webhook-Stufe, sind seine
-Tokens ab der nächsten Anfrage widerrufen. Stellen Sie Tokens als jemand aus, dessen Zugriff länger
-besteht als der Absender, sonst hört der Absender auf zu funktionieren, wenn diese Person geht.
-Siehe [Eigentum und Teilen](../../concepts/ownership/) und
-[ADR 0077](https://github.com/pflege-de-labs/teamster/blob/main/docs/adr/0077-scoped-tokens-answer-to-their-creator.md).
+Jede Verwendung prüft zweierlei. Der Bereich des Tokens muss den Webhook nennen. Sein Ersteller muss
+ihn mit den Rollen und Gruppen seiner letzten Anmeldung noch verwenden dürfen. Wird der Ersteller
+deaktiviert, aus einer Gruppe entfernt oder verliert er seine Webhook-Stufe, sind seine Tokens ab
+der nächsten Anfrage widerrufen. Stellen Sie Tokens als jemand aus, dessen Zugriff länger besteht
+als der Absender, sonst hört der Absender auf zu funktionieren, wenn diese Person geht. Siehe
+[Eigentum und Teilen](../../concepts/ownership/) und [ADR
+0077](https://github.com/pflege-de-labs/teamster/blob/main/docs/adr/0077-scoped-tokens-answer-to-their-creator.md).
 
 Tokens, die vor Release 0.11.0 ausgestellt wurden, haben keinen Bereich: Sie erreichen beide
 Webhooks, gleich wer sie erstellt hat. Stellen Sie neue aus, um sie zu binden.
 
 ## Ein Token Personen nennen lassen {#let-a-token-name-people}
 
-Eine Nachricht, die Personen nennt, in `recipients` am universellen Webhook oder im Label
-`teamster_recipient` an einem der beiden Webhooks, braucht ein Token, das sie nennen darf. Siehe
-[Nachrichten an einzelne Personen senden](../direct-messages/). Wählen Sie die Nachrichtenstufe
-des Tokens beim Ausstellen unter **Darf Empfänger nennen**, oder als `messages` in der API:
+Eine Nachricht, die Personen nennt, braucht ein Token, das sie nennen darf. Eine Nachricht nennt
+Personen in `recipients` am universellen Webhook oder im Label `teamster_recipient` an einem der
+beiden Webhooks. Siehe [Nachrichten an einzelne Personen senden](../direct-messages/). Wählen Sie
+die Nachrichtenstufe des Tokens beim Ausstellen unter **Darf Empfänger nennen**, oder als `messages`
+in der API:
 
 ```bash
 curl -u <admin-user>:<admin-password> -X POST http://localhost:8080/api/tokens \
@@ -103,8 +104,8 @@ curl -u <admin-user>:<admin-password> -X POST http://localhost:8080/api/tokens \
   haben und erteilen; siehe
   [Jemanden Personen anschreiben lassen](../roles/#let-someone-message-people).
   **beliebige, und Rundsendung** erfordert die Stufe **beliebige, und Rundsendung an alle**.
-* Die Stufe eines Tokens ist nie höher als die seines Erstellers. Wer mehr verlangt, wird
-  abgewiesen, von der API mit `403`.
+* Die Stufe eines Tokens ist nie höher als die seines Erstellers. Die API weist eine Anfrage für
+  mehr mit `403` ab.
 * Jede Verwendung prüft die Stufe des Erstellers, wie sie gerade ist. Ein **beliebige**-Token,
   dessen Ersteller diese Berechtigung verloren hat, nennt von da an nur noch seinen Ersteller.
 * Tokens von vor Release 0.11.0 und `webhook.token` sind an keinen Ersteller gebunden, dessen
@@ -112,10 +113,10 @@ curl -u <admin-user>:<admin-password> -X POST http://localhost:8080/api/tokens \
   ein Token mit Nachrichtenstufe aus.
 
 Das `403` kommt, bevor irgendetwas zugestellt wird. Ein abgewiesener Alertmanager-Stapel stellt
-keinen seiner Alarme zu, auch nicht die, die niemanden nennen. Eine Nachricht, die Personen nennt,
-wird auch dann geprüft, wenn die Route, die sie trifft, an einen Kanal zustellt. Den Entwurf
-beschreibt
-[ADR 0082](https://github.com/pflege-de-labs/teamster/blob/main/docs/adr/0082-naming-people-takes-permission.md).
+keinen seiner Alarme zu, auch nicht die, die niemanden nennen. Teamster prüft eine Nachricht, die
+Personen nennt, auch dann, wenn die Route, die sie trifft, an einen Kanal zustellt. Den Entwurf
+beschreibt [ADR
+0082](https://github.com/pflege-de-labs/teamster/blob/main/docs/adr/0082-naming-people-takes-permission.md).
 
 ## Ein Token für die gesamte Installation verwenden {#use-a-deployment-wide-token}
 
@@ -156,21 +157,22 @@ das Token nicht akzeptiert hat. Das Serverlog nennt den Grund in einer Warnung w
 5. Es gibt überhaupt ein Token. Ist `webhook.token` nicht gesetzt und keines ausgestellt, wird
    jeder Absender abgewiesen, und Teamster protokolliert das beim Start.
 
-**`403` mit einem JSON-Body** `{"error": "the token's scope, or its creator, does not allow this
-webhook"}` bedeutet, dass ein Token mit Bereich für einen Webhook verwendet wurde, den sein Bereich
-nicht nennt, oder dass sein Ersteller ihn nicht mehr verwenden darf. Die Logzeile `webhook refused`
-nennt das Token und seinen Ersteller. Die Abweisung wird mit dem Zustand `forbidden` gezählt.
+**`403` mit einem JSON-Body**
+`{"error": "the token's scope, or its creator, does not allow this webhook"}` bedeutet, dass jemand
+ein Token mit Bereich für einen Webhook verwendet hat, den sein Bereich nicht nennt, oder dass sein
+Ersteller ihn nicht mehr verwenden darf. Die Logzeile `webhook refused` nennt das Token und seinen
+Ersteller. Die Abweisung wird mit dem Zustand `forbidden` gezählt.
 
 **`403`** mit `{"error": "this token may not name recipients: …"}` bedeutet, dass die Nachricht
-Personen nennt und ihr Token das nicht darf: Es hat keine Nachrichtenstufe, es ist `webhook.token`
+Personen nennt und ihr Token das nicht darf. Es hat keine Nachrichtenstufe, es ist `webhook.token`
 oder stammt von vor 0.11.0, oder sein Ersteller darf keine Personen mehr anschreiben.
-`{"error": "this token may only name its creator as a recipient"}` bedeutet, dass ein
-**nur mich**-Token jemand anderen genannt hat oder Teamster die Objekt-ID seines Erstellers noch
-nicht kennt. `{"error": "this token may not broadcast: it needs the message level everyone"}`
-bedeutet eine Rundsendung von einem Token unterhalb von **beliebige, und Rundsendung** oder von
-einem, dessen Ersteller die Stufe **beliebige, und Rundsendung an alle** nicht mehr hat. Alle
-werden wie die Abweisung wegen des Bereichs protokolliert und gezählt. Siehe
-[Ein Token Personen nennen lassen](#let-a-token-name-people).
+`{"error": "this token may only name its creator as a recipient"}` bedeutet, dass ein **nur
+mich**-Token jemand anderen genannt hat oder Teamster die Objekt-ID seines Erstellers noch nicht
+kennt. `{"error": "this token may not broadcast: it needs the message level everyone"}` bedeutet
+eine Rundsendung von einem Token unterhalb von **beliebige, und Rundsendung**. Das gilt auch für ein
+Token, dessen Ersteller die Stufe **beliebige, und Rundsendung an alle** nicht mehr hat. Alle werden
+wie die Abweisung wegen des Bereichs protokolliert und gezählt. Siehe [Ein Token Personen nennen
+lassen](#let-a-token-name-people).
 
 **`403 RBAC: access denied`** ist nicht die Antwort von Teamster. Das ist der Wortlaut von Envoy:
 Ein Service Mesh, etwa eine Istio-`AuthorizationPolicy`, oder ein Gateway hat die Anfrage
@@ -178,20 +180,20 @@ abgewiesen, bevor sie den Pod erreicht hat. Erlauben Sie dort dem Workload des A
 Zugriff auf den Pfad des Webhooks.
 
 **`503`** bedeutet, dass Teamster das Token nicht prüfen konnte, weil die Datenbank nicht
-geantwortet hat. Der Absender sollte es erneut versuchen, wie bei jeder `5xx`-Antwort.
+geantwortet hat. Der Absender versucht es erneut, wie bei jeder `5xx`-Antwort.
 
 ## Was die Tokens schützen {#what-the-tokens-protect}
 
 Die Webhook-Endpunkte sind allein durch ihre Tokens geschützt. Wer eines besitzt, kann mehr als
 einen falschen Alarm absetzen.
 
-Labels und Annotations werden in Vorlagen eingesetzt, und das Ergebnis landet in einem Kanal oder
-im Chat einer Person. Die Bereinigung entfernt Skripte, Bilder und jedes Attribut außer dem `href`
+Labels und Annotations werden in Vorlagen eingesetzt, und das Ergebnis landet in einem Kanal oder im
+Chat einer Person. Die Bereinigung entfernt Skripte, Bilder und jedes Attribut außer dem `href`
 eines Links, und sie behält ein `href` nur für `http`, `https` und `mailto`. Links selbst entfernt
 sie nicht. Eine Annotation wie `[Open the runbook](https://evil.example/login)` wird zu einem Link,
-dessen Text das eine sagt und dessen Ziel ein anderes ist, zugestellt von einem Dienst, dem Ihre
-Leute vertrauen, um drei Uhr morgens. Links bleiben erhalten, weil Vorlagen auf Runbooks und
-Dashboards verlinken. Die Kontrolle ist deshalb das Token:
+dessen Text das eine sagt und dessen Ziel ein anderes ist. Ein Dienst, dem Ihre Leute vertrauen,
+stellt ihn um drei Uhr morgens zu. Links bleiben erhalten, weil Vorlagen auf Runbooks und Dashboards
+verlinken. Die Kontrolle ist deshalb das Token:
 
 * **Behandeln Sie ein Token wie ein Passwort.** Widerrufen Sie ausgestellte Tokens unter
   **/admin/tokens**.

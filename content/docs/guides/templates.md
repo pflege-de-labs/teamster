@@ -3,12 +3,12 @@ title: Write templates
 weight: 16
 ---
 
-Write a template that turns an event into a Teams message, choose which webhook's events it
-handles, and set the default each webhook falls back to.
+Write a template that turns an event into a Teams message. Choose which webhook's events it handles.
+Set the default that each webhook falls back to.
 
 Templates live under **Configuration → Templates** (`/admin/templates`). The page lists each
-template; open one to see its page, with a summary, its source, **Used by** (the routes, webhooks
-and defaults that use it) and the rendered preview. Every field a template can read is listed in
+template. Open one to see its page with a summary, its source, **Used by** (the routes, webhooks and
+defaults that use it) and the rendered preview. Every field a template can read is listed in
 [Template data](../../reference/template-data/).
 
 ## Write a template
@@ -21,8 +21,8 @@ Press **New template** and pick one under **Start from a preset**. It fills the 
 card and webhooks in one go, which is quicker than starting empty.
 
 Two further presets for Teams V2 payloads are offered here but never stored as defaults. They lay
-out a sender's card differently; see
-[Fix a card that Teams renders badly](../teams-v2-webhook/#fix-a-card-that-teams-renders-badly).
+out a sender's card differently. See [Fix a card that Teams renders
+badly](../teams-v2-webhook/#fix-a-card-that-teams-renders-badly).
 
 ### Fill in the parts
 
@@ -34,10 +34,10 @@ A template has three optional parts and needs at least one:
 | Message text | A Go template rendering to Markdown | The message body |
 | Adaptive Card JSON | An Adaptive Card, as a Go template | Below the text |
 
-Write a title when the message is only a card. Otherwise the feed previews it as `Card`; without a
-title Teamster falls back to the `summary` annotation or attribute, for an Alertmanager group
-the common `summary` annotation, then `alertname`, then `Update`. A channel post with a card also
-shows the title at the top of the card.
+Write a title when the message is only a card. Otherwise the feed previews it as `Card`. Without a
+title, Teamster falls back to the `summary` annotation or attribute. For an Alertmanager group, it
+uses the common `summary` annotation, then `alertname`, then `Update`. A channel post with a card
+also shows the title at the top of the card.
 
 A minimal message text for an Alertmanager group of one alert:
 
@@ -54,19 +54,20 @@ is written for, or leave all unticked for any.
 
 * A Teams V2 endpoint offers only templates that handle Teams V2 payloads.
 * A route whose selector pins `teamster_source` offers only templates for that webhook.
-* An event that reaches a template not written for its webhook gets its webhook's default template
-  instead, or the built-in message when there is none, and a warning is logged.
+* If an event reaches a template that was not written for its webhook, the event gets the default
+  template of its webhook instead. If there is none, it gets the built-in message. Teamster logs a
+  warning.
 
 ### Preview it
 
 A template's page shows the rendered preview against a sample event. Press **Edit** to change the
-template: the page switches to the editor without reloading, with the presets, the card palette
-and a live preview. **Cancel** goes back to the page; a save that fails keeps what you typed.
+template: the page switches to the editor without reloading, with the presets, the card palette and
+a live preview. **Cancel** goes back to the page. If a save fails, the editor keeps what you typed.
 **Delete** is on the template's page.
 
-The preview renders the template against a sample payload for each webhook, and can show the JSON
-the bot would send for a channel post and for a chat. Every sample is rendered for the same sample
-person, so a template that greets its reader shows what they would read.
+The preview renders the template against a sample payload for each webhook. It can show the JSON
+that the bot sends for a channel post and for a chat. Every sample is rendered for the same sample
+person, so a template that greets its reader shows what the reader sees.
 
 The sample list offers only the samples of the webhooks the template is ticked for, and all of them
 when none is ticked. Choosing a preset ticks its webhook and switches to one of its samples. The
@@ -75,8 +76,9 @@ samples are:
 * Alertmanager: **Alertmanager: alert firing**, **Alertmanager: alert resolved** and
   **Alertmanager: several alerts in one notification**.
 * Universal: **Universal: disk almost full, open**, **Universal: disk almost full, closed**,
-  **Universal: maintenance notice (one-off)** and **Universal: password reminder to one person**, a
-  one-off message to one recipient with the attributes `expires_at` and `reset_url`.
+  **Universal: maintenance notice (one-off)** and **Universal: password reminder to one person**.
+  The last sample is a one-off message to one recipient with the attributes `expires_at` and
+  `reset_url`.
 * Teams V2: **Teams V2: build failed** and **Teams V2: card with long facts**.
 
 ### Attach it
@@ -110,9 +112,9 @@ A label key that cannot follow a dot needs `index`:
 {{ index .Event.Labels "app.kubernetes.io/name" }}
 ```
 
-Use `default` for a key an event may not set, and `toJSON` to embed a structure in a card. To
-take a value apart — split lines, match a pattern, strip a prefix — use the
-[sprig functions](../../reference/template-data/#functions).
+Use `default` for a key that an event does not always set, and `toJSON` to embed a structure in a
+card. To take a value apart (split lines, match a pattern, strip a prefix), use the [sprig
+functions](../../reference/template-data/#functions).
 
 ## List the alerts of a group
 
@@ -139,8 +141,8 @@ the title.
 
 {{< callout type="warning" >}}
 A preset only seeds a new installation. An installation seeded by 0.11.0 or earlier keeps its old
-**Alertmanager (default)** template, which shows a group without its alerts and with the shared
-`alertname` as its title. To update it, open the template, pick **Alertmanager alert** under
+**Alertmanager (default)** template. That template shows a group without its alerts and with the
+shared `alertname` as its title. To update it, open the template, pick **Alertmanager alert** under
 **Start from a preset**, confirm, and save. This replaces the title, text and card, so copy any
 changes of your own first.
 {{< /callout >}}
@@ -191,11 +193,11 @@ that webhook already has one:
 | Universal webhook (default) | The sender's own card or text when it sent one, otherwise a state-coloured card: summary, state, description, labels and the URL |
 | Teams V2 webhook (default) | The payload's card, a MessageCard converted to one, or its text alone |
 
-They are ordinary templates. Edit them freely; a deleted preset is not recreated.
+They are ordinary templates. You can edit them freely. Teamster does not recreate a deleted preset.
 
 A template that a route or a Teams V2 webhook still uses cannot be deleted. Teamster names the
-routes and webhooks instead, so you can choose another template there first; those you may not read
-are only counted. `DELETE /api/templates/{id}` answers `409 Conflict` with the same message.
+routes and webhooks instead, so you can choose another template there first. It only counts the ones
+you cannot read. `DELETE /api/templates/{id}` answers `409 Conflict` with the same message.
 
 The global default route has its own template, chosen on its row in the Routes panel or with
 `PUT /api/routes/global-default` and `{"template_id": "…"}`. Without one it sends the built-in
@@ -218,7 +220,7 @@ Without JavaScript the fields are plain text boxes.
 
 The keys and values come from sampling every Alertmanager and universal event, whether or not a
 route matches it. Attribute and annotation **values are never stored**, only their keys. Label
-values are stored, so only a role that may edit templates or routes can read them, at
+values are stored, so only a role that can edit templates or routes can read them, at
 `GET /api/samples`.
 
 Sampling is on by default. The values shown are the defaults:
@@ -261,9 +263,9 @@ curl -H "Authorization: Bearer <token>" -H 'Content-Type: application/json' \
 
 ## Migrate templates from before 0.9.0
 
-Templates written against the old `.Alert` data were rewritten by the migration that introduced
-events: `.Alert.Status` became `.Event.State`, `.Alert.Fingerprint` became `.Event.Key`, and
-`.Alert.Annotations` and its siblings moved into `.Event.Alertmanager`, or `.Event.Universal` for a
-template that handles only the universal webhook. Templates you keep outside Teamster need the same
-change. See
-[ADR 0056](https://github.com/pflege-de-labs/teamster/blob/main/docs/adr/0056-events-not-alerts.md).
+The migration that introduced events rewrote templates written against the old `.Alert` data.
+`.Alert.Status` became `.Event.State`, and `.Alert.Fingerprint` became `.Event.Key`.
+`.Alert.Annotations` and its siblings moved into `.Event.Alertmanager`, or into `.Event.Universal`
+for a template that handles only the universal webhook. Templates you keep outside Teamster need the
+same change. See [ADR
+0056](https://github.com/pflege-de-labs/teamster/blob/main/docs/adr/0056-events-not-alerts.md).

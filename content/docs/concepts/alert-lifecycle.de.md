@@ -4,14 +4,14 @@ weight: 2
 ---
 
 Teamster merkt sich, welche Nachricht es zu welchem Alarm gesendet hat. Nur deshalb kann es eine
-Karte aktualisieren, solange ein Alarm aktiv ist, und sie ändern, wenn der Alarm aufgelöst wird,
-statt jedes Mal eine neue Karte zu posten.
+Karte aktualisieren, solange ein Alarm aktiv ist. Wenn der Alarm aufgelöst wird, ändert es dieselbe
+Karte. Es postet also nicht jedes Mal eine neue Karte.
 
 ## Ereignisse und Keys {#events-and-keys}
 
 Jeder Webhook wird in ein *Ereignis* umgewandelt. Eine Alertmanager-Benachrichtigung ist ein
-Ereignis, gleich wie viele Alarme Alertmanager darin gruppiert hat, sodass sich die Gruppe eine
-Karte teilt; ein Aufruf des universellen Webhooks ist ein Ereignis.
+Ereignis, gleich wie viele Alarme Alertmanager darin gruppiert hat. Die Gruppe teilt sich also eine
+Karte. Ein Aufruf des universellen Webhooks ist ein Ereignis.
 
 Der **Key** eines Ereignisses gibt an, welches frühere Ereignis es fortsetzt:
 
@@ -47,8 +47,8 @@ geändert haben, über die sie kam.
 
 * **In einem Kanal** wird die Karte ein letztes Mal bearbeitet und zeigt den aufgelösten Zustand.
 * **In einem Chat** sendet Teamster eine neue Nachricht. Teams benachrichtigt bei einer Bearbeitung
-  niemanden; eine an Ort und Stelle geschlossene Karte ließe die Person in Rufbereitschaft nie
-  erfahren, dass der Alarm aufgelöst ist.
+  niemanden. Eine an Ort und Stelle geschlossene Karte sagt der Person in Rufbereitschaft nie, dass
+  der Alarm aufgelöst ist.
 
 Danach wird der gespeicherte Datensatz gelöscht. Ein geschlossenes Ereignis für einen Key ohne
 offene Nachricht stellt nichts zu.
@@ -85,7 +85,7 @@ dasselbe Ereignis zweimal gleichzeitig an, etwa bei zwei Replikaten, gewinnt ein
 andere erhält ein `502`, und seine Wiederholung bearbeitet die Karte, die der Gewinner gepostet hat.
 
 Einen Anspruch, den ein abgestürzter Prozess hinterlassen hat, übernimmt der nächste Versuch, sobald
-`max(30s, 3 × bot.timeout-sec)` vergangen ist. Es gibt keinen Aufräumjob; die Wiederherstellung
+`max(30s, 3 × bot.timeout-sec)` vergangen ist. Es gibt keinen Aufräumjob. Die Wiederherstellung
 geschieht bei der nächsten Zustellung.
 
 ## Verwandte Themen {#related}

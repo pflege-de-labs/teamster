@@ -3,14 +3,13 @@ title: Alert lifecycle
 weight: 2
 ---
 
-Teamster remembers which message it sent for which alert. That is what lets it update a card
-while an alert is firing and change it when the alert clears, instead of posting a new card each
-time.
+Teamster remembers which message it sent for which alert. That is how it can update a card while an
+alert is firing and change it when the alert clears. It does not post a new card each time.
 
 ## Events and keys
 
 Every webhook is turned into an *event*. An Alertmanager notification is one event, however many
-alerts Alertmanager grouped into it, so the group shares one card; a universal post is one event.
+alerts Alertmanager grouped into it, so the group shares one card. A universal post is one event.
 
 An event's **key** says which earlier event it continues:
 
@@ -44,8 +43,8 @@ A closed event finds the messages stored for its key, not the ones the routes wo
 card still clears after you change the routes it came through.
 
 * **In a channel**, the card is edited one last time to show the resolved state.
-* **In a chat**, Teamster sends a new message. Teams does not notify anyone of an edit, so a card
-  closed in place would leave the person on call never told that it cleared.
+* **In a chat**, Teamster sends a new message. Teams does not notify anyone of an edit. A card
+  closed in place never tells the person on call that it cleared.
 
 The stored record is then deleted. A closed event for a key with no open message delivers nothing.
 
@@ -77,7 +76,7 @@ event arrives twice at once, for example at two replicas, one wins and posts. Th
 `502`, and its retry edits the card the winner posted.
 
 A claim left behind by a process that died is taken over by the next attempt once
-`max(30s, 3 × bot.timeout-sec)` has passed. There is no cleanup job; recovery happens on the next
+`max(30s, 3 × bot.timeout-sec)` has passed. There is no cleanup job. Recovery happens on the next
 delivery.
 
 ## Related

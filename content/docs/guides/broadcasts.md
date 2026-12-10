@@ -12,8 +12,8 @@ You need the Teams bot configured. Everyone is:
   `bot.global-install` keeps, and
 * everyone who linked their chat and is not in that directory,
 
-each once. Without `bot.global-install`, that is only the people who linked a chat. People who
-blocked the bot are still sent to; if the send fails, they are counted as unreachable.
+each once. Without `bot.global-install`, that is only the people who linked a chat. Teamster still
+sends to people who blocked the bot. If the send fails, it counts them as unreachable.
 
 ## Send a broadcast
 
@@ -21,10 +21,10 @@ blocked the bot are still sent to; if the send fails, they are counted as unreac
 
 ### Get the level everyone
 
-Broadcasting takes the message level **anyone, and broadcast to everyone** (`everyone` in the
-API), which includes naming anyone. Admins hold it.
-An admin grants it to others under **Who may message people** on **/admin/access**; see
-[Let someone message people](../roles/#let-someone-message-people).
+Broadcasting takes the message level **anyone, and broadcast to everyone** (`everyone` in the API),
+which includes naming anyone. Admins hold it. An admin grants it to others under **Who may message
+people** on **/admin/access**. See [Let someone message
+people](../roles/#let-someone-message-people).
 
 ### Issue a token that may broadcast
 
@@ -43,9 +43,9 @@ Like every token, it broadcasts only while its creator still holds the level. Se
 
 Create or edit a route that selects the message, for example `{"kind": "office-notice"}`, and set
 **Delivers to** to **Any person named in the message**. Everyone gets their own copy, rendered for
-them, so the template can use `.Recipient`. A person in the directory has their whole Entra
-profile there; someone who only linked a chat has just `ID` and `DisplayName`. See
-[Template data](../../reference/template-data/#recipient).
+them, so the template can use `.Recipient`. A person in the directory has their whole Entra profile
+there. Someone who linked only a chat has `ID` and `DisplayName` and nothing else. See [Template
+data](../../reference/template-data/#recipient).
 
 A broadcast is routed like any message. Channels and linked chats it matches get it during the
 request. Only the routes that deliver to **Any person named in the message** send it to everyone.
@@ -60,9 +60,9 @@ curl -H "Authorization: Bearer <token>" -H 'Content-Type: application/json' \
   http://localhost:8080/webhook/universal
 ```
 
-The repository has the same as `samples/universal-broadcast.json`. A broadcast may not carry
-`recipients`, the `teamster_recipient` label or a `state`: it is delivered once and never updated
-or closed.
+The repository has the same as `samples/universal-broadcast.json`. A broadcast must not carry
+`recipients`, the `teamster_recipient` label or a `state`. Teamster delivers it once and never
+updates or closes it.
 
 ### Read the answer
 
@@ -88,17 +88,17 @@ curl -H "Authorization: Bearer <token>" http://localhost:8080/webhook/broadcasts
 `total`, `delivered`, `unreachable` (blocked or removed the bot) and `failed` count people. A token
 of anyone else gets `404`.
 
-**Broadcasts** in the admin UI (**/admin/broadcasts**) lists your own broadcasts, and everyone's
-for admins. It appears when the bot is configured and you may broadcast. `GET /api/broadcasts`
-returns the same list. Finished broadcasts are kept for 30 days.
+**Broadcasts** in the admin UI (**/admin/broadcasts**) lists your own broadcasts, and everyone's for
+admins. It appears when the bot is configured and you can broadcast. `GET /api/broadcasts` returns
+the same list. Finished broadcasts are kept for 30 days.
 
 ## Know what to expect
 
 * Every replica with a bot looks for waiting broadcasts and sends one at a time, 25 people per
   step, `webhook.fanout-concurrency` at once.
-* If a replica stops, another takes the broadcast over within about two minutes, from the last
-  step it recorded. Up to 25 people may get it twice.
-* Every send is paced with the rest of the bot's calls, so a large broadcast takes its time; see
+* If a replica stops, another takes the broadcast over within about two minutes, from the last step
+  it recorded. Up to 25 people can get it twice.
+* Every send is paced with the rest of the bot's calls, so a large broadcast takes its time. See
   [Pace the calls to Teams](../teams-bot/#pace-the-calls-to-teams).
 * A send Teams throttles (`429`) or finds unavailable (`503`) is retried after its `Retry-After`.
   Any other failed send is counted, not retried. So is a send still waiting a minute into its

@@ -48,7 +48,7 @@ metrics:
 
 The listener is separate from the admin UI's, is not authenticated, and defaults to loopback,
 because the attributes name routes, templates and channels. Bind it to an address your Prometheus
-can reach, such as `:9090`, deliberately. It may not share `server.addr`.
+can reach, such as `:9090`, deliberately. It must not share `server.addr`.
 
 {{< /tab >}}
 {{< tab name="OTLP push" >}}
@@ -82,16 +82,16 @@ metrics:
 ```
 
 The chart binds the listener to all interfaces, publishes a `metrics` port on the Service, and
-refuses a loopback `addr`. Admit only Prometheus with a NetworkPolicy. For OTLP, set
-`otlp-endpoint` under `config.settings.metrics`; push-only renders no port and no ServiceMonitor.
-See [Helm values](../../reference/helm-values/).
+refuses a loopback `addr`. Admit only Prometheus with a NetworkPolicy. For OTLP, set `otlp-endpoint`
+under `config.settings.metrics`. A push-only setup renders no port and no ServiceMonitor. See [Helm
+values](../../reference/helm-values/).
 
 {{< /tab >}}
 {{< /tabs >}}
 
 Every key, with its `TEAMSTER_METRICS_*` variable, is in
 [Configuration](../../reference/configuration/). Teamster refuses to start with `enabled: true`,
-`prometheus: false` and no `otlp-endpoint`, since nothing would be exported.
+`prometheus: false` and no `otlp-endpoint`, because nothing is exported.
 
 ### Alert on what needs a person
 
@@ -113,7 +113,7 @@ sum by (route) (increase(teamster_deliveries_total{outcome="app_missing"}[15m]))
 ```
 
 Go runtime metrics use OpenTelemetry's names, such as `go_memory_used_bytes`, not the
-`go_memstats_*` an older dashboard may expect.
+`go_memstats_*` names that an older dashboard can expect.
 
 ### Tell throttling from a stuck run
 
@@ -130,9 +130,9 @@ sum by (api) (rate(teamster_throttled_total[5m]))
 histogram_quantile(0.95, sum(rate(teamster_pacing_wait_seconds[5m])))
 ```
 
-If the Bot Connector is throttled often, lower `bot.pacing.rate`; with several replicas, check that
-their rates add up to no more than the tenant's budget. See
-[Pace the calls to Teams](../teams-bot/#pace-the-calls-to-teams).
+If the Bot Connector is throttled often, lower `bot.pacing.rate`. With several replicas, make sure
+that their rates add up to no more than the tenant's budget. See [Pace the calls to
+Teams](../teams-bot/#pace-the-calls-to-teams).
 
 ### Enable native histograms in Prometheus
 
@@ -157,8 +157,8 @@ This rule fires exactly when that has happened:
 count without(le) (http_server_request_duration_seconds_bucket) == 1
 ```
 
-To check by hand, compare the two shapes. The text form shows few `_bucket` lines; the protobuf
-form is the full histogram:
+To check by hand, compare the two shapes. The text form shows few `_bucket` lines. The protobuf form
+is the full histogram:
 
 ```bash
 curl -s localhost:9090/metrics | grep -c '_bucket'
@@ -185,10 +185,10 @@ readinessProbe:
 
 The Helm chart sets these by default.
 
-* Liveness ignores the database on purpose. Restarting does not bring a database back; it turns an
+* Liveness ignores the database on purpose. Restarting does not bring a database back. It turns an
   outage into a crash loop.
-* Readiness ignores Microsoft Graph on purpose. Taking the instance out of rotation when Graph is
-  down would close the admin UI exactly when you want to see why delivery fails.
+* Readiness ignores Microsoft Graph on purpose. If Graph is down, taking the instance out of
+  rotation closes the admin UI exactly when you want to see why delivery fails.
 * Readiness fails as soon as a shutdown begins, so a rolling update stops sending traffic before
   the process stops accepting it.
 

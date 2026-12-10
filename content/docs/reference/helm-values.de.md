@@ -144,9 +144,8 @@ Die Konfigurationsdatei, eingebunden unter `/etc/xdg/teamster/config.yaml`.
 | `config.settings` | siehe unten | Wird unverändert in `config.yaml` geschrieben. Die Schlüssel sind die von Teamster; siehe [Konfiguration](../configuration/). |
 
 `config.settings` setzt standardmäßig diese Werte. Jeder andere Schlüssel erhält den Standardwert
-der Anwendung. `database.*` schreibt das Chart aus den Werten unter [`database`](#database); mit
-`sqlite` ist `database.path` immer `persistence.mountPath` verbunden mit
-`database.sqlite.fileName`.
+der Anwendung. `database.*` schreibt das Chart aus den Werten unter [`database`](#database). Mit
+`sqlite` ist `database.path` immer `persistence.mountPath` verbunden mit `database.sqlite.fileName`.
 
 | Schlüssel | Standard |
 | --- | --- |

@@ -42,9 +42,9 @@ Ein Feld, das Entra für jemanden nicht kennt, ist leer. Alle Felder sind in
 
 ### Ein Token ausstellen, das Personen nennen darf {#issue-a-token-that-may-name-people}
 
-Eine Nachricht, die jemanden nennt, wird mit `403` abgewiesen, wenn ihr Token diese Personen nicht
-nennen darf. Setzen Sie unter **/admin/tokens** beim Ausstellen des Tokens für den Absender
-**Darf Empfänger nennen**:
+Teamster weist eine Nachricht, die jemanden nennt, mit `403` ab, wenn ihr Token diese Personen nicht
+nennen darf. Setzen Sie unter **/admin/tokens** beim Ausstellen des Tokens für den Absender **Darf
+Empfänger nennen**:
 
 | Auswahl | API-Wert | Das Token darf nennen |
 | --- | --- | --- |
@@ -54,10 +54,10 @@ nennen darf. Setzen Sie unter **/admin/tokens** beim Ausstellen des Tokens für 
 | beliebige, und Rundsendung | `everyone` | Jede Person, und [alle auf einmal](../broadcasts/). |
 
 **beliebige** wird nur angeboten, wenn ein Administrator Ihnen erlaubt hat, beliebige Personen
-anzuschreiben; siehe [Jemanden Personen anschreiben lassen](../roles/#let-someone-message-people).
-Ein Absender für ablaufende Passwörter braucht diese Stufe. **nur mich** passt zu einem Skript,
-das seinen eigenen Autor benachrichtigt. Die Einzelheiten stehen unter
-[Ein Token Personen nennen lassen](../webhook-tokens/#let-a-token-name-people).
+anzuschreiben. Siehe [Jemanden Personen anschreiben lassen](../roles/#let-someone-message-people).
+Ein Absender für ablaufende Passwörter braucht diese Stufe. **nur mich** passt zu einem Skript, das
+seinen eigenen Autor benachrichtigt. Die Einzelheiten stehen unter [Ein Token Personen nennen
+lassen](../webhook-tokens/#let-a-token-name-people).
 
 ### Die Personen in der Nachricht nennen {#name-the-people-in-the-message}
 
@@ -155,8 +155,8 @@ Alles ohne `@`, das keine GUID ist, wird mit `invalid-address` beantwortet.
 * **Eine Adresse, die zwei Personen teilen.** Eine E-Mail-Adresse oder ein Alias, den mehr als ein
   Benutzer trägt, nennt niemanden eindeutig. Sie wird mit `ambiguous-address` beantwortet: Nennen
   Sie die Person stattdessen über UPN oder Objekt-ID.
-* **nur mich.** Ein auf seinen Ersteller beschränktes Token darf jede der drei Formen verwenden,
-  solange die Adresse auf die eigene Objekt-ID des Erstellers aufgelöst wird.
+* **nur mich.** Ein auf seinen Ersteller beschränktes Token darf jede der drei Formen verwenden. Die
+  Adresse muss auf die eigene Objekt-ID des Erstellers aufgelöst werden.
 
 ## Wissen, was jede Person sieht {#know-what-each-person-sees}
 
@@ -205,9 +205,9 @@ bot:
 
 Die Verteilung einer Anfrage muss innerhalb von `server.write-timeout` abgeschlossen sein. Erhöhen
 Sie diesen Wert, wenn Sie die Grenzen erhöhen. Jeder Versand wartet außerdem, bis die Taktung des
-Bots ihn an die Reihe lässt, und ein gedrosselter wartet sein `Retry-After` ab. Ein Versand, der
-über die Frist hinaus warten müsste, schlägt fehl; der Absender erhält ein `502` und wiederholt.
-Siehe [Aufrufe an Teams takten](../teams-bot/#pace-the-calls-to-teams).
+Bots ihn an die Reihe lässt, und ein gedrosselter wartet sein `Retry-After` ab. Ein Versand schlägt
+fehl, wenn seine Wartezeit die Frist überschreitet. Der Absender erhält dann ein `502` und
+wiederholt. Siehe [Aufrufe an Teams takten](../teams-bot/#pace-the-calls-to-teams).
 
 Den Entwurf beschreibt
 [ADR 0063](https://github.com/pflege-de-labs/teamster/blob/main/docs/adr/0063-a-message-names-its-recipients.md).

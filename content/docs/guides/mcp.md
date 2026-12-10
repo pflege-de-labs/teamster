@@ -3,8 +3,9 @@ title: Connect an AI assistant over MCP
 weight: 23
 ---
 
-Let an AI assistant such as Claude Code read, and optionally change, your templates, destinations
-and routes through Teamster's MCP endpoint, as the person who gave it a token.
+Let an AI assistant such as Claude Code read your templates, destinations and routes through
+Teamster's MCP endpoint. Optionally, it can also change them. It acts as the person who gave it a
+token.
 
 MCP is off until an operator turns it on. Nothing below works before that.
 
@@ -19,8 +20,8 @@ mcp:
 Or `TEAMSTER_MCP_ENABLED=true` and `TEAMSTER_MCP_READ_ONLY=true`. Both default to `false`. See
 [Configuration](../../reference/configuration/#mcp).
 
-`read-only` is a deployment-wide switch. With it on, the endpoint offers no write tool and refuses
-a write even if a client calls one, whatever the token or its user allows.
+`read-only` is a deployment-wide switch. With it on, the endpoint offers no write tool. It refuses a
+write even if a client calls one, whatever the token or its user allows.
 
 ## Mint a token
 
@@ -32,13 +33,13 @@ Every signed-in user, a viewer included, can mint an MCP token. It is separate f
 ### Create it
 
 Open **Access → Access tokens** (**/admin/tokens**) and find **MCP access tokens**. Name the token
-after the client, for example `claude-code-laptop`; names are unique per user. Choose the **Access**:
-**read only**, or **read and write**. Select **Create token**.
+after the client, for example `claude-code-laptop`. Names are unique per user. Choose the
+**Access**: **read only**, or **read and write**. Select **Create token**.
 
 ### Copy it
 
-The token, starting with `tmcp_`, is shown once. Teamster stores only a digest, so it cannot show it
-again. Put it in the client's secret store.
+Teamster shows the token once. It starts with `tmcp_`. Teamster stores only a digest, so it cannot
+show the token again. Put it in the client's secret store.
 
 {{% /steps %}}
 
@@ -52,8 +53,8 @@ Minting and revoking are recorded in the [audit trail](../audit-trail/).
 A token acts as the person who minted it, with their permissions as they are now, and never more.
 
 * It stops working when its creator is disabled.
-* **Read only** cannot write, whatever the creator may do. **Read and write** can change what the
-  creator may change, and only while `mcp.read-only` is off.
+* **Read only** cannot write, whatever the creator is allowed to do. **Read and write** can change
+  what the creator can change, and only while `mcp.read-only` is off.
 * It opens `/mcp` only. It does not open the webhooks or `/api`.
 * Every call goes through the admin API as the creator, so roles, grants and ownership apply as in
   the UI. See [Manage roles and access](../roles/).
@@ -66,8 +67,8 @@ The tools:
 | Write | `create_template`, `update_template`, `delete_template`, `create_destination`, `update_destination`, `delete_destination`, `create_route`, `update_route`, `delete_route` |
 
 Write tools go only to a **read and write** token while `mcp.read-only` is off.
-`list_sampled_labels` needs [event samples](../../reference/configuration/#event-samples)
-on, and a user who may edit templates or routes.
+`list_sampled_labels` needs [event samples](../../reference/configuration/#event-samples) on, and a
+user who can edit templates or routes.
 
 ## Connect an assistant
 
@@ -113,18 +114,25 @@ Claude Code asks for two values:
 * **MCP token**: the `tmcp_` token you minted. The plugin keeps it in Claude Code's secure
   credential storage.
 
-The skill guides the assistant through routing an alert: read the sampled labels, dry-run with
-`match_route`, pick a destination, preview the template, write the route and confirm with
-`match_route` again. It asks you before it deletes anything.
+The skill guides the assistant through routing an alert in this order:
+
+* Read the sampled labels.
+* Dry-run with `match_route`.
+* Pick a destination.
+* Preview the template.
+* Write the route.
+* Confirm with `match_route` again.
+
+It asks you before it deletes anything.
 
 ## Keep it safe
 
-Label values, annotations, template text and the names others chose reach the assistant, and anyone
-who can send an event or edit a record can write text there. Treat it as untrusted input.
+Label values, annotations, template text and the names others chose reach the assistant. Anyone who
+can send an event or edit a record can write text there. Treat it as untrusted input.
 
 * **Prefer a read only token.** Mint a **read and write** token only for an assistant that must
   change things.
-* **Set `mcp.read-only`** on a deployment where no assistant should ever write.
+* **Set `mcp.read-only`** on a deployment where no assistant is ever allowed to write.
 * **Give each client its own token**, so you can revoke one without breaking the others.
 * **Audit it.** Changes made through MCP appear in the audit trail with `via` set to `mcp`, under
   the name of the token's creator.

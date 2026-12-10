@@ -19,12 +19,12 @@ Datenbank.
 Weil das Bundle keine Zugangsdaten enthält, können Sie es neben der übrigen Konfiguration einer
 Installation einchecken. Dort, wo das Bundle ankommt:
 
-* Stellen Sie neue Zugriffstoken für Webhooks aus; siehe
-  [Webhook-Absender authentifizieren](../webhook-tokens/).
-* Datensätze, die das Bundle anlegt, gehören den Administratoren, bis jemand sie teilt; siehe
+* Stellen Sie neue Zugriffstoken für Webhooks aus. Siehe [Webhook-Absender
+  authentifizieren](../webhook-tokens/).
+* Datensätze, die das Bundle anlegt, gehören den Administratoren, bis jemand sie teilt. Siehe
   [Rollen und Freigaben verwalten](../roles/).
-* Personen verknüpfen ihre Chats erneut; siehe
-  [Den Teams-Bot einrichten](../teams-bot/#link-a-persons-chat).
+* Personen verknüpfen ihre Chats erneut. Siehe [Den Teams-Bot
+  einrichten](../teams-bot/#link-a-persons-chat).
 
 {{< callout type="warning" >}}
 Ein Import lehnt ein Bundle mit einer Route ab, die an eine Person zustellt, statt eine Route
@@ -39,10 +39,10 @@ Auf der Kommandozeile:
 teamster export -o teamster.json
 ```
 
-`teamster export` liest die Datenbank direkt und funktioniert daher, ob der Server läuft oder
-nicht. Ohne `-o` schreibt es auf stdout. Es migriert das Schema nie; eine Datenbank mit
-ausstehenden Migrationen wird abgelehnt. Der Export auf der Kommandozeile enthält nur Team- und
-Kanal-IDs, ohne ihre Namen.
+`teamster export` liest die Datenbank direkt und funktioniert daher, ob der Server läuft oder nicht.
+Ohne `-o` schreibt es auf stdout. Es migriert das Schema nie. Eine Datenbank mit ausstehenden
+Migrationen lehnt es ab. Der Export auf der Kommandozeile enthält nur Team- und Kanal-IDs, ohne ihre
+Namen.
 
 Über HTTP, als Administrator:
 
@@ -72,9 +72,9 @@ teamster import teamster.json
 teamster import teamster.json --mode replace --dry-run
 ```
 
-Beide Modi prüfen zuerst das ganze Bundle und wenden es in einer Transaktion an; ein Bundle, das
-sich nicht anwenden lässt, ändert also nichts. `--dry-run` führt den echten Import aus und rollt
-ihn zurück, daher ist die Vorschau exakt.
+Beide Modi prüfen zuerst das ganze Bundle und wenden es in einer Transaktion an. Ein Bundle, das
+sich nicht anwenden lässt, ändert also nichts. `--dry-run` führt den echten Import aus und rollt ihn
+zurück, daher ist die Vorschau exakt.
 
 Über HTTP, als Administrator:
 
@@ -85,9 +85,9 @@ curl -u admin:<password> -X POST --data-binary @teamster.json \
 
 ## In einen anderen Tenant umziehen {#move-to-another-tenant}
 
-IDs bleiben erhalten; ein Bundle erneut dort zu importieren, wo es herkommt, ändert also nichts.
-Team- und Kanal-IDs gehören allerdings zu einem Tenant: Ein Bundle, das in einen anderen Tenant
-gebracht wird, lässt sich sauber importieren und stellt dann nirgendwohin zu.
+IDs bleiben erhalten. Ein Bundle erneut dort zu importieren, wo es herkommt, ändert also nichts.
+Team- und Kanal-IDs gehören allerdings zu einem Tenant. Ein Bundle, das Sie in einen anderen Tenant
+bringen, lässt sich sauber importieren. Es stellt dann nirgendwohin zu.
 
 Der HTTP-Import nennt die Ziele, die dieser Tenant nicht auflösen kann. Korrigieren Sie nach dem
 Import die Team- und Kanal-IDs dieser Ziele

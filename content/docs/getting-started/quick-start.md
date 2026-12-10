@@ -119,7 +119,7 @@ Leave **Refines** empty, so this is a root route.
 
 ### Issue a token for the sender
 
-Open <http://localhost:8080/admin/tokens>. Create a token named `quick-start` that may send to the
+Open <http://localhost:8080/admin/tokens>. Create a token named `quick-start` that can send to the
 universal webhook, and copy it. It is shown only once.
 
 ```bash

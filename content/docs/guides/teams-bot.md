@@ -4,7 +4,7 @@ weight: 3
 ---
 
 The Teams bot posts and edits every channel card, and sends alerts to a person's own chat. Without
-it, nothing reaches Teams: startup logs that, and every channel delivery fails with `502`. This
+it, nothing reaches Teams. Startup logs that, and every channel delivery fails with `502`. This
 guide sets the bot up, links people's chats, and installs the bot for everyone.
 
 The bot is a second Entra registration, separate from the `graph` one. Revoking or rotating one
@@ -34,8 +34,9 @@ bot:
 Deliver the secret as `TEAMSTER_BOT_CLIENT_SECRET`. With the Helm chart, put the settings under
 `config.settings.bot` and the secret in `credentials.botClientSecret`.
 
-Set `bot.tenant-id`, `bot.client-id` and `bot.client-secret` together: setting only some of them
-is rejected at startup. `bot.tenant-id` may stay empty when `bot.tenant-type` is `multi`.
+Set `bot.tenant-id`, `bot.client-id` and `bot.client-secret` together. At startup, Teamster rejects
+a configuration that sets only some of them. `bot.tenant-id` can stay empty when `bot.tenant-type`
+is `multi`.
 
 ### Match the tenant type
 
@@ -54,9 +55,9 @@ Turning the bot on registers `POST /bot/messages`, where Teams delivers activiti
 it from the internet. With the Helm chart, expose it on the Ingress or on `httpRoute.external`,
 never only on `httpRoute.internal`.
 
-The endpoint carries no Teamster credential. Each request is checked against Microsoft's signature,
-using the Bot Framework metadata document at `bot.metadata-url`. Keep that URL `https`; Teamster
-refuses to start with it empty or plain `http`.
+The endpoint carries no Teamster credential. Teamster checks each request against Microsoft's
+signature. It uses the Bot Framework metadata document at `bot.metadata-url` for this. Keep that URL
+`https`. Teamster refuses to start with it empty or plain `http`.
 
 ### Package and install the Teams app
 
@@ -67,7 +68,7 @@ placeholders, and upload it to Teams admin center. Then a team owner or Teams ad
 
 {{% /steps %}}
 
-Graph finds the app by its bot, so it matches `bot.client-id`; the manifest's own `id` does not
+Graph finds the app by its bot, so it matches `bot.client-id`. The manifest's own `id` does not
 matter here.
 
 ## Check where the app is installed
@@ -92,8 +93,11 @@ team the bot has not heard from yet is reached through `bot.service-url` (defaul
 asking whether it is installed.
 
 {{< callout type="info" >}}
-Not yet confirmed against a real tenant: posting to private and shared channels, editing a card
-through its stored conversation id, and whether an app upgrade re-sends install events.
+Not yet confirmed against a real tenant:
+
+* Posting to private and shared channels.
+* Editing a card through its stored conversation id.
+* Whether an app upgrade re-sends install events.
 {{< /callout >}}
 
 ## Link a person's chat
@@ -102,11 +106,10 @@ A route can deliver to one person's chat instead of a channel. That person links
 
 With [`bot.global-install`](#install-the-bot-for-everyone) on, skip this: signing in finds your chat
 from your Entra account, and **My notifications** says whether it did. If the bot has no chat with
-you
-yet, **Set up my chat now** installs it
-([ADR 0065](https://github.com/pflege-de-labs/teamster/blob/main/docs/adr/0065-your-own-chat-is-found-from-your-sign-in.md)).
-Behind Keycloak, the user's Entra object id has to reach Teamster; see
-[Configure Keycloak](../keycloak/).
+you yet, **Set up my chat now** installs it ([ADR
+0065](https://github.com/pflege-de-labs/teamster/blob/main/docs/adr/0065-your-own-chat-is-found-from-your-sign-in.md)).
+Behind Keycloak, the user's Entra object id must reach Teamster. See [Configure
+Keycloak](../keycloak/).
 
 Otherwise:
 
@@ -123,12 +126,12 @@ A script gets one from `POST /api/recipients/link` with a signed-in session:
 { "code": "AB3D-EFGH-J2MN", "expires_at": "2026-09-16T10:30:00Z" }
 ```
 
-Basic auth is refused on both, because it would bind every caller to the shared admin login.
+Both endpoints refuse basic auth, because it binds every caller to the shared admin login.
 
 ### Send the code to the bot
 
-Open a 1:1 chat with the bot in Teams, adding the app first if needed, and send the code. Pasting
-it after an `@`-mention of the bot works.
+Open a 1:1 chat with the bot in Teams and send the code. If the app is not installed, add it first.
+Pasting the code after an `@`-mention of the bot works.
 
 ### Wait for the confirmation
 
@@ -137,8 +140,8 @@ or used code gets a reply that does not say which.
 
 ### Point a route at the chat
 
-In the route's **Delivers to**, pick the person. An editor may pick only their own chat, an admin
-anyone's. A route delivers to one channel or one person, never both.
+In the route's **Delivers to**, pick the person. An editor can pick only their own chat. An admin
+can pick anyone's. A route delivers to one channel or one person, never both.
 
 {{% /steps %}}
 
@@ -165,12 +168,12 @@ In the personal chat, the bot answers these commands:
 | `unlink` | Stops alerts arriving here. `stop` and `unsubscribe` do the same. |
 
 Pick a command from the menu above the compose box, or type it. The command must be the whole
-message; `/help` with a slash works too, but Teams' own `/` menu may catch it first. Anything else
-is read as a link code.
+message. `/help` with a slash works too, but Teams' own `/` menu can catch it first. The bot reads
+anything else as a link code.
 
 In a team channel with the app installed, mention the bot: `@Teamster help`, `@Teamster status` or
 `@Teamster test`. `status` lists the destinations naming that channel and the routes posting to
-them; `test` posts a test alert to the channel. Both need a destination for the channel under
+them. `test` posts a test alert to the channel. Both need a destination for the channel under
 **Destinations**. The answer arrives in your message's thread. Group chats are not supported.
 
 If `test` gets no answer, the bot cannot send. Check the `bot reply` and `bot test` lines in the
@@ -189,23 +192,22 @@ A person has three ways out:
 Each removes the recipient and any alert cards still tracked for it.
 
 With `bot.global-install` on, only the last works, and only for an admin on **Recipients**. The bot
-answers `unlink` by saying IT manages the chat, **My notifications** has no Unlink button, and a
-removed app is reinstalled by the next run
-([ADR 0061](https://github.com/pflege-de-labs/teamster/blob/main/docs/adr/0061-no-opt-out-when-installed-for-everyone.md)).
+answers `unlink` by saying that IT manages the chat. **My notifications** has no Unlink button. The
+next run reinstalls a removed app ([ADR
+0061](https://github.com/pflege-de-labs/teamster/blob/main/docs/adr/0061-no-opt-out-when-installed-for-everyone.md)).
 
 ## Manage recipients
 
 **Delivery → Recipients** (`/admin/recipients`) lists everybody with a linked chat: display name (or
-subject),
-when they linked, and which routes deliver to them. Viewing needs `viewer`; unlinking needs
-`editor`.
+subject), when they linked, and which routes deliver to them. Viewing needs `viewer`. Unlinking
+needs `editor`.
 
 Unlinking removes the recipient even if a route still names them. That route then shows a "missing
 recipient" in `/admin/routing`.
 
 A permanent send failure, such as a person who uninstalled or blocked the bot, marks the row
-**blocked** with the reason and time. The mark is informational: the next alert is still attempted,
-and a successful send clears it.
+**blocked** with the reason and time. The mark is informational. Teamster still attempts the next
+alert, and a successful send clears the mark.
 
 The same list and unlink action are available as `GET /api/recipients` and
 `DELETE /api/recipients/{id}`.
@@ -253,13 +255,13 @@ or call
 After that:
 
 * A run every `bot.reconcile-interval` installs for new members and reinstalls for anyone who
-  removed the app. `0` runs only when an admin asks; any other value must be at least `5m`. Only one
+  removed the app. `0` runs only when an admin asks. Any other value must be at least `5m`. Only one
   replica runs at a time.
 * People who already have the app, from a setup policy for example, are only looked up. Without
   `TeamsAppInstallation.ReadWriteForUser.All`, Teamster installs nothing and only finds those chats.
 * A person who left is marked departed once the member listing no longer returns them, and removed
   30 days later.
-* Nobody can opt out; see [Stop alerts to a chat](#stop-alerts-to-a-chat).
+* Nobody can opt out. See [Stop alerts to a chat](#stop-alerts-to-a-chat).
 * The bot greets a new install with `bot.welcome-message` when it is set, and says nothing
   otherwise.
 
@@ -267,14 +269,13 @@ After that:
 installs with their reason. A run started by hand retries every failed install at once, so start one
 after granting a missing permission.
 
-A route can now deliver to **Any person named in the message**. Anyone who may edit routes may
+A route can now deliver to **Any person named in the message**. Anyone who can edit routes can
 create one. See [Send messages to individual people](../direct-messages/).
 
 ## Pace the calls to Teams
 
 Teams throttles the bot as a whole, across every channel post, chat message, broadcast and install.
-Teamster paces each call to the Bot Connector so that it stays under that limit instead of running
-into it:
+Teamster paces each call to the Bot Connector so that it stays under that limit:
 
 ```yaml
 bot:
@@ -288,22 +289,24 @@ bot:
     max-retry-wait: "30s"
 ```
 
-These are the defaults; a configuration without `bot.pacing` gets them. Each key has a
-`TEAMSTER_BOT_PACING_*` variable, listed in [Configuration](../../reference/configuration/#teams-bot).
-With the Helm chart, set them under `config.settings.bot.pacing`.
+These are the defaults. A configuration without `bot.pacing` gets them. Each key has a
+`TEAMSTER_BOT_PACING_*` variable, listed in
+[Configuration](../../reference/configuration/#teams-bot). With the Helm chart, set them under
+`config.settings.bot.pacing`.
 
 * **Divide the budget by the replica count.** Each replica has a budget of its own. With three
   replicas and a tenant budget of 30 calls a second, set `rate` and `burst` to `10`.
 * **A `429` holds back every call** until its `Retry-After` has passed, not only the one that got
   it.
-* **Only `429` and `503` are retried**, up to `retries` times. The wait follows `Retry-After`,
-  falls back to 1, 2 and 4 seconds, and never exceeds `max-retry-wait`. `0` retries fails a
-  throttled call at once. Nothing else is retried: after a `502` or `504` the message may already
-  have arrived.
+* **Only `429` and `503` are retried**, up to `retries` times. The wait follows `Retry-After`, falls
+  back to 1, 2 and 4 seconds, and never exceeds `max-retry-wait`. `0` retries fails a throttled call
+  at once. Nothing else is retried, because after a `502` or `504` the message can already have
+  arrived.
 * **A message that names people still has to finish within `server.write-timeout`.** A send that
-  would wait longer fails as transient, and the sender gets a `502` and retries.
+  waits longer fails as transient. The sender gets a `502` and retries.
 
 `teamster.throttled` counts how often Microsoft pushed back, and `teamster.pacing.wait` how long
-calls waited for their turn; see [Monitor Teamster](../observability/#tell-throttling-from-a-stuck-run).
-See [ADR 0085](https://github.com/pflege-de-labs/teamster/blob/main/docs/adr/0085-pace-bot-connector-calls.md)
+calls waited for their turn. See [Monitor
+Teamster](../observability/#tell-throttling-from-a-stuck-run). See [ADR
+0085](https://github.com/pflege-de-labs/teamster/blob/main/docs/adr/0085-pace-bot-connector-calls.md)
 for the design.

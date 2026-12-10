@@ -20,6 +20,10 @@ same thing — no more, no less.
 ## Translating
 
 * Formal address, "Sie", as the admin UI does. Present tense, active voice, short sentences.
+* Plain technical German: at most 20 words in an instruction and 25 in a description, one
+  subordinate clause per sentence. A condition comes before its action ("Wenn …, …").
+* Name the actor instead of "wird … durchgeführt" or "erfolgt". Pflicht heißt "muss", a choice
+  "kann". No "sollte", "könnte", "ggf.", "bzw." or "z. B." in prose.
 * Write German that a German operator would write, not a word-by-word copy. Rebuild sentences
   freely; keep every fact, step, warning and link.
 * Keep unchanged: front matter keys, `weight`, code blocks, commands, YAML, JSON, configuration

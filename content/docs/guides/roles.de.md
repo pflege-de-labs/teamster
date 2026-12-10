@@ -3,7 +3,7 @@ title: Rollen und Zugriff verwalten
 weight: 19
 ---
 
-Geben Sie Personen eine Rolle, fassen Sie sie in Gruppen zusammen, lassen Sie sie die Webhooks
+Geben Sie Personen eine Rolle und fassen Sie sie in Gruppen zusammen. Lassen Sie sie die Webhooks
 verwenden, teilen Sie einzelne Datensätze mit ihnen, und beschränken Sie eine Rolle auf bestimmte
 Teams und Kanäle.
 
@@ -23,7 +23,7 @@ Anmeldung.
 | `viewer` (**Betrachter**) | Sie lesen und den eigenen Chat verknüpfen oder die Verknüpfung aufheben |
 
 Ein Benutzer mit mehreren Rollen hat alle davon. Ein Benutzer ohne eine der drei bekommt
-`auth.default-role`; das kann `admin`, `editor`, `viewer` oder leer für keinen Zugriff sein. Siehe
+`auth.default-role`. Das kann `admin`, `editor`, `viewer` oder leer für keinen Zugriff sein. Siehe
 [Anmeldung einrichten](../signing-in/#decide-what-a-user-without-a-role-gets).
 
 Die Rolle wird bei der Anmeldung festgelegt. Eine Änderung beim Anbieter gilt, sobald sich die
@@ -42,39 +42,38 @@ oder umbenennt, macht die Verwaltungsoberfläche unbrauchbar.
 ## Prüfen, wer was darf {#check-who-may-do-what}
 
 * **Zugriff → Zugriffsübersicht** (**/admin/access**) erscheint in der Seitenleiste für
-  Administratoren und für alle, die
-  eine Berechtigung nennt, direkt oder über eine Gruppe, Anbietergruppe oder Rolle. Wer einen
-  Datensatz anlegt, wird sein Eigentümer und hat damit eine solche Berechtigung. Außer der Rolle
-  Administrator darf keine Rolle teilen (`share`); ein Bearbeiter, der nichts besitzt und keine
-  Berechtigung hat, sieht daher weder den Menüeintrag noch die Seite. Dort
-  [teilen sie mehrere Datensätze auf einmal](#share-several-records-at-once), und **Berechtigungen,
-  die Sie ändern dürfen** listet die Berechtigungen auf den Datensätzen, die sie teilen dürfen; der
-  Name jedes Datensatzes verlinkt auf ihn.
-* Administratoren sehen dort außerdem, wer an die Webhooks senden darf, wer Personen anschreiben
-  darf, jede Berechtigung unter **Alle Berechtigungen**, **Wer darf?** und die **Geltenden
-  Richtlinien**. **Wer darf?** stellt zwei Fragen, je eine pro Reiter, und jede Antwort nennt ihre
-  Gründe.
+  Administratoren und für alle, die eine Berechtigung nennt, direkt oder über eine Gruppe,
+  Anbietergruppe oder Rolle. Wer einen Datensatz anlegt, wird sein Eigentümer und hat damit eine
+  solche Berechtigung. Außer der Rolle Administrator darf keine Rolle teilen (`share`). Ein
+  Bearbeiter, der nichts besitzt und keine Berechtigung hat, sieht daher weder den Menüeintrag noch
+  die Seite. Dort [teilen sie mehrere Datensätze auf einmal](#share-several-records-at-once).
+  **Berechtigungen, die Sie ändern dürfen** listet die Berechtigungen auf den Datensätzen, die sie
+  teilen dürfen. Der Name jedes Datensatzes verlinkt auf ihn.
+* Administratoren sehen dort außerdem, wer an die Webhooks senden darf und wer Personen anschreiben
+  darf. Sie sehen außerdem jede Berechtigung unter **Alle Berechtigungen**, **Wer darf?** und die
+  **Geltenden Richtlinien**. **Wer darf?** stellt zwei Fragen, je eine pro Reiter, und jede Antwort
+  nennt ihre Gründe.
   * **Wer darf …?** nimmt eine Aktion und eine Ressource. Die Aktionsliste bietet nur Aktionen an,
-    die zur Ressource passen; `create` gehört nicht dazu. Optional grenzen Sie auf einen Benutzer,
+    die zur Ressource passen. `create` gehört nicht dazu. Optional grenzen Sie auf einen Benutzer,
     eine Gruppe, eine Anbietergruppe oder eine Rolle ein. Die Antwort listet jeden angemeldeten,
     nicht deaktivierten Benutzer, der darf, jeweils mit den Gründen: **direkt**, **Gruppe X**,
     **Anbietergruppe X** oder **Rolle X**. Die entscheidenden Richtlinien stehen eingeklappt unter
     **Richtlinien**, den Text einer Richtlinie klappen Sie unter ihrem Namen auf. Wer sich noch
     nicht angemeldet hat, steht nicht in der Liste. Ab 5000 Benutzern sagt die Seite, dass sie nur
-    die ersten gefragt hat. Eine Aktion, die nicht zur Ressource passt, wird als solche benannt.
-    Ältere Links mit `subject=`, `type=` und `id=` funktionieren weiterhin.
+    die ersten gefragt hat. Die Seite benennt eine Aktion, die nicht zur Ressource passt, als
+    solche. Ältere Links mit `subject=`, `type=` und `id=` funktionieren weiterhin.
   * **Was darf …?** nimmt einen Benutzer, eine Gruppe, eine Anbietergruppe oder eine Rolle, oder
     **Nicht aufgeführte Person**. Sie zeigt jeden Datensatz, auf dem der Empfänger handeln darf, mit
     `r w d a s` (oder **Eigentümer**, wie in [der Mehrfachauswahl](#share-several-records-at-once))
-    und den Gründen, danach seine Webhook- und Nachrichtenstufe mit ihren Gründen und was seine
-    Rollen auf ganzen Sammlungen erlauben. Ein Name, den niemand kennt, ergibt **Unter diesem Namen
-    ist nichts bekannt.**
+    und den Gründen. Danach zeigt sie seine Webhook- und Nachrichtenstufe mit ihren Gründen und was
+    seine Rollen auf ganzen Sammlungen erlauben. Ein Name, den niemand kennt, ergibt **Unter diesem
+    Namen ist nichts bekannt.**
 * **Mein Zugriff** im Kontomenü (**/admin/me**) zeigt jedem die eigenen Rollen, Gruppen, Webhooks
   und **Wen Sie anschreiben dürfen**. **Mit Ihnen geteilt** listet jeden mit ihm geteilten
-  Datensatz, mit Link, den Aktionen und **Über** wen: sich selbst, eine Gruppe, eine Anbietergruppe
-  oder eine Rolle. Darunter sagt je Rolle eine Zeile, was sie auf allen Datensätzen einer Art
-  erlaubt. Die zugrunde liegenden Cedar-Richtlinien stehen unter **Die zugrunde liegenden
-  Richtlinien anzeigen**.
+  Datensatz. Jeder Eintrag hat einen Link, die Aktionen und **Über** wen: sich selbst, eine Gruppe,
+  eine Anbietergruppe oder eine Rolle. Darunter sagt je Rolle eine Zeile, was sie auf allen
+  Datensätzen einer Art erlaubt. Die zugrunde liegenden Cedar-Richtlinien stehen unter **Die
+  zugrunde liegenden Richtlinien anzeigen**.
 
 Eine verweigerte Anfrage ist ein `403`, das die Rolle und die Ressource nennt.
 
@@ -89,25 +88,25 @@ Die Seite einer Gruppe hat drei Abschnitte: **Mitglieder**, **Was diese Gruppe d
 diese Gruppe verwalten darf**. Die Cedar-ID der Gruppe steht unter **Technische Details**.
 
 Auf der Seite einer Gruppe bietet **Mitglied hinzufügen** eine Liste von Benutzern, Gruppen und
-Anbietergruppen, jeweils mit einem Kennzeichen für die Art; durch Tippen suchen Sie nach Name,
-E-Mail oder ID. Die Liste beginnt mit den ersten 200 angemeldeten Benutzern; bei mehr Benutzern
+Anbietergruppen, jeweils mit einem Kennzeichen für die Art. Durch Tippen suchen Sie nach Name,
+E-Mail oder ID. Die Liste beginnt mit den ersten 200 angemeldeten Benutzern. Bei mehr Benutzern
 durchsucht die Eingabe von mindestens zwei Zeichen alle. Eine Anbietergruppe, mit der sich noch
 niemand angemeldet hat, steht nicht darin: Öffnen Sie **Nicht aufgeführte Person**, wählen Sie die
 Art und geben Sie ihren Namen ein. Die Mitgliederliste zeigt Namen, daneben die ID.
 
-Berechtigungen auf Datensätze und Webhook-Stufen lassen sich einer Gruppe genauso erteilen wie
-einem Benutzer. Jede Änderung einer Mitgliedschaft wird in derselben Transaktion im
-[Änderungsprotokoll](../audit-trail/) festgehalten.
+Berechtigungen auf Datensätze und Webhook-Stufen lassen sich einer Gruppe genauso erteilen wie einem
+Benutzer. Teamster hält jede Änderung einer Mitgliedschaft in derselben Transaktion im
+[Änderungsprotokoll](../audit-trail/) fest.
 
-**Was diese Gruppe darf** listet die Datensätze, auf denen die Gruppe handeln darf und die Sie
-lesen dürfen, mit den Aktionen und dem Grund: **direkt**, wenn eine Berechtigung die Gruppe nennt,
-oder bei geerbtem Zugriff die Gruppe, von der er kommt, etwa **Gruppe it-admins**. Administratoren
-sehen darunter außerdem die Webhook-Stufe und die Nachrichtenstufe der Gruppe, mit ihren Gründen.
-**Entziehen** erscheint nur bei dem, was die Gruppe selbst hat, nie bei
-Geerbtem; um geerbten Zugriff zu ändern, ändern Sie die Gruppe, von der er kommt. Wo Sie einen
-Datensatz teilen dürfen, bearbeiten Sie die direkte Berechtigung an Ort und Stelle. **Dieser Gruppe
-Zugriff auf weitere Einträge geben…** öffnet [die Mehrfachauswahl](#share-several-records-at-once)
-mit der Gruppe bereits gewählt.
+**Was diese Gruppe darf** listet die Datensätze, auf denen die Gruppe handeln darf und die Sie lesen
+dürfen, mit den Aktionen und dem Grund. Der Grund ist **direkt**, wenn eine Berechtigung die Gruppe
+nennt. Bei geerbtem Zugriff ist es die Gruppe, von der er kommt, etwa **Gruppe it-admins**.
+Administratoren sehen darunter außerdem die Webhook-Stufe und die Nachrichtenstufe der Gruppe, mit
+ihren Gründen. **Entziehen** erscheint nur bei dem, was die Gruppe selbst hat, nie bei Geerbtem. Um
+geerbten Zugriff zu ändern, ändern Sie die Gruppe, von der er kommt. Wo Sie einen Datensatz teilen
+dürfen, bearbeiten Sie die direkte Berechtigung an Ort und Stelle. **Dieser Gruppe Zugriff auf
+weitere Einträge geben…** öffnet [die Mehrfachauswahl](#share-several-records-at-once) mit der
+Gruppe bereits gewählt.
 
 ```bash
 # Gruppe anlegen, dann eine Anbietergruppe hinzufügen
@@ -122,9 +121,9 @@ Konfigurationsbündel.
 ## Jemanden die Webhooks verwenden lassen {#let-someone-use-the-webhooks}
 
 Bearbeiter und Administratoren dürfen beide Webhooks verwenden. Alle anderen brauchen eine
-Webhook-Stufe, die auf **/admin/access** je Benutzer, Gruppe, Anbietergruppe oder Rolle gesetzt
-wird. Wählen Sie den Empfänger aus der Liste; wer sich noch nicht angemeldet hat, kommt unter
-**Nicht aufgeführte Person**:
+Webhook-Stufe, die Sie auf **/admin/access** je Benutzer, Gruppe, Anbietergruppe oder Rolle setzen.
+Wählen Sie den Empfänger aus der Liste. Wer sich noch nicht angemeldet hat, kommt unter **Nicht
+aufgeführte Person**:
 
 | Stufe | API-Wert | Webhooks |
 | --- | --- | --- |
@@ -140,22 +139,22 @@ curl -u <admin-user>:<admin-password> -X PUT http://localhost:8080/api/access/we
 ```
 
 `principal_type` ist `user`, `group`, `idp_group` oder `role`. Mit einer Stufe können sie eigene
-Token ausstellen; siehe [Webhook-Absender authentifizieren](../webhook-tokens/). Wird ihnen die
-Stufe entzogen, mit **Entziehen** in ihrer Zeile oder der Stufe `none`, sind diese Token bei ihrer
-nächsten Verwendung widerrufen. Eine `group` wird mit der ID von ihrer Gruppenseite genannt, nicht
-mit ihrem Namen; Teamster lehnt eine Gruppe ab, die es nicht gibt, außer bei `none`, damit sich eine
-veraltete Zeile weiter entfernen lässt.
+Token ausstellen. Siehe [Webhook-Absender authentifizieren](../webhook-tokens/). Um die Stufe zu
+entziehen, verwenden Sie **Entziehen** in ihrer Zeile oder die Stufe `none`. Teamster widerruft
+diese Token dann bei ihrer nächsten Verwendung. Eine `group` nennen Sie mit der ID von ihrer
+Gruppenseite, nicht mit ihrem Namen. Teamster lehnt eine Gruppe ab, die es nicht gibt, außer bei
+`none`, damit Sie eine veraltete Zeile weiter entfernen können.
 
 ## Jemanden Personen anschreiben lassen {#let-someone-message-people}
 
-Eine Nachricht, die Personen nennt, braucht ein Token, das sie nennen darf; siehe
-[Ein Token Personen nennen lassen](../webhook-tokens/#let-a-token-name-people). Jede angemeldete
-Person darf sich selbst nennen. Andere zu nennen erfordert die Stufe **beliebige**, gesetzt auf
-**/admin/access** unter **Wer Personen anschreiben darf**, wobei Sie den Benutzer, die Gruppe,
-Anbietergruppe oder Rolle aus der Liste wählen. Administratoren haben sie bereits. Erteilen Sie sie
-den Personen, die Hinweise an Kollegen versenden, etwa Office-Administratoren. Die Stufe
-**beliebige, und Rundsendung an alle** erlaubt zusätzlich, eine Nachricht an alle zu senden, die
-der Bot erreichen kann; siehe [Eine Nachricht an alle senden](../broadcasts/).
+Eine Nachricht, die Personen nennt, braucht ein Token, das sie nennen darf. Siehe [Ein Token
+Personen nennen lassen](../webhook-tokens/#let-a-token-name-people). Jede angemeldete Person darf
+sich selbst nennen. Andere zu nennen erfordert die Stufe **beliebige**. Setzen Sie sie auf
+**/admin/access** unter **Wer Personen anschreiben darf** und wählen Sie den Benutzer, die Gruppe,
+Anbietergruppe oder Rolle aus der Liste. Administratoren haben sie bereits. Erteilen Sie sie den
+Personen, die Hinweise an Kollegen versenden, etwa Office-Administratoren. Die Stufe **beliebige,
+und Rundsendung an alle** erlaubt zusätzlich, eine Nachricht an alle zu senden, die der Bot
+erreichen kann. Siehe [Eine Nachricht an alle senden](../broadcasts/).
 
 | Stufe | API-Wert | Sie und ihre Token dürfen nennen |
 | --- | --- | --- |
@@ -169,33 +168,33 @@ curl -u <admin-user>:<admin-password> -X PUT http://localhost:8080/api/access/me
 ```
 
 `principal_type` ist `user`, `group`, `idp_group` oder `role`. `none` nimmt die Stufe zurück, ebenso
-**Entziehen** in ihrer Zeile, und ihre Token mit **beliebige** oder **beliebige, und Rundsendung**
-nennen ab der nächsten Anfrage nur noch ihren Ersteller. In Cedar ist **beliebige** die Aktion
+**Entziehen** in ihrer Zeile. Ihre Token mit **beliebige** oder **beliebige, und Rundsendung**
+nennen dann ab der nächsten Anfrage nur noch ihren Ersteller. In Cedar ist **beliebige** die Aktion
 `message` auf `People::"*"` und **beliebige, und Rundsendung an alle** die Aktion `broadcast`. Jede
-schließt die Stufen darunter ein, bis hinab zu `messageSelf`, der Aktion, die jeder hat. Siehe
-[ADR 0082](https://github.com/pflege-de-labs/teamster/blob/main/docs/adr/0082-naming-people-takes-permission.md)
-und
-[ADR 0083](https://github.com/pflege-de-labs/teamster/blob/main/docs/adr/0083-broadcasts-run-in-the-background.md).
+schließt die Stufen darunter ein, bis hinab zu `messageSelf`, der Aktion, die jeder hat. Siehe [ADR
+0082](https://github.com/pflege-de-labs/teamster/blob/main/docs/adr/0082-naming-people-takes-permission.md)
+und [ADR
+0083](https://github.com/pflege-de-labs/teamster/blob/main/docs/adr/0083-broadcasts-run-in-the-background.md).
 
 ## Einen Datensatz teilen {#share-a-record}
 
 Wer eine Vorlage, ein Ziel, eine Route, einen Webhook-Endpunkt oder eine Gruppe anlegt, ist ihr
 Eigentümer. Um einen Datensatz zu teilen, öffnen Sie ihn. Sein Feld heißt **Wer diese Vorlage
-verwalten darf** (oder dieses Ziel, diese Route, diesen Webhook, diese Gruppe), und Zugriff geben
-Sie unter **Jemandem Zugriff geben**, das zunächst eingeklappt ist:
+verwalten darf** (oder dieses Ziel, diese Route, diesen Webhook, diese Gruppe). Zugriff geben Sie
+unter **Jemandem Zugriff geben**, das zunächst eingeklappt ist:
 
 1. Wählen Sie unter **Geben an** einen Benutzer, eine Gruppe, eine Anbietergruppe oder eine Rolle
-   aus der Liste; jeder Eintrag trägt ein Kennzeichen für seine Art, und durch Tippen suchen Sie
-   nach Name, E-Mail oder ID. Das gilt für jede Auswahl: Bei mehr als 200 Benutzern zeigt die Liste
-   die ersten 200, und die Eingabe von mindestens zwei Zeichen durchsucht alle Benutzer und fügt die
+   aus der Liste. Jeder Eintrag trägt ein Kennzeichen für seine Art, und durch Tippen suchen Sie
+   nach Name, E-Mail oder ID. Das gilt für jede Auswahl. Bei mehr als 200 Benutzern zeigt die Liste
+   die ersten 200. Die Eingabe von mindestens zwei Zeichen durchsucht alle Benutzer und fügt die
    Treffer hinzu. Suchen dürfen Admins, Editoren und alle, für die ein Datensatz freigegeben wurde.
-   Wer sich noch nicht angemeldet hat, steht nicht darin: Öffnen Sie **Nicht aufgeführte Person**,
+   Wer sich noch nicht angemeldet hat, steht nicht darin. Öffnen Sie **Nicht aufgeführte Person**,
    wählen Sie die Art und geben Sie stattdessen das Subject, den Namen der Anbietergruppe oder der
    Rolle ein.
 2. Haken Sie an, was er **Darf**, und klicken Sie auf **Speichern**.
 
-Eine Gruppe muss existieren. Ein Benutzer oder eine Anbietergruppe, die sich noch nicht angemeldet
-hat, wird angenommen, und der Hinweis sagt, dass der Zugriff gilt, sobald sich der Benutzer oder
+Eine Gruppe muss existieren. Teamster nimmt einen Benutzer oder eine Anbietergruppe an, die sich
+noch nicht angemeldet hat. Der Hinweis sagt, dass der Zugriff gilt, sobald sich der Benutzer oder
 jemand aus der Anbietergruppe anmeldet.
 
 | Aktion | Im Formular | Erlaubt |
@@ -208,11 +207,11 @@ jemand aus der Anbietergruppe anmeldet.
 | `own` | besitzen (alles, auch Eigentum weitergeben) | Alles, auch das Eigentum weitergeben |
 
 Wer schon etwas hat, steht in einer Zeile, hinter dem Namen fünf Stellen: `r w d a s` für lesen,
-ändern, löschen, in Routen und Webhooks verwenden und teilen. Ein `-` steht für eine Stelle, die
-er nicht hat; wem der Datensatz gehört, der zeigt stattdessen **Eigentümer**. Die Legende unter dem
+ändern, löschen, in Routen und Webhooks verwenden und teilen. Ein `-` steht für eine Stelle, die er
+nicht hat. Wem der Datensatz gehört, der zeigt stattdessen **Eigentümer**. Die Legende unter dem
 Feld schreibt die Buchstaben aus. **bearbeiten** an einer Zeile öffnet ihre Kästchen. Ändern Sie die
-Häkchen und klicken Sie auf **Speichern**, um zu ersetzen, was er hat; ohne Häkchen wird ihm alles
-entzogen. **Entziehen** entfernt die Zeile.
+Häkchen und klicken Sie auf **Speichern**, um zu ersetzen, was er hat. Ohne Häkchen entzieht
+Teamster ihm alles. **Entziehen** entfernt die Zeile.
 
 Niemand kann mehr vergeben, als er selbst hat. Wer keine Rolle, aber einen geteilten Datensatz hat,
 landet auf **Konfiguration → Vorlagen** und sieht nur das, was geteilt wurde.
@@ -243,7 +242,7 @@ Sie noch nichts freigeben dürfen.
 
 Haken Sie sie unter **Einträge** an. **Wer hat Zugriff** neben einem Datensatz öffnet unter dem
 Formular sein Feld **Wer diese … verwalten darf**, in dem Sie einzelne Berechtigungen ändern oder
-entziehen; **Bearbeiten** öffnet den Datensatz.
+entziehen. **Bearbeiten** öffnet den Datensatz.
 
 ### Wer und was festlegen {#choose-who-and-what}
 
@@ -252,11 +251,11 @@ was er **Darf**, und klicken Sie auf **Für Auswahl erteilen**.
 
 {{% /steps %}}
 
-Speichern ersetzt, was dieser Empfänger auf jedem angehakten Datensatz hat, ganz oder gar nicht:
-Dürfen Sie es auf einem Datensatz nicht vergeben, wird nichts gespeichert, und der Fehler nennt
+Speichern ersetzt, was dieser Empfänger auf jedem angehakten Datensatz hat, ganz oder gar nicht.
+Dürfen Sie es auf einem Datensatz nicht vergeben, speichert Teamster nichts, und der Fehler nennt
 diesen Datensatz so, wie die Liste ihn zeigt. Wie bei einem einzelnen Datensatz muss eine Gruppe
-existieren, und ein Benutzer oder eine Anbietergruppe, die sich noch nicht angemeldet hat, wird mit
-einem Hinweis angenommen. `own` wird hier nicht angeboten; Eigentum geben Sie an einem einzelnen
+existieren. Teamster nimmt einen Benutzer oder eine Anbietergruppe, die sich noch nicht angemeldet
+hat, mit einem Hinweis an. `own` wird hier nicht angeboten. Eigentum geben Sie an einem einzelnen
 Datensatz weiter.
 
 ## Einen Benutzer deaktivieren {#disable-a-user}
@@ -300,10 +299,10 @@ Eine Rolle ohne Berechtigung erreicht alles. Die Einschränkung beginnt mit ihre
 Berechtigung. Administratoren werden nie eingeschränkt.
 {{< /callout >}}
 
-Berechtigungen bestimmen, was eine Sitzung **sehen** darf, und ebenso, wohin sie zustellen darf.
-Die Auswahllisten für Team und Kanal bieten nur Berechtigtes an, ein Ziel außerhalb der
-Berechtigungen fehlt in den Listen und in der API, und ein Schreibzugriff oder eine Route, die
-darüber hinaus zeigt, wird mit `403` abgelehnt.
+Berechtigungen bestimmen, was eine Sitzung **sehen** darf, und ebenso, wohin sie zustellen darf. Die
+Auswahllisten für Team und Kanal bieten nur Berechtigtes an. Ein Ziel außerhalb der Berechtigungen
+fehlt in den Listen und in der API. Einen Schreibzugriff oder eine Route, die darüber hinaus zeigt,
+lehnt Teamster mit `403` ab.
 
 Skripte verwenden `PUT /api/grants/role`, das die Berechtigungen einer Rolle wie die Seite ersetzt:
 

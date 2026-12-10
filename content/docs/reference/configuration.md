@@ -18,12 +18,12 @@ with the defaults of the running build, is printed by `teamster --help`.
 From highest to lowest priority:
 
 1. Command line flags.
-2. Config files. A later file overrides an earlier one; `--config` comes last.
+2. Config files. A later file overrides an earlier one. `--config` comes last.
 3. Environment variables. One is read only when no config file sets that key.
 4. Built-in defaults.
 
 {{< callout type="warning" >}}
-A secret set in a config file wins over the environment variable that should carry it. Keep
+A secret set in a config file wins over the environment variable for the same secret. Keep
 `webhook.token`, `admin.password`, `graph.client-secret`, `bot.client-secret`,
 `auth.oidc-client-secret`, `auth.broker.token-encryption-key` and `database.postgres.password` out
 of the file and deliver them as `TEAMSTER_*` variables.

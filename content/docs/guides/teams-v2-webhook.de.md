@@ -21,21 +21,21 @@ Der Kanal, in den der Absender postet, muss in Teamster als Ziel existieren. Leg
 
 ### Den Endpunkt anlegen {#create-the-endpoint}
 
-Klicken Sie unter **Konfiguration → Webhooks** auf **Neuer Webhook**, wählen Sie das Ziel und geben
-Sie der URL zwei lesbare Segmente für das Team und den Kanal. Segmente bestehen aus
-Kleinbuchstaben, Ziffern und Bindestrichen, sind bis zu 64 Zeichen lang und beginnen und enden mit
-einem Buchstaben oder einer Ziffer.
+Klicken Sie unter **Konfiguration → Webhooks** auf **Neuer Webhook**. Wählen Sie das Ziel. Geben Sie
+der URL zwei lesbare Segmente für das Team und den Kanal. Segmente bestehen aus Kleinbuchstaben,
+Ziffern und Bindestrichen, sind bis zu 64 Zeichen lang und beginnen und enden mit einem Buchstaben
+oder einer Ziffer.
 
 Nach dem Speichern öffnet sich die Seite des Webhooks, mit der vollständigen URL samt Token in einem
 Banner. Sie wird nur einmal angezeigt. Teamster speichert vom Token nur einen Digest und kann es
-nicht erneut anzeigen; kopieren Sie es also jetzt. Beim Neuladen zeigt die Seite den Webhook ohne
+nicht erneut anzeigen. Kopieren Sie es also jetzt. Beim Neuladen zeigt die Seite den Webhook ohne
 Token und legt keinen zweiten an.
 
 Die URL beginnt mit `server.webhook-url`, wenn es gesetzt ist, sonst mit Schema und Host, unter
 denen Sie die Verwaltungsoberfläche aufrufen. Liegt die Verwaltungsoberfläche auf einem eigenen
-Hostnamen, setzen Sie `server.webhook-url` auf die Adresse, die Absender erreichen; sonst nennt die
+Hostnamen, setzen Sie `server.webhook-url` auf die Adresse, die Absender erreichen. Sonst nennt die
 URL einen Host, den sie nicht erreichen. Eine bereits ausgegebene URL mit falschem Host korrigieren
-Sie im Absender; das Token bleibt gleich.
+Sie im Absender. Das Token bleibt gleich.
 
 ### Den Absender darauf ausrichten {#point-the-sender-at-it}
 
@@ -61,15 +61,15 @@ neue URL einmal an, wie beim Anlegen.
 ## Einen Endpunkt ändern, freigeben oder löschen {#change-share-or-delete-an-endpoint}
 
 Öffnen Sie den Endpunkt in der Liste unter **Konfiguration → Webhooks**. Seine Seite zeigt den
-URL-Pfad ohne Token, das Ziel und die Vorlage, jeweils mit Link auf ihre Seite, und einen Link auf
-die Route, die Teamster für ihn führt.
+URL-Pfad ohne Token, das Ziel und die Vorlage, jeweils mit Link auf ihre Seite. Sie verlinkt auch
+auf die Route, die Teamster für ihn führt.
 
 * **Bearbeiten** verwandelt die Seite an Ort und Stelle in das Formular. Ändern Sie die Segmente,
-  ändert sich der URL-Pfad; das Token bleibt. Schlägt das Speichern fehl, behält das Formular Ihre
+  ändert sich der URL-Pfad. Das Token bleibt. Schlägt das Speichern fehl, behält das Formular Ihre
   Eingaben.
 * **Löschen** entfernt den Endpunkt.
-* Die Seite zeigt auch, mit wem der Endpunkt geteilt ist, und lässt Sie das ändern; siehe
-  [Rollen und Eigentum](../../concepts/ownership/).
+* Die Seite zeigt auch, mit wem der Endpunkt geteilt ist, und lässt Sie das ändern. Siehe [Rollen
+  und Eigentum](../../concepts/ownership/).
 
 ## Was der Absender posten darf {#what-the-sender-may-post}
 
@@ -122,7 +122,7 @@ verloren:
 
 * Andere Aktionen als `OpenUri` (`HttpPOST`, `ActionCard`, `InvokeAddInCommand`) entfallen. Jede
   davon setzt voraus, dass der Connector den Absender zurückruft.
-* `themeColor` wird nach Farbton zu einem der Container-Stile von Adaptive Cards: Rot wird
+* `themeColor` wird nach Farbton zu einem der Container-Stile von Adaptive Cards. Rot wird
   `attention`, Orange und Gelb `warning`, Grün `good`, Blau und Lila `accent`, Grau zu keinem Stil.
 
 {{< /tab >}}
@@ -140,7 +140,7 @@ liegen im Repository.
 Standardmäßig werden die Nutzdaten so gepostet, wie sie ankommen, gefolgt von einer kleinen Karte,
 die darauf hinweist, dass keine Vorlage festgelegt ist. Um die Nachricht zu gestalten, wählen Sie
 beim Anlegen oder Bearbeiten des Endpunkts eine **Vorlage**. Angeboten werden nur Vorlagen, die
-Nutzdaten des Teams-V2-Webhooks verarbeiten; siehe [Vorlagen schreiben](../templates/).
+Nutzdaten des Teams-V2-Webhooks verarbeiten. Siehe [Vorlagen schreiben](../templates/).
 
 In einer solchen Vorlage gilt:
 
@@ -174,15 +174,15 @@ Teams-V2-Webhooks mit langen Fakten**.
 
 ### Die Vorlage verwenden
 
-Wählen Sie die Vorlage im Formular des Endpunkts. Um alle Endpunkte ohne eigene Vorlage zu
-korrigieren, wählen Sie sie stattdessen unter **Standardvorlage je Webhook** als Vorlage für Teams
-V2; siehe [Vorlagen schreiben](../templates/#set-the-default-template-per-webhook).
+Wählen Sie die Vorlage im Formular des Endpunkts. Oder wählen Sie sie unter **Standardvorlage je
+Webhook** als Vorlage für Teams V2. Das korrigiert alle Endpunkte ohne eigene Vorlage. Siehe
+[Vorlagen schreiben](../templates/#set-the-default-template-per-webhook).
 
 {{% /steps %}}
 
 Die vorgefertigten Vorlagen werden nicht von selbst gespeichert: Der Teams-V2-Standard einer neuen
 Installation reicht die Karte weiterhin unverändert durch. Nur Texte, Fakten und
-`Action.OpenUrl`-Links der Karte bleiben erhalten; siehe
+`Action.OpenUrl`-Links der Karte bleiben erhalten. Siehe
 [`cardParts`](../../reference/template-data/#cardparts).
 
 ## Die Nachrichten an weitere Kanäle senden {#send-the-messages-to-more-channels}
@@ -207,10 +207,10 @@ Legen Sie eine Route mit einem Selektor aus den drei Labels an, oder mit `teamst
 und einem der beiden anderen, um mehrere Endpunkte zu erfassen. Wählen Sie Ziel und Vorlage. Beide
 Routen stellen die Nachricht nun zu.
 
-Für eine zusätzliche Bedingung machen Sie die Route zur untergeordneten Route der Endpunkt-Route
-und nehmen ein eigenes Label in den Selektor auf, oder lassen den Selektor leer, um alles zu
-erhalten, was die Endpunkt-Route erhält. Eine untergeordnete Route gilt zusätzlich zur
-übergeordneten; sie kann nicht verdrängend sein.
+Für eine zusätzliche Bedingung machen Sie die Route zur untergeordneten Route der Endpunkt-Route und
+nehmen ein eigenes Label in den Selektor auf. Um alles zu erhalten, was die Endpunkt-Route erhält,
+lassen Sie den Selektor leer. Eine untergeordnete Route gilt zusätzlich zur übergeordneten. Sie kann
+nicht verdrängend sein.
 
 {{% /steps %}}
 
@@ -218,11 +218,11 @@ erhalten, was die Endpunkt-Route erhält. Eine untergeordnete Route gilt zusätz
 Eine untergeordnete Route der Endpunkt-Route stellt immer zusätzlich zu ihr zu, sodass der eigene
 Kanal des Endpunkts seine Nachrichten weiterhin erhält. Bei der Route ist das Häkchen
 **Untergeordnete Routen stellen zusätzlich zu dieser Route zu, nie an ihrer Stelle** gesetzt und
-gesperrt, und das Speichern einer verdrängenden untergeordneten Route darunter wird abgewiesen.
-Eine verdrängende untergeordnete Route, die schon vorher bestand, stellt jetzt zusätzlich zur Route
-zu; erneutes Speichern wird abgewiesen, bis Sie
-„verdrängend“ abwählen. Der Endpunkt lässt sich nicht löschen, solange er untergeordnete Routen
-hat. Siehe [Routing]({{< ref "/docs/concepts/routing" >}}).
+gesperrt. Teamster weist das Speichern einer verdrängenden untergeordneten Route darunter ab. Eine
+verdrängende untergeordnete Route, die schon vorher bestand, stellt jetzt zusätzlich zur Route zu.
+Teamster weist erneutes Speichern ab, bis Sie „verdrängend“ abwählen. Der Endpunkt lässt sich nicht
+löschen, solange er untergeordnete Routen hat. Siehe
+[Routing]({{< ref "/docs/concepts/routing" >}}).
 {{< /callout >}}
 
 Schlägt eine Zustellung fehl, lautet die Antwort `502`, und ein Absender, der es erneut versucht,

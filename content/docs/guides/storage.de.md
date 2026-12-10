@@ -31,7 +31,7 @@ database:
 ```
 
 `database.path` (`TEAMSTER_DATABASE_PATH`) ist standardmäßig `teamster.db` im Arbeitsverzeichnis.
-Das Container-Image setzt `TEAMSTER_DATABASE_PATH=/data/teamster.db`; hängen Sie ein Volume unter
+Das Container-Image setzt `TEAMSTER_DATABASE_PATH=/data/teamster.db`. Hängen Sie ein Volume unter
 `/data` ein.
 
 Mit dem Helm-Chart verwaltet das Chart `database.path`, betreibt ein StatefulSet mit einem Volume
@@ -105,9 +105,9 @@ Siehe die [Referenz der Helm-Values](../../reference/helm-values/).
 
 ## Schemamigrationen ausführen {#run-schema-migrations}
 
-Das Schema ist versioniert. Standardmäßig wendet der Serverstart an, was fehlt; ein Upgrade braucht
-also keinen zusätzlichen Schritt. Unter Postgres verhindert ein Advisory Lock, dass zwei gleichzeitig
-startende Instanzen beide Migrationen anwenden.
+Das Schema ist versioniert. Standardmäßig wendet der Serverstart an, was fehlt. Ein Upgrade braucht
+also keinen zusätzlichen Schritt. Unter Postgres verhindert ein Advisory Lock, dass zwei
+gleichzeitig startende Instanzen beide Migrationen anwenden.
 
 Um Migrationen von Hand auszuführen:
 
@@ -129,11 +129,11 @@ macht, deren Schema zurückliegt:
 | `verify` | Den Start verweigern und dabei `teamster migrate up` nennen. |
 | `off` | Die Datenbank so öffnen, wie sie ist. |
 
-Setzen Sie `verify`, wenn eine Schemaänderung ein Schritt sein soll, den Sie beobachten: bei einer
-Installation, die `teamster migrate up` vor dem Ausrollen der neuen Version ausführt, oder bei
-einer, deren Datenbankbenutzer das Schema nicht ändern darf. Mit dem Helm-Chart setzen Sie
-`config.settings.database.migrate=verify` und führen den Befehl aus einem Job in `extraObjects`
-aus; das Chart hat keinen Migrations-Hook.
+Setzen Sie `verify`, wenn Sie jede Schemaänderung als eigenen Schritt beobachten wollen. Zwei
+Beispiele sind eine Installation, die `teamster migrate up` vor dem Ausrollen der neuen Version
+ausführt, und eine, deren Datenbankbenutzer das Schema nicht ändern darf. Mit dem Helm-Chart setzen
+Sie `config.settings.database.migrate=verify` und führen den Befehl aus einem Job in `extraObjects`
+aus. Das Chart hat keinen Migrations-Hook.
 
 `teamster export` migriert nie, gleich wie die Einstellung lautet. Stattdessen lehnt es eine
 Datenbank mit ausstehenden Migrationen ab.
@@ -142,9 +142,9 @@ Datenbank mit ausstehenden Migrationen ab.
 
 {{< callout type="warning" >}}
 Nur die Konfiguration zieht um: Vorlagen, Ziele, Routen und Zustellberechtigungen. Sitzungen,
-Anmeldevorgänge und offene Alarme bleiben zurück. Alle melden sich erneut an, und ein Alarm, der
-während der Umstellung offen ist, bekommt eine zweite Karte in Teams; sein Schließen bearbeitet nie
-die erste. Schließen Sie vorher, was Sie können.
+Anmeldevorgänge und offene Alarme bleiben zurück. Alle melden sich erneut an. Ein Alarm, der während
+der Umstellung offen ist, bekommt eine zweite Karte in Teams. Sein Schließen bearbeitet nie die
+erste. Schließen Sie vorher, was Sie können.
 {{< /callout >}}
 
 {{% steps %}}

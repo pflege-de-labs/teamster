@@ -18,8 +18,8 @@ answer.
 | `GET /healthz` | none | — | — |
 | `GET /readyz` | none | — | — |
 
-`/bot/messages` is registered only when the bot is configured. Microsoft calls it; no sender
-should. Its body is limited to 256 KiB.
+`/bot/messages` is registered only when the bot is configured. Microsoft calls it. It is not an
+endpoint for senders. Its body is limited to 256 KiB.
 
 `/healthz` answers `200 ok` while the process runs. `/readyz` answers `200 ok`, or `503` with
 `shutting down` or `database unreachable`. Both accept `GET` and `HEAD`.
@@ -48,9 +48,10 @@ it is stored.
 
 ## Alertmanager
 
-The [Alertmanager webhook payload](https://prometheus.io/docs/alerting/latest/configuration/#webhook_config),
-version 4. One notification becomes one event, however many alerts it groups. These fields are
-read; others are ignored.
+The [Alertmanager webhook
+payload](https://prometheus.io/docs/alerting/latest/configuration/#webhook_config), version 4. One
+notification becomes one event, however many alerts it groups. Teamster reads these fields and
+ignores the others.
 
 | Field | Becomes |
 | --- | --- |
@@ -77,9 +78,9 @@ A `teamster_recipient` label that the alerts do not all share is not in `commonL
 then joins the `teamster_recipient` values of all alerts into the event's label, so an addressed
 route reaches everyone the group names.
 
-Once the notification is delivered, Teamster also closes, for each alert reported as `resolved`,
-the card a release up to 0.11.0 posted for that alert alone. A failure to close one is logged and
-does not fail the request.
+Once Teamster has delivered the notification, it also closes the card that a release up to 0.11.0
+posted for that alert alone. It does this for each alert reported as `resolved`. A failure to close
+one is logged and does not fail the request.
 
 ## Universal
 
@@ -129,7 +130,7 @@ Payloads from before events replaced alerts used `status`, `fingerprint`, `annot
 | `teamster_team`, `teamster_channel` | Teamster | The URL segments of a Teams V2 message. Removed from a sender's labels on every other webhook. |
 | `teamster_recipient` | The sender | People an addressed route delivers to, comma-separated. Used only when the payload has no `recipients`. |
 
-Recipients are trimmed and deduplicated ignoring case. A message may name at most
+Recipients are trimmed and deduplicated ignoring case. A message can name at most
 `webhook.max-recipients` people.
 
 A message that names people needs a token whose message level allows it, whatever route it

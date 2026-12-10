@@ -3,12 +3,12 @@ title: Vorlagen schreiben
 weight: 16
 ---
 
-Schreiben Sie eine Vorlage, die aus einem Ereignis eine Teams-Nachricht macht, legen Sie fest,
-welche Webhooks sie verarbeitet, und bestimmen Sie die Standardvorlage, auf die jeder Webhook
+Schreiben Sie eine Vorlage, die aus einem Ereignis eine Teams-Nachricht macht. Legen Sie fest,
+welche Webhooks sie verarbeitet. Bestimmen Sie die Standardvorlage, auf die jeder Webhook
 zurückfällt.
 
 Vorlagen finden Sie unter **Konfiguration → Vorlagen** (`/admin/templates`). Die Seite listet jede
-Vorlage; öffnen Sie eine, sehen Sie ihre Seite mit Zusammenfassung, Quelltext, **Verwendet von**
+Vorlage. Öffnen Sie eine, sehen Sie ihre Seite mit Zusammenfassung, Quelltext, **Verwendet von**
 (den Routen, Webhooks und Standards, die sie nutzen) und der gerenderten Vorschau. Jedes Feld, das
 eine Vorlage lesen kann, führt [Vorlagendaten](../../reference/template-data/) auf.
 
@@ -22,8 +22,8 @@ Klicken Sie auf **Neue Vorlage** und wählen Sie eine unter **Mit einer Vorlage 
 Name, Titel, Text, Karte und Webhooks in einem Schritt und geht schneller, als leer zu beginnen.
 
 Zwei weitere vorgefertigte Vorlagen für Teams-V2-Nutzdaten werden hier angeboten, aber nie als
-Standard gespeichert. Sie ordnen die Karte eines Absenders anders an; siehe
-[Eine Karte korrigieren, die Teams schlecht darstellt](../teams-v2-webhook/#fix-a-card-that-teams-renders-badly).
+Standard gespeichert. Sie ordnen die Karte eines Absenders anders an. Siehe [Eine Karte korrigieren,
+die Teams schlecht darstellt](../teams-v2-webhook/#fix-a-card-that-teams-renders-badly).
 
 ### Die Teile ausfüllen {#fill-in-the-parts}
 
@@ -36,9 +36,9 @@ Eine Vorlage hat drei optionale Teile und braucht mindestens einen davon:
 | Adaptive-Card-JSON | Eine Adaptive Card als Go-Template | Unter dem Text |
 
 Schreiben Sie einen Titel, wenn die Nachricht nur aus einer Karte besteht. Sonst zeigt der Feed sie
-als `Card` an. Ohne Titel greift Teamster auf die Annotation oder das Attribut `summary` zurück,
-bei einer Alertmanager-Gruppe auf die gemeinsame Annotation `summary`, dann auf `alertname`, dann
-auf `Update`. Ein Kanalbeitrag mit Karte zeigt den Titel außerdem oben auf der Karte.
+als `Card` an. Ohne Titel greift Teamster auf die Annotation oder das Attribut `summary` zurück. Bei
+einer Alertmanager-Gruppe nutzt es die gemeinsame Annotation `summary`, dann `alertname`, dann
+`Update`. Ein Kanalbeitrag mit Karte zeigt den Titel außerdem oben auf der Karte.
 
 Ein minimaler Nachrichtentext für eine Alertmanager-Gruppe mit einem Alarm:
 
@@ -56,22 +56,22 @@ an, für die die Vorlage geschrieben ist, oder lassen Sie alles frei für jeden 
 * Ein Teams-V2-Endpunkt bietet nur Vorlagen an, die Nutzdaten des Teams-V2-Webhooks verarbeiten.
 * Eine Route, deren Selektor `teamster_source` festlegt, bietet nur Vorlagen für diesen Webhook
   an.
-* Ein Ereignis, das eine Vorlage erreicht, die nicht für seinen Webhook geschrieben ist, erhält
-  stattdessen die Standardvorlage seines Webhooks oder, wenn es keine gibt, die eingebaute
-  Nachricht. Dabei wird eine Warnung protokolliert.
+* Wenn ein Ereignis eine Vorlage erreicht, die nicht für seinen Webhook geschrieben ist, erhält es
+  stattdessen die Standardvorlage seines Webhooks. Gibt es keine, erhält es die eingebaute
+  Nachricht. Teamster protokolliert dabei eine Warnung.
 
 ### Die Vorschau ansehen {#preview-it}
 
 Die Seite einer Vorlage zeigt die gerenderte Vorschau gegen ein Beispielereignis. Mit **Bearbeiten**
 ändern Sie die Vorlage: Die Seite wechselt ohne Neuladen in den Editor, mit den vorgefertigten
-Vorlagen, der Kartenpalette und einer Live-Vorschau. **Abbrechen** führt zurück zur Seite; ein
-fehlgeschlagenes Speichern behält, was Sie getippt haben. **Löschen** steht auf der Seite der
+Vorlagen, der Kartenpalette und einer Live-Vorschau. **Abbrechen** führt zurück zur Seite. Wenn das
+Speichern fehlschlägt, behält der Editor, was Sie getippt haben. **Löschen** steht auf der Seite der
 Vorlage.
 
-Die Vorschau rendert die Vorlage gegen Beispielnutzdaten für jeden Webhook und kann das JSON
-zeigen, das der Bot für einen Kanalbeitrag und für einen Chat senden würde. Jedes Beispiel wird für
+Die Vorschau rendert die Vorlage gegen Beispielnutzdaten für jeden Webhook. Sie kann das JSON
+zeigen, das der Bot für einen Kanalbeitrag und für einen Chat sendet. Jedes Beispiel wird für
 dieselbe Beispielperson gerendert, sodass eine Vorlage, die ihre Leserin oder ihren Leser anspricht,
-zeigt, was diese lesen würden.
+zeigt, was diese sehen.
 
 Die Beispielliste bietet nur die Beispiele der Webhooks an, für die die Vorlage angehakt ist, und
 alle, wenn keiner angehakt ist. Wählen Sie eine vorgefertigte Vorlage, wird ihr Webhook angehakt und
@@ -81,8 +81,8 @@ auf eines seiner Beispiele gewechselt. Die Beispiele sind:
   **Alertmanager: mehrere Alarme in einer Benachrichtigung**.
 * Universal: **Universal: Festplatte fast voll, offen**, **Universal: Festplatte fast voll,
   geschlossen**, **Universal: Wartungshinweis (einmalig)** und **Universal: Passworterinnerung an
-  eine Person**, eine einmalige Nachricht an eine Empfängerin oder einen Empfänger mit den
-  Attributen `expires_at` und `reset_url`.
+  eine Person**. Das letzte Beispiel ist eine einmalige Nachricht an eine Empfängerin oder einen
+  Empfänger mit den Attributen `expires_at` und `reset_url`.
 * Teams V2: **Teams V2: Build fehlgeschlagen** und **Teams V2: Karte mit langen Fakten**.
 
 ### Die Vorlage zuweisen {#attach-it}
@@ -117,8 +117,8 @@ Ein Label-Schlüssel, der nicht auf einen Punkt folgen kann, braucht `index`:
 {{ index .Event.Labels "app.kubernetes.io/name" }}
 ```
 
-Verwenden Sie `default` für einen Schlüssel, den ein Ereignis womöglich nicht setzt, und `toJSON`,
-um eine Struktur in eine Karte einzubetten. Um einen Wert zu zerlegen – Zeilen trennen, ein Muster
+Verwenden Sie `default` für einen Schlüssel, den ein Ereignis nicht immer setzt, und `toJSON`, um
+eine Struktur in eine Karte einzubetten. Um einen Wert zu zerlegen – Zeilen trennen, ein Muster
 finden, ein Präfix entfernen –, nutzen Sie die
 [sprig-Funktionen](../../reference/template-data/#functions).
 
@@ -147,12 +147,12 @@ einem Eintrag je Alarm ein. Die vorgefertigte Vorlage für Alertmanager listet d
 größeren Gruppe genauso auf und nennt ihre Anzahl im Titel.
 
 {{< callout type="warning" >}}
-Eine vorgefertigte Vorlage wird nur in einer neuen Installation angelegt. Eine Installation, die
-mit 0.11.0 oder früher eingerichtet wurde, behält ihre alte Vorlage **Alertmanager (default)**.
-Sie zeigt eine Gruppe ohne ihre Alarme und mit dem gemeinsamen `alertname` als Titel. Um sie zu
+Eine vorgefertigte Vorlage wird nur in einer neuen Installation angelegt. Eine Installation, die mit
+0.11.0 oder früher eingerichtet wurde, behält ihre alte Vorlage **Alertmanager (default)**. Sie
+zeigt eine Gruppe ohne ihre Alarme und mit dem gemeinsamen `alertname` als Titel. Um sie zu
 aktualisieren, öffnen Sie die Vorlage, wählen unter **Mit einer Vorlage beginnen** den Eintrag
-**Alertmanager-Alarm**, bestätigen und speichern. Dabei werden Titel, Text und Karte ersetzt;
-sichern Sie eigene Änderungen also vorher.
+**Alertmanager-Alarm**, bestätigen und speichern. Dabei werden Titel, Text und Karte ersetzt.
+Sichern Sie eigene Änderungen also vorher.
 {{< /callout >}}
 
 ## Wissen, was der Text enthalten darf {#know-what-the-text-may-contain}
@@ -201,13 +201,13 @@ dieser noch keinen hat:
 | Universal webhook (default) | Die eigene Karte oder den eigenen Text des Absenders, falls er eines davon gesendet hat, sonst eine nach Zustand eingefärbte Karte: Zusammenfassung, Zustand, Beschreibung, Labels und die URL |
 | Teams V2 webhook (default) | Die Karte der Nutzdaten, eine daraus umgewandelte MessageCard oder nur deren Text |
 
-Es sind gewöhnliche Vorlagen. Bearbeiten Sie sie nach Belieben; eine gelöschte wird nicht neu
-angelegt.
+Es sind gewöhnliche Vorlagen. Bearbeiten Sie sie nach Belieben. Teamster legt eine gelöschte nicht
+neu an.
 
 Eine Vorlage, die eine Route oder ein Teams-V2-Webhook noch verwendet, lässt sich nicht löschen.
 Teamster nennt stattdessen die Routen und Webhooks, damit Sie dort zuerst eine andere Vorlage
-wählen; die, die Sie nicht lesen dürfen, werden nur gezählt. `DELETE /api/templates/{id}` antwortet
-mit `409 Conflict` und derselben Meldung.
+wählen. Die Einträge, die Sie nicht lesen dürfen, zählt es nur. `DELETE /api/templates/{id}`
+antwortet mit `409 Conflict` und derselben Meldung.
 
 Die globale Standardroute hat eine eigene Vorlage. Sie wird in ihrer Zeile im Bereich **Routen**
 gewählt oder mit `PUT /api/routes/global-default` und `{"template_id": "…"}`. Ohne Vorlage sendet
@@ -277,9 +277,9 @@ curl -H "Authorization: Bearer <token>" -H 'Content-Type: application/json' \
 
 ## Vorlagen aus der Zeit vor 0.9.0 umstellen {#migrate-templates-from-before-090}
 
-Vorlagen, die auf die alten `.Alert`-Daten geschrieben waren, hat die Migration umgeschrieben, die
-Ereignisse eingeführt hat: Aus `.Alert.Status` wurde `.Event.State`, aus `.Alert.Fingerprint`
-`.Event.Key`, und `.Alert.Annotations` samt verwandter Felder zog nach `.Event.Alertmanager` um,
-bei einer Vorlage, die nur den universellen Webhook verarbeitet, nach `.Event.Universal`. Vorlagen,
-die Sie außerhalb von Teamster aufbewahren, brauchen dieselbe Änderung. Siehe
-[ADR 0056](https://github.com/pflege-de-labs/teamster/blob/main/docs/adr/0056-events-not-alerts.md).
+Die Migration, die Ereignisse eingeführt hat, hat Vorlagen umgeschrieben, die auf die alten
+`.Alert`-Daten geschrieben waren. Aus `.Alert.Status` wurde `.Event.State`, aus `.Alert.Fingerprint`
+wurde `.Event.Key`. `.Alert.Annotations` und verwandte Felder zogen nach `.Event.Alertmanager` um.
+Bei einer Vorlage, die nur den universellen Webhook verarbeitet, zogen sie nach `.Event.Universal`
+um. Vorlagen, die Sie außerhalb von Teamster aufbewahren, brauchen dieselbe Änderung. Siehe [ADR
+0056](https://github.com/pflege-de-labs/teamster/blob/main/docs/adr/0056-events-not-alerts.md).

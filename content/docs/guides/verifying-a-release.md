@@ -58,9 +58,12 @@ docker buildx imagetools inspect ghcr.io/pflege-de-labs/teamster:<version> --for
 
 ## Verify a binary
 
-Each release on [GitHub](https://github.com/pflege-de-labs/teamster/releases) has binaries for
-`linux` and `darwin` on `amd64` and `arm64`, an SPDX SBOM per binary, a `checksums.txt` covering
-all of them, and its signature bundle `checksums.txt.bundle`.
+Each release on [GitHub](https://github.com/pflege-de-labs/teamster/releases) has these files:
+
+* Binaries for `linux` and `darwin` on `amd64` and `arm64`.
+* An SPDX SBOM per binary.
+* A `checksums.txt` covering all of them.
+* Its signature bundle `checksums.txt.bundle`.
 
 {{% steps %}}
 

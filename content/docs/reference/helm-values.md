@@ -143,9 +143,9 @@ The config file, mounted at `/etc/xdg/teamster/config.yaml`.
 | `config.existingSecret` | `""` | A Secret you manage with a `config.yaml` key, used instead of `config.settings`. |
 | `config.settings` | see below | Written verbatim into `config.yaml`. Keys are Teamster's own; see [Configuration](../configuration/). |
 
-`config.settings` sets these by default. Every other key takes the application default.
-`database.*` is written by the chart from the [`database`](#database) values; with `sqlite`,
-`database.path` is always `persistence.mountPath` joined with `database.sqlite.fileName`.
+`config.settings` sets these by default. Every other key takes the application default. `database.*`
+is written by the chart from the [`database`](#database) values. With `sqlite`, `database.path` is
+always `persistence.mountPath` joined with `database.sqlite.fileName`.
 
 | Key | Default |
 | --- | --- |

@@ -13,9 +13,9 @@ Sie brauchen einen eingerichteten Teams-Bot. Alle sind:
   das `bot.global-install` pflegt, und
 * jede Person, die ihren Chat verknüpft hat und nicht in diesem Verzeichnis steht,
 
-jeweils einmal. Ohne `bot.global-install` sind das nur die Personen, die einen Chat verknüpft
-haben. Personen, die den Bot blockiert haben, werden trotzdem angeschrieben; schlägt das fehl,
-zählen sie als nicht erreichbar.
+jeweils einmal. Ohne `bot.global-install` sind das nur die Personen, die einen Chat verknüpft haben.
+Teamster schreibt Personen, die den Bot blockiert haben, trotzdem an. Schlägt das fehl, zählen sie
+als nicht erreichbar.
 
 ## Eine Rundsendung senden {#send-a-broadcast}
 
@@ -23,10 +23,10 @@ zählen sie als nicht erreichbar.
 
 ### Die Stufe für Rundsendungen erhalten {#get-the-level-everyone}
 
-Eine Rundsendung erfordert die Nachrichtenstufe **beliebige, und Rundsendung an alle**
-(`everyone`), die das Nennen beliebiger Personen einschließt. Administratoren haben sie. Ein
-Administrator erteilt sie anderen auf **/admin/access** unter **Wer Personen anschreiben darf**;
-siehe [Jemanden Personen anschreiben lassen](../roles/#let-someone-message-people).
+Eine Rundsendung erfordert die Nachrichtenstufe **beliebige, und Rundsendung an alle** (`everyone`),
+die das Nennen beliebiger Personen einschließt. Administratoren haben sie. Ein Administrator erteilt
+sie anderen auf **/admin/access** unter **Wer Personen anschreiben darf**. Siehe [Jemanden Personen
+anschreiben lassen](../roles/#let-someone-message-people).
 
 ### Ein Token ausstellen, das Rundsendungen senden darf {#issue-a-token-that-may-broadcast}
 
@@ -44,11 +44,11 @@ Wie jedes Token sendet es Rundsendungen nur, solange sein Ersteller die Stufe no
 
 ### Eine Route anlegen, die Personen adressiert {#create-a-route-that-addresses-people}
 
-Legen Sie eine Route an, die die Nachricht selektiert, etwa mit `{"kind": "office-notice"}`, oder
-bearbeiten Sie eine solche, und setzen Sie **Liefert an** auf
-**Jede in der Nachricht genannte Person**. Jede Person erhält ihre eigene, für sie gerenderte Kopie;
-die Vorlage kann also `.Recipient` verwenden. Für eine Person im Verzeichnis enthält es ihr ganzes
-Entra-Profil, für jemanden, der nur einen Chat verknüpft hat, nur `ID` und `DisplayName`. Siehe
+Legen Sie eine Route an, die die Nachricht selektiert, etwa mit `{"kind": "office-notice"}`. Oder
+bearbeiten Sie eine solche Route. Setzen Sie **Liefert an** auf **Jede in der Nachricht genannte
+Person**. Jede Person erhält ihre eigene, für sie gerenderte Kopie. Die Vorlage kann also
+`.Recipient` verwenden. Für eine Person im Verzeichnis enthält es ihr ganzes Entra-Profil, für
+jemanden, der nur einen Chat verknüpft hat, nur `ID` und `DisplayName`. Siehe
 [Vorlagendaten](../../reference/template-data/#recipient).
 
 Eine Rundsendung wird geroutet wie jede Nachricht. Kanäle und verknüpfte Chats, die sie trifft,
@@ -102,11 +102,10 @@ Rundsendungen werden 30 Tage aufbewahrt.
 
 * Jedes Replikat mit Bot sucht nach wartenden Rundsendungen und sendet jeweils eine, 25 Personen
   pro Schritt, `webhook.fanout-concurrency` gleichzeitig.
-* Fällt ein Replikat aus, übernimmt ein anderes die Rundsendung innerhalb von etwa zwei Minuten,
-  ab dem letzten Schritt, den es festgehalten hat. Bis zu 25 Personen erhalten sie dann womöglich
-  zweimal.
-* Jeder Versand wird zusammen mit den übrigen Aufrufen des Bots getaktet, eine große Rundsendung
-  braucht also ihre Zeit; siehe [Aufrufe an Teams takten](../teams-bot/#pace-the-calls-to-teams).
+* Fällt ein Replikat aus, übernimmt ein anderes die Rundsendung innerhalb von etwa zwei Minuten, ab
+  dem letzten Schritt, den es festgehalten hat. Bis zu 25 Personen können sie dann zweimal erhalten.
+* Jeder Versand wird zusammen mit den übrigen Aufrufen des Bots getaktet. Eine große Rundsendung
+  braucht also ihre Zeit. Siehe [Aufrufe an Teams takten](../teams-bot/#pace-the-calls-to-teams).
 * Einen Versand, den Teams drosselt (`429`) oder für den es nicht verfügbar ist (`503`), wiederholt
   Teamster nach seinem `Retry-After`. Jeder andere fehlgeschlagene Versand wird gezählt, nicht
   wiederholt. Ebenso einer, der eine Minute nach Beginn seines Schritts von 25 noch wartet.

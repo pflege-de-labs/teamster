@@ -3,9 +3,9 @@ title: Anmeldung an der Verwaltungsoberfläche einrichten
 weight: 17
 ---
 
-Lassen Sie Personen sich über Ihren OpenID-Connect-Anbieter an **/admin** anmelden, behalten Sie
-die lokale Anmeldung als Weg zurück hinein, und lassen Sie Administratoren auf Wunsch aus ihren
-eigenen Teams und Kanälen wählen.
+Lassen Sie Personen sich über Ihren OpenID-Connect-Anbieter an **/admin** anmelden. Behalten Sie die
+lokale Anmeldung als Weg zurück hinein. Lassen Sie Administratoren auf Wunsch aus ihren eigenen
+Teams und Kanälen wählen.
 
 Die Verwaltungsoberfläche braucht eine Sitzung. Es gibt zwei Wege zu einer Sitzung:
 
@@ -61,8 +61,8 @@ auth:
 | `auth.default-role` | `TEAMSTER_AUTH_DEFAULT_ROLE` | leer |
 | `auth.session-ttl` | `TEAMSTER_AUTH_SESSION_TTL` | `12h` |
 
-Teamster startet nicht, wenn die Redirect-URL nicht absolut ist: Ein bloßer Pfad ginge wörtlich an
-den Anbieter und würde dort abgelehnt.
+Teamster startet nicht, wenn die Redirect-URL nicht absolut ist, weil ein bloßer Pfad wörtlich an
+den Anbieter geht und dort abgelehnt wird.
 
 ### Rollen-Claim benennen {#name-the-roles-claim}
 
@@ -89,8 +89,8 @@ Was jede Rolle darf, steht unter [Rollen und Zugriff verwalten](../roles/).
 
 Öffnen Sie **/admin** und wählen Sie **Mit dem Identitätsanbieter anmelden**. Die Kopfzeile nennt,
 wer angemeldet ist und mit welcher Teamster-Rolle. **Benutzerinfo** im Menü unter dem Namen zeigt
-alles, was der Anbieter gesendet hat: jede Rolle, die gewährten Scopes, die Gruppen und das Token,
-in dem jede Angabe gefunden wurde.
+alles, was der Anbieter gesendet hat. Es zeigt jede Rolle, die gewährten Scopes, die Gruppen und das
+Token, in dem jede Angabe gefunden wurde.
 
 {{% /steps %}}
 
@@ -98,8 +98,8 @@ Die Rolle wird bei der Anmeldung festgelegt und reist mit der Sitzung. Eine Änd
 gilt, sobald sich die Person das nächste Mal anmeldet oder die Sitzung nach `auth.session-ttl`
 abläuft.
 
-**/admin/logout** beendet nur die Teamster-Sitzung. Die Sitzung beim Anbieter bleibt bestehen,
-daher fragt eine erneute Anmeldung womöglich nicht nach einem Passwort.
+**/admin/logout** beendet nur die Teamster-Sitzung. Die Sitzung beim Anbieter bleibt bestehen, daher
+fragt eine erneute Anmeldung nicht immer nach einem Passwort.
 
 ## Eigene Teams und Kanäle zur Auswahl anbieten {#let-admins-pick-their-own-teams-and-channels}
 
@@ -127,7 +127,7 @@ Das setzt `auth.oidc-discovery-url` voraus. Der Schlüssel gehört allein Teamst
 die Keycloak-Tokens, die Teamster in seiner Datenbank speichert, und Keycloak bekommt ihn nie zu
 sehen. Geben Sie jeder Replica denselben Schlüssel, und bewahren Sie ihn so dauerhaft auf wie jedes
 andere Secret. Geht er verloren, sind die gespeicherten Tokens unlesbar, und die Auswahl fällt auf
-die mandantenweite Liste zurück; Anmeldungen und Zustellungen sind nicht betroffen.
+die mandantenweite Liste zurück. Anmeldungen und Zustellungen sind nicht betroffen.
 
 Eine lokale Anmeldung oder eine OIDC-Anmeldung über einen Realm ohne Entra-Föderation sieht den
 Umschalter nie.
@@ -135,7 +135,7 @@ Umschalter nie.
 Keycloak braucht Store Tokens, Stored Tokens Readable, die Rolle `read-token` des Clients `broker`
 und die delegierten Graph-Scopes. Ab Keycloak 26.6 kann Teamster stattdessen die Identity Brokering
 API V2 nutzen: Setzen Sie `auth.oidc-client-secret` und erlauben Sie dem Client, externe Tokens
-abzurufen. Teamster versucht zuerst V2 und fällt auf V1 zurück; ohne das Secret nutzt es nur V1.
-Siehe
-[Keycloak einrichten: eigene Teams und Kanäle](../keycloak/#let-admins-pick-their-own-teams-and-channels)
-und [ADR 0037](https://github.com/pflege-de-labs/teamster/blob/main/docs/adr/0037-delegated-teams-via-keycloak-broker-token.md).
+abzurufen. Teamster versucht zuerst V2 und fällt auf V1 zurück. Ohne das Secret nutzt es nur V1.
+Siehe [Keycloak einrichten: eigene Teams und
+Kanäle](../keycloak/#let-admins-pick-their-own-teams-and-channels) und [ADR
+0037](https://github.com/pflege-de-labs/teamster/blob/main/docs/adr/0037-delegated-teams-via-keycloak-broker-token.md).

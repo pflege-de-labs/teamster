@@ -4,8 +4,8 @@ weight: 23
 ---
 
 Lassen Sie einen KI-Assistenten wie Claude Code Ihre Vorlagen, Ziele und Routen über den
-MCP-Endpunkt von Teamster lesen und optional ändern, und zwar als die Person, die ihm ein Token
-gegeben hat.
+MCP-Endpunkt von Teamster lesen. Optional kann er sie auch ändern. Er handelt als die Person, die
+ihm ein Token gegeben hat.
 
 MCP ist aus, bis ein Betreiber es einschaltet. Bis dahin funktioniert nichts von dem, was folgt.
 
@@ -21,7 +21,7 @@ Oder `TEAMSTER_MCP_ENABLED=true` und `TEAMSTER_MCP_READ_ONLY=true`. Beide sind s
 `false`. Siehe [Konfiguration](../../reference/configuration/#mcp).
 
 `read-only` ist ein Schalter für die gesamte Installation. Ist er an, bietet der Endpunkt kein
-Schreib-Tool an und weist einen Schreibzugriff ab, selbst wenn ein Client ein solches Tool aufruft,
+Schreib-Tool an. Er weist einen Schreibzugriff ab, selbst wenn ein Client ein solches Tool aufruft,
 gleich was das Token oder sein Benutzer erlaubt.
 
 ## Ein Token erstellen {#mint-a-token}
@@ -34,7 +34,7 @@ Jeder angemeldete Benutzer, auch ein Betrachter, kann ein MCP-Token erstellen. E
 ### Das Token erstellen {#create-it}
 
 Öffnen Sie **Zugriff → Zugriffstoken** (**/admin/tokens**) und suchen Sie **MCP-Zugriffstoken**.
-Benennen Sie das Token nach dem Client, zum Beispiel `claude-code-laptop`; Namen sind pro Benutzer
+Benennen Sie das Token nach dem Client, zum Beispiel `claude-code-laptop`. Namen sind pro Benutzer
 eindeutig. Wählen Sie den **Zugriff**: **nur lesen** oder **lesen und schreiben**. Wählen Sie
 **Token erstellen**.
 
@@ -120,14 +120,21 @@ Claude Code fragt zwei Werte ab:
 * **MCP token**: das `tmcp_`-Token, das Sie erstellt haben. Das Plugin legt es im sicheren
   Anmeldedatenspeicher von Claude Code ab.
 
-Der Skill führt den Assistenten durch das Routen eines Alarms: die erfassten Labels lesen, mit
-`match_route` einen Probelauf machen, ein Ziel wählen, die Vorlage in der Vorschau prüfen, die Route
-schreiben und mit `match_route` erneut bestätigen. Bevor er etwas löscht, fragt er Sie.
+Der Skill führt den Assistenten in dieser Reihenfolge durch das Routen eines Alarms:
+
+* Die erfassten Labels lesen.
+* Mit `match_route` einen Probelauf machen.
+* Ein Ziel wählen.
+* Die Vorlage in der Vorschau prüfen.
+* Die Route schreiben.
+* Mit `match_route` erneut bestätigen.
+
+Bevor er etwas löscht, fragt er Sie.
 
 ## Sicher bleiben {#keep-it-safe}
 
 Label-Werte, Annotationen, Vorlagentext und die Namen, die andere gewählt haben, erreichen den
-Assistenten, und wer ein Ereignis senden oder einen Datensatz bearbeiten kann, kann dort Text
+Assistenten. Wer ein Ereignis senden oder einen Datensatz bearbeiten kann, kann dort Text
 platzieren. Behandeln Sie ihn als nicht vertrauenswürdige Eingabe.
 
 * **Bevorzugen Sie ein Token mit nur lesen.** Erstellen Sie ein Token mit **lesen und schreiben**

@@ -12,8 +12,8 @@ token is part of the URL.
 
 ## Issue a token
 
-Anyone who may use a webhook can issue a token for it: editors and admins for both webhooks, anyone
-else for the webhooks granted to them. Granting webhook access is covered in
+Anyone who can use a webhook can issue a token for it. Editors and admins can do this for both
+webhooks, and anyone else for the webhooks granted to them. Granting webhook access is covered in
 [Manage roles and access](../roles/#let-someone-use-the-webhooks).
 
 {{% steps %}}
@@ -21,13 +21,12 @@ else for the webhooks granted to them. Granting webhook access is covered in
 ### Create it
 
 Open **Access → Access tokens** (**/admin/tokens**). Name the token after the sender, for example
-`alertmanager-prod`, and tick
-the webhooks it may send to. Tick only the one the sender uses.
+`alertmanager-prod`, and tick the webhooks it can send to. Tick only the one the sender uses.
 
 ### Copy it
 
-The token, starting with `tst_`, is shown once. Teamster stores only a digest, so it cannot show
-it again. Put it in the sender's secret store.
+Teamster shows the token, which starts with `tst_`, once. Teamster stores only a digest, so it
+cannot show it again. Put it in the sender's secret store.
 
 ### Configure the sender
 
@@ -36,8 +35,8 @@ See [Send alerts from Alertmanager](../alertmanager/) or
 
 {{% /steps %}}
 
-MCP tokens for AI assistants are a separate kind, minted on the same page; see
-[Connect an AI assistant over MCP](../mcp/).
+MCP tokens for AI assistants are a separate kind, minted on the same page. See [Connect an AI
+assistant over MCP](../mcp/).
 
 You see and revoke the tokens you created. Webhook admins and admins see and revoke everyone's. The
 page lists when each token was last used, to within an hour.
@@ -60,22 +59,22 @@ curl -u <admin-user>:<admin-password> -X DELETE http://localhost:8080/api/tokens
 
 ### A token answers to its creator
 
-Every use checks two things: the token's scope must name the webhook, and its creator, with the
-roles and groups of their last sign-in, must still be allowed to use it. Disabling the creator,
-removing them from a group or taking away their webhook level revokes their tokens at the next
-request. Issue tokens as someone whose access outlives the sender, or the sender stops when they
-leave. See [Ownership and sharing](../../concepts/ownership/) and
-[ADR 0077](https://github.com/pflege-de-labs/teamster/blob/main/docs/adr/0077-scoped-tokens-answer-to-their-creator.md).
+Every use checks two things. The token's scope must name the webhook. Its creator, with the roles
+and groups of their last sign-in, must still be allowed to use it. Disabling the creator, removing
+them from a group or taking away their webhook level revokes their tokens at the next request. Issue
+tokens as someone whose access outlives the sender, or the sender stops when they leave. See
+[Ownership and sharing](../../concepts/ownership/) and [ADR
+0077](https://github.com/pflege-de-labs/teamster/blob/main/docs/adr/0077-scoped-tokens-answer-to-their-creator.md).
 
 Tokens issued before release 0.11.0 are unscoped: they reach both webhooks, whoever made them.
 Issue new ones to bind them.
 
 ## Let a token name people
 
-A message that names people, in `recipients` on the universal webhook or in the label
-`teamster_recipient` on either webhook, needs a token that may name them. See
-[Send messages to individual people](../direct-messages/). Choose the token's message level under
-**May name recipients** when you issue it, or as `messages` in the API:
+A message that names people needs a token that can name them. A message names people in `recipients`
+on the universal webhook or in the label `teamster_recipient` on either webhook. See [Send messages
+to individual people](../direct-messages/). Choose the token's message level under **May name
+recipients** when you issue it, or as `messages` in the API:
 
 ```bash
 curl -u <admin-user>:<admin-password> -X POST http://localhost:8080/api/tokens \
@@ -89,15 +88,14 @@ curl -u <admin-user>:<admin-password> -X POST http://localhost:8080/api/tokens \
 | anyone | `anyone` | Anyone in the tenant. |
 | anyone, and broadcast | `everyone` | Anyone, and everyone at once with `"broadcast": true`. See [Send a message to everyone](../broadcasts/). |
 
-* **Only me** is open to everyone who may issue a token. Every address in the message must be the
+* **Only me** is open to everyone who can issue a token. Every address in the message must be the
   creator: their Entra object id from their last sign-in (`auth.object-id-claim`), or the one their
   linked chat recorded. If Teamster knows neither, the token names nobody: sign in once, or link
   your chat.
-* **Anyone** needs the permission to message anyone, which admins hold and grant; see
-  [Let someone message people](../roles/#let-someone-message-people). **Anyone, and broadcast**
-  needs the level **anyone, and broadcast to everyone**.
-* A token's level is never higher than its creator's. Asking for more is refused, with `403` from
-  the API.
+* **Anyone** needs the permission to message anyone, which admins hold and grant. See [Let someone
+  message people](../roles/#let-someone-message-people). **Anyone, and broadcast** needs the level
+  **anyone, and broadcast to everyone**.
+* A token's level is never higher than its creator's. The API refuses a request for more with `403`.
 * Every use checks the creator's level as it is now. An **anyone** token whose creator lost that
   permission names only its creator from then on.
 * Tokens from before release 0.11.0 and `webhook.token` are not bound to a creator whose level
@@ -105,9 +103,9 @@ curl -u <admin-user>:<admin-password> -X POST http://localhost:8080/api/tokens \
   sender.
 
 The `403` comes before anything is delivered. A refused Alertmanager batch delivers none of its
-alerts, including the ones that name nobody. A message that names people is checked even when the
-route it matches delivers to a channel. See
-[ADR 0082](https://github.com/pflege-de-labs/teamster/blob/main/docs/adr/0082-naming-people-takes-permission.md)
+alerts, including the ones that name nobody. Teamster checks a message that names people even when
+the route it matches delivers to a channel. See [ADR
+0082](https://github.com/pflege-de-labs/teamster/blob/main/docs/adr/0082-naming-people-takes-permission.md)
 for the design.
 
 ## Use a deployment-wide token
@@ -147,27 +145,28 @@ the token. The server log says why, in a warning such as
 5. There is a token at all. With `webhook.token` unset and none issued, every sender is refused,
    and Teamster logs this at startup.
 
-**`403` with a JSON body** `{"error": "the token's scope, or its creator, does not allow this
-webhook"}` means a scoped token was used for a webhook its scope does not name, or its creator may
-no longer use it. The `webhook refused` log line names the token and its creator. The refusal is
-counted with state `forbidden`.
+**`403` with a JSON body**
+`{"error": "the token's scope, or its creator, does not allow this webhook"}` means someone used a
+scoped token for a webhook its scope does not name, or its creator can no longer use it. The
+`webhook refused` log line names the token and its creator. The refusal is counted with state
+`forbidden`.
 
 **`403`** with `{"error": "this token may not name recipients: …"}` means the message names people
-and its token may not: it has no message level, it is `webhook.token` or from before 0.11.0, or its
-creator may no longer message people. `{"error": "this token may only name its creator as a
-recipient"}` means an **only me** token named someone else, or Teamster does not know its
-creator's object id yet. `{"error": "this token may not broadcast: it needs the message level
-everyone"}` means a broadcast from a token below **anyone, and broadcast**, or whose creator no
-longer holds the level **anyone, and broadcast to everyone**. All are logged and counted like the
-scope refusal. See
-[Let a token name people](#let-a-token-name-people).
+and its token cannot name them. It has no message level, it is `webhook.token` or from before
+0.11.0, or its creator can no longer message people.
+`{"error": "this token may only name its creator as a recipient"}` means an **only me** token named
+someone else, or Teamster does not know its creator's object id yet.
+`{"error": "this token may not broadcast: it needs the message level everyone"}` means a broadcast
+from a token below **anyone, and broadcast**, or whose creator no longer holds the level **anyone,
+and broadcast to everyone**. All are logged and counted like the scope refusal. See [Let a token
+name people](#let-a-token-name-people).
 
 **`403 RBAC: access denied`** is not Teamster's answer. It is Envoy's wording: a service mesh, such
 as an Istio `AuthorizationPolicy`, or a gateway refused the request before it reached the pod. Allow
 the sender's workload to reach the webhook path there.
 
 **`503`** means Teamster could not check the token because the database did not answer. The sender
-should retry, as it does for any `5xx`.
+retries, as it does for any `5xx`.
 
 ## What the tokens protect
 
@@ -175,11 +174,11 @@ The webhook endpoints are authenticated by their tokens and nothing else. Whoeve
 more than file a spurious alert.
 
 Labels and annotations are interpolated into templates, and the result reaches a channel or a
-person's chat. The sanitizer removes scripts, images and every attribute except a link's `href`,
-and keeps an `href` only for `http`, `https` and `mailto`. It does not remove links. An annotation
-such as `[Open the runbook](https://evil.example/login)` renders as a link whose text says one thing
-and whose target is another, delivered by a service your people trust, at three in the morning.
-Links stay because templates link to runbooks and dashboards, so the token is the control:
+person's chat. The sanitizer removes scripts, images and every attribute except a link's `href`, and
+keeps an `href` only for `http`, `https` and `mailto`. It does not remove links. An annotation such
+as `[Open the runbook](https://evil.example/login)` renders as a link whose text says one thing and
+whose target is another. A service your people trust delivers it, at three in the morning. Links
+stay because templates link to runbooks and dashboards, so the token is the control:
 
 * **Treat a token as a credential.** Revoke issued tokens at **/admin/tokens**.
 * **Keep the webhooks off the internet** if only in-cluster senders need them. Alertmanager in the
