@@ -14,9 +14,10 @@ recorded in [ADR 0026](adr/0026-alerts-in-a-persons-chat.md) and
 | Bot registration | `bot.*` | client secret, client credentials flow | `https://api.botframework.com/.default` | none |
 | Keycloak broker token (optional) | `auth.broker.*` | the signed-in admin's Entra token, stored by Keycloak | Microsoft Graph | delegated `Team.ReadBasic.All`, `Channel.ReadBasic.All` — see [Configuring Keycloak](keycloak.md#delegated-teams-and-channels) |
 
-The bot registration holds no Graph permissions. What it can do comes from the Bot Framework: it
-can post to any team, and message any person, that has Teamster's Teams app installed, and edit
-what it posted. The Teams app belongs to this registration (`bots[0].botId` in the manifest).
+The bot registration holds no Graph permissions. What it can do comes from the Bot Framework. It can
+post to any team that has Teamster's Teams app installed. It can message any person who has the app
+installed. It can edit what it posted. The Teams app belongs to this registration (`bots[0].botId`
+in the manifest).
 
 Teamster supports only client secrets for both registrations, not certificates or federated
 credentials.
@@ -35,9 +36,9 @@ Every application permission the Graph registration may be granted, with admin c
 | `AppCatalog.Read.All` (with `bot.global-install`, unless `bot.catalog-app-id` is set) | finding Teamster's app in the organization catalog | every app in the organization catalog | set `bot.catalog-app-id` instead |
 
 The two `TeamsAppInstallation` permissions are the tenant-wide variants. Graph also offers `Self`
-variants that cover only the calling registration's own Teams app, but Teamster's app belongs to
-the bot registration, not the Graph one, so they do not apply. See
-[One registration](#evaluated-alternative-one-registration).
+variants that cover only the calling registration's own Teams app. Teamster's app belongs to the bot
+registration, not the Graph one, so they do not apply. See [One
+registration](#evaluated-alternative-one-registration).
 
 Roles are baked into the access token. After granting or revoking consent, restart Teamster, or it
 keeps using the old token for up to an hour.
@@ -46,10 +47,10 @@ keeps using the old token for up to an hour.
 
 | Secret | An attacker can |
 | --- | --- |
-| `graph.client-secret` | read whatever the granted permissions above allow; with the install permission, push catalog apps onto users. It cannot post or edit a message. |
+| `graph.client-secret` | read whatever the granted permissions above allow. With the install permission, push catalog apps onto users. It cannot post or edit a message. |
 | `bot.client-secret` | post and edit as the bot in every team, and message every person, that has the app. It cannot read the directory or install anything. |
 
-Each secret is revoked and rotated on its own without touching the other. That separation is the
+You can revoke and rotate each secret on its own without touching the other. That separation is the
 main reason the registrations stay apart.
 
 ## Ways to minimise, keeping both registrations
@@ -76,9 +77,11 @@ Each can be applied on its own.
 7. **Delegated pickers** through the Keycloak broker add each admin's own teams and channels to the
    pickers. They do not replace the tenant-wide list, so they do not let you drop
    `Team.ReadBasic.All` or `Channel.ReadBasic.All` without losing the tenant-wide list.
-8. **Operational measures** outside Teamster: short secret lifetimes, rotating the two secrets on
-   separate schedules, and, with Entra Workload ID, conditional access that limits where each
-   registration's tokens may be requested from.
+8. **Operational measures** outside Teamster:
+   * Use short secret lifetimes.
+   * Rotate the two secrets on separate schedules.
+   * With Entra Workload ID, use conditional access to limit where each registration's tokens can be
+     requested from.
 
 ### Profiles
 
@@ -86,15 +89,15 @@ Each can be applied on its own.
 | --- | --- |
 | Minimal: channels and linked chats, ids typed by hand | none |
 | Channels with pickers | `Team.ReadBasic.All`, `Channel.ReadBasic.All` |
-| Global install, apps installed by a setup policy | the above and `User.Read.All`; the catalog lookup only serves an install, so `AppCatalog.Read.All` can go too |
+| Global install, apps installed by a setup policy | the above and `User.Read.All`. The catalog lookup only serves an install, so `AppCatalog.Read.All` can go too |
 | Maximum | every permission in [Maximum scope](#maximum-scope) |
 
 ## Evaluated alternative: one registration
 
-Not implemented; recorded in [ADR 0066](adr/0066-keep-separate-graph-and-bot-registrations.md) so
-it can be revisited.
+Not implemented. [ADR 0066](adr/0066-keep-separate-graph-and-bot-registrations.md) records it so
+that it can be revisited.
 
-If the Graph permissions were granted to the bot registration, the Teams app would belong to the
+If you granted the Graph permissions to the bot registration, the Teams app would belong to the
 caller and the `Self` variants would apply:
 
 | Today | With one registration |
@@ -105,23 +108,23 @@ caller and the `Self` variants would apply:
 `Team.ReadBasic.All`, `Channel.ReadBasic.All`, `User.Read.All` and `AppCatalog.Read.All` stay as
 they are.
 
-What it would take:
+To do it, you must:
 
-* Merge into the **bot** registration, not the Graph one. The bot id keys every stored
-  conversation, `bot_teams` row and linked chat, and a different bot cannot edit cards the old one
-  posted. Moving the bot would mean a new Teams app, installed again everywhere.
+* Merge into the **bot** registration, not the Graph one. The bot id keys every stored conversation,
+  `bot_teams` row and linked chat. A different bot cannot edit cards the old one posted. Moving the
+  bot means a new Teams app, installed again everywhere.
 * Grant and consent the Graph permissions on the bot registration, then restart.
-* Link the Teams app to the registration in the manifest, most likely `webApplicationInfo.id` set
-  to the bot's client id — confirm against Microsoft's documentation for the `Self` permissions.
+* Link the Teams app to the registration in the manifest, most likely `webApplicationInfo.id` set to
+  the bot's client id. Confirm this against Microsoft's documentation for the `Self` permissions.
   That is a new manifest version and a catalog update.
-* A configuration fallback so Graph reuses `bot.tenant-id`, `bot.client-id` and
+* Add a configuration fallback so Graph reuses `bot.tenant-id`, `bot.client-id` and
   `bot.client-secret` when `graph.*` is empty. It needs a tenant id, so it rules out
   `bot.tenant-type: multi`.
 
-What it costs:
+It costs the following:
 
 * One secret reads the directory, installs the app and posts as the bot. A leak exposes all of it.
-* Rotating, revoking or letting the secret expire stops delivery and the pickers together.
+* If you rotate or revoke the secret, or it expires, delivery and the pickers stop together.
 * The bot registration's owners become owners of the directory permissions too.
 * The broadest permission, `User.Read.All`, is untouched.
 

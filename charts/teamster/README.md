@@ -1,6 +1,6 @@
 # teamster Helm chart
 
-Deploys [teamster](https://github.com/pflege-de-labs/teamster), a webhook bridge that routes
+Deploys [teamster](https://github.com/pflege-de-labs/teamster), a webhook bridge. It routes
 Alertmanager and universal events to Microsoft Teams channels, to a person's own chat, or to the
 people a message names.
 
@@ -20,10 +20,10 @@ helm install teamster oci://ghcr.io/pflege-de-labs/charts/teamster \
   --set config.settings.bot.client-id=...
 ```
 
-Teamster refuses to start without an admin login and a Graph credential. It starts without the
-bot, but then nothing reaches Teams: the bot posts every channel card and chat message. Webhook
-senders use tokens issued at `/admin/tokens` after the first sign-in; `credentials.webhookToken`
-is only needed when a sender has to be configured before anyone can sign in. Use
+Teamster refuses to start without an admin login and a Graph credential. It starts without the bot,
+but then nothing reaches Teams: the bot posts every channel card and chat message. Webhook senders
+use tokens issued at `/admin/tokens` after the first sign-in. You only need
+`credentials.webhookToken` when you must configure a sender before anyone can sign in. Use
 `credentials.existingSecret` instead of the `--set` credentials in anything but a demo.
 
 ## Choosing a backend
@@ -33,29 +33,29 @@ is only needed when a sender has to be configured before anyone can sign in. Use
 | `sqlite` (default) | One pod, state in a file on a volume | A single instance with no other runtime dependency. |
 | `postgres` | Any number of pods sharing one database | More than one instance, and upgrades with no gap. |
 
-`workload.kind` is derived from the driver unless you set it: a StatefulSet for `sqlite`, whose
-file needs a claim that follows the pod, and a Deployment for `postgres`, which keeps nothing
-locally. Both can be overridden; the combinations that cannot work are refused at render time
-rather than deployed.
+The chart derives `workload.kind` from the driver unless you set it. `sqlite` gets a StatefulSet,
+whose file needs a claim that follows the pod. `postgres` gets a Deployment, which keeps nothing
+locally. You can override both. The chart refuses the combinations that cannot work at render time
+and does not deploy them.
 
-With `sqlite` the chart refuses `replicaCount` above 1 — SQLite takes a single writer, so a second
-replica would serve a database of its own — and a Deployment rolls with `Recreate`, because a
-`ReadWriteOnce` volume admits one pod. With `postgres` there is no such limit: replicas roll with
-`maxUnavailable: 0` and a surge pod, and a release of more than one replica gets a
-PodDisruptionBudget (`pdb.enabled`).
+With `sqlite` the chart refuses `replicaCount` above 1, because SQLite takes a single writer and a
+second replica would serve a database of its own. A Deployment rolls with `Recreate`, because a
+`ReadWriteOnce` volume admits one pod. With `postgres` there is no such limit. Replicas roll with
+`maxUnavailable: 0` and a surge pod. A release of more than one replica gets a PodDisruptionBudget
+(`pdb.enabled`).
 
 `persistence` applies to `sqlite` only and is ignored under `postgres`, where nothing is written
-outside `/tmp`. `persistence.enabled=false` runs on an `emptyDir`: every template, destination,
-route and active event is lost when the pod restarts, which is a demo setting and nothing more.
+outside `/tmp`. `persistence.enabled=false` runs on an `emptyDir`. When the pod restarts, every
+template, destination, route and active event is lost. Use it only for a demo.
 
 ### Bring your own Postgres
 
-**This chart does not deploy a Postgres, and that is deliberate.** Bundling a single-pod
-`postgresql` subchart on a PVC would make "teamster is highly available" mean "teamster now depends
-on something less available than the StatefulSet it replaced", while looking like the opposite. HA
-Postgres in Kubernetes is an operator's job or a managed service.
+**This chart does not deploy a Postgres, and that is deliberate.** A bundled single-pod `postgresql`
+subchart on a PVC makes "teamster is highly available" mean "teamster now depends on something less
+available than the StatefulSet it replaced", while looking like the opposite. HA Postgres in
+Kubernetes is an operator's job or a managed service.
 
-What the chart does instead is read the secret that operator already created:
+Instead, the chart reads the secret that the operator already created:
 
 ```yaml
 database:
@@ -68,7 +68,7 @@ database:
 replicaCount: 3
 ```
 
-A cluster can be declared alongside the release with `extraObjects`, so one `helm install` still
+You can declare a cluster alongside the release with `extraObjects`, so one `helm install` still
 does everything:
 
 ```yaml
@@ -91,14 +91,14 @@ extraObjects:
 ### Migrations
 
 Migrations run when the process opens the database, guarded by an advisory lock so two instances
-starting together cannot both apply them. Set `config.settings.database.migrate=verify` to make it
-a step of its own instead — an instance then refuses to serve a database that is behind, naming
-`teamster migrate up`. Deployments whose application role has no DDL rights want that, and can run
-the command from a Job declared in `extraObjects`.
+starting together cannot both apply them. To make it a step of its own instead, set
+`config.settings.database.migrate=verify`. An instance then refuses to serve a database that is
+behind, and the error names `teamster migrate up`. Use this setting if the application role of your
+deployment has no DDL rights. Run the command from a Job declared in `extraObjects`.
 
-There is no `helm.sh/hook` Job for it. Hooks render before the config and credentials Secrets they
-would need, and a failed hook leaves the release `failed` with the old pods still serving, which
-reads as "the upgrade did nothing" rather than "the migration failed".
+There is no `helm.sh/hook` Job for it. Hooks render before the config and credentials Secrets that
+they need. A failed hook leaves the release `failed` with the old pods still serving. That reads as
+"the upgrade did nothing" and not as "the migration failed".
 
 ## Configuration and credentials
 
@@ -125,10 +125,10 @@ none of these may also appear under `config.settings`:
 | `credentials.brokerTokenEncryptionKey` (optional) | `TEAMSTER_AUTH_BROKER_TOKEN_ENCRYPTION_KEY` |
 | `credentials.databasePassword` | `TEAMSTER_DATABASE_POSTGRES_PASSWORD` |
 
-Set `credentials.existingSecret` to a secret you manage — sealed-secrets, external-secrets,
-whatever the cluster uses — and the chart creates none. That secret has to use the key names in
-the right-hand column. `config.existingSecret` does the same for the config file, which then needs
-a `config.yaml` key.
+Set `credentials.existingSecret` to a secret you manage, for example with sealed-secrets or
+external-secrets, and the chart creates none. That secret must use the key names in the right-hand
+column. `config.existingSecret` does the same for the config file, which then needs a `config.yaml`
+key.
 
 Both secrets are hashed into pod annotations, so changing either rolls the pod.
 
@@ -136,19 +136,19 @@ Both secrets are hashed into pod annotations, so changing either rolls the pod.
 
 `config.settings.bot` and `credentials.botClientSecret` configure the Bot Framework registration
 that posts to channels and chats. The Teams app package it is installed with is described in
-[`manifest/README.md`](../../manifest/README.md). `/bot/messages` has to be reachable from
-Microsoft: it is on the Ingress, or on `httpRoute.external`, never only on `httpRoute.internal`.
+[`manifest/README.md`](../../manifest/README.md). `/bot/messages` must be reachable from Microsoft.
+It is on the Ingress, or on `httpRoute.external`, never only on `httpRoute.internal`.
 
 ### Messages to individual people
 
 With `config.settings.bot.global-install: true`, teamster installs the app for every enabled member
 of the tenant and nobody can opt out. A message then names its people in `recipients`, or in the
-`teamster_recipient` label, and a route delivers to **Any person named in the message**. Admins follow
-the installs and start a run on `/admin/people`. The Graph registration needs more permissions for
-this; they are listed in the `bot` comments in `values.yaml` and in the
-[README](../../README.md#messages-to-individual-people). When Keycloak brokers the login against
-Entra, a mapper for the Entra object id lets each user's own chat be found from their sign-in; see
-[`docs/keycloak.md`](../../docs/keycloak.md#finding-each-users-own-teams-chat).
+`teamster_recipient` label, and a route delivers to **Any person named in the message**. Admins
+follow the installs and start a run on `/admin/people`. The Graph registration needs more
+permissions for this. The `bot` comments in `values.yaml` and the
+[README](../../README.md#messages-to-individual-people) list them. When Keycloak brokers the login
+against Entra, add a mapper for the Entra object id. Teamster then finds each user's own chat from
+their sign-in. See [`docs/keycloak.md`](../../docs/keycloak.md#finding-each-users-own-teams-chat).
 
 The install runs in every replica and takes turns through the database, so any number of
 `postgres` replicas is fine.
@@ -157,42 +157,42 @@ The install runs in every replica and takes turns through the database, so any n
 
 Enable one of the two, or neither and reach the service through `kubectl port-forward`:
 
-* `ingress.enabled=true` — a `networking.k8s.io/v1` Ingress. One resource, every path, the way
-  the Service has always been reachable: there is no way to publish the webhooks without
-  publishing `/admin`. Put an authenticating proxy or a network policy in front if that matters.
-* `httpRoute.external.enabled=true` and, separately, `httpRoute.internal.enabled=true` — Gateway
-  API `HTTPRoute`s. Needs the Gateway API CRDs and a controller.
+* `ingress.enabled=true` renders a `networking.k8s.io/v1` Ingress. It is one resource for every
+  path, the way the Service has always been reachable. You cannot publish the webhooks without
+  publishing `/admin`. If that matters, put an authenticating proxy or a network policy in front.
+* `httpRoute.external.enabled=true` and, separately, `httpRoute.internal.enabled=true` render
+  Gateway API `HTTPRoute`s. They need the Gateway API CRDs and a controller.
 
-  `httpRoute.external` carries the paths that authenticate themselves — `/webhook/alertmanager`,
-  `/webhook/universal`, `/teamsv2/*`, `/bot/messages` — a shared token, a URL token, or
+  `httpRoute.external` carries the paths that authenticate themselves: `/webhook/alertmanager`,
+  `/webhook/universal`, `/teamsv2/*` and `/bot/messages`. They use a shared token, a URL token, or
   Microsoft's own signature on a bot activity, never a session. `httpRoute.internal` carries
   everything else: the admin UI and API, gated by a session or basic auth.
 
   **`httpRoute.internal` is off by default, and while it is, `httpRoute.external` alone reaches
-  both** — its rule set folds in `httpRoute.internal`'s catch-all, so a deployment that wants one
-  route keeps exactly the all-in-one behaviour the chart used to have with a single `enabled`
-  flag. Turn `httpRoute.internal` on to put the admin interface on its own Gateway or hostname —
-  a private listener, a VPN-only DNS name — separate from whatever reaches the webhooks from the
-  internet. There is no fallback the other way: `httpRoute.internal.enabled=true` with
-  `httpRoute.external` left off does not expose the webhooks, because that would change what a
-  deployment publishes based on a flag named for the opposite purpose.
+  both**. Its rule set folds in the catch-all of `httpRoute.internal`. A deployment that wants one
+  route keeps exactly the all-in-one behaviour that the chart had with a single `enabled` flag. To
+  put the admin interface on its own Gateway or hostname, turn `httpRoute.internal` on. Use a
+  private listener or a VPN-only DNS name, separate from whatever reaches the webhooks from the
+  internet. There is no fallback the other way. If `httpRoute.internal.enabled=true` and
+  `httpRoute.external` is off, the chart does not expose the webhooks. Otherwise a flag named for
+  the opposite purpose changes what a deployment publishes.
 
   With the two split onto different hostnames, set `config.settings.server.webhook-url` to the
   address `httpRoute.external` publishes, for example `https://teamster.example.com`. Otherwise
   the webhook URLs the admin UI hands out name the admin interface's hostname, which senders
   cannot reach.
 
-  This split exists for HTTPRoute only. Ingress keeps its single-resource, all-paths shape; if the
+  This split exists for HTTPRoute only. Ingress keeps its single-resource, all-paths shape. If the
   split matters to you, use Gateway API.
 
-Either way, `/webhook/*` authenticates with `Authorization: Bearer` — a token issued at
-`/admin/tokens`, or `credentials.webhookToken` — rather than with a session, and `/bot/messages`
-— reachable only when the bot is configured — authenticates with Microsoft's own signature.
+Either way, `/webhook/*` authenticates with `Authorization: Bearer`, not with a session. The token
+is one issued at `/admin/tokens`, or `credentials.webhookToken`. `/bot/messages` is reachable only
+when the bot is configured, and it authenticates with Microsoft's own signature.
 
-When OIDC is configured, `config.settings.auth.oidc-redirect-url` has to be the externally
-reachable `/admin/auth/callback` URL as registered with the provider. The chart cannot derive it:
-the hostname belongs to the Ingress or the HTTPRoute carrying the admin interface, and the scheme
-to whatever terminates TLS.
+When OIDC is configured, `config.settings.auth.oidc-redirect-url` must be the externally reachable
+`/admin/auth/callback` URL as registered with the provider. The chart cannot derive it. The hostname
+belongs to the Ingress or the HTTPRoute that carries the admin interface, and the scheme belongs to
+whatever terminates TLS.
 
 ## The audit stream with NACK
 
@@ -202,8 +202,8 @@ for whatever reads it, can be declared by the chart as [NACK](https://github.com
 resources.
 
 > **NACK has to be installed and configured first.** The chart installs neither its CRDs nor its
-> JetStream controller, and the controller needs to reach your NATS servers, either through its
-> own `jetstream.nats.url` or through an `Account` resource. Without the CRDs the install fails;
+> JetStream controller. The controller must reach your NATS servers, either through its own
+> `jetstream.nats.url` or through an `Account` resource. Without the CRDs the install fails;
 > without the controller the resources are never reconciled.
 >
 > ```bash
@@ -232,17 +232,17 @@ nack:
       ackPolicy: explicit
 ```
 
-* The `Stream` takes its name and subjects from `audit.nats.stream` and `subject-prefix`. What
-  `nack.stream.spec` sets is merged over the defaults: file storage, one replica, a two-minute
-  `duplicateWindow`, and `preventDelete: true`, which keeps the history when the release is
-  uninstalled.
+* The `Stream` takes its name and subjects from `audit.nats.stream` and `subject-prefix`. The chart
+  merges `nack.stream.spec` over the defaults. The defaults are file storage, one replica, a
+  two-minute `duplicateWindow`, and `preventDelete: true`. `preventDelete: true` keeps the history
+  when you uninstall the release.
 * Each key of `nack.consumers` is a durable `Consumer` of that stream. Teamster itself consumes
   nothing.
 * `nack.account.create` renders an `Account` from `nack.account.spec` (servers, creds, TLS), and
   `nack.account.name` references an existing one. The stream and consumers then connect through
   it. NACK reconciles `Account` resources only in control-loop mode (`jetstream.controlLoop=true`).
 * The chart refuses `nack.stream.enabled` together with `audit.nats.create-stream`. NACK enforces
-  the stream's configuration and would undo what teamster sets.
+  the stream's configuration and undoes what teamster sets.
 
 Credentials for teamster's own connection go in `credentials.extra.TEAMSTER_AUDIT_NATS_URL`, or as a
 creds file mounted with `volumes` and `volumeMounts` and named in `audit.nats.creds-file`. See
@@ -252,12 +252,12 @@ creds file mounted with `volumes` and `volumeMounts` and named in `audit.nats.cr
 
 Deploys arbitrary resources alongside the release. Two forms:
 
-* **Map** (recommended) — keys deep-merge across several `-f values.yaml` files, so entries from
+* **Map** (recommended): keys deep-merge across several `-f values.yaml` files, so entries from
   different files combine.
-* **List** — simpler, but Helm replaces lists across values files, so the last `-f` wins.
+* **List**: simpler, but Helm replaces lists across values files, so the last `-f` wins.
 
-Each entry is either a YAML object or a string, and both go through `tpl`. A template expression
-in the object form has to sit inside a quoted scalar, or the values file stops being YAML; the
+Each entry is either a YAML object or a string, and both go through `tpl`. In the object form, a
+template expression must sit inside a quoted scalar. Otherwise the values file stops being YAML. The
 string form templates whole blocks:
 
 ```yaml
@@ -315,32 +315,32 @@ label to a running release needs no recreate.
 
 The defaults use the endpoints teamster serves for exactly this: `httpGet /healthz` for liveness,
 `httpGet /readyz` for readiness. Both are unauthenticated. Readiness fails as soon as a shutdown
-begins, so a rolling update stops traffic arriving before the process stops accepting it, and it
-fails when the store does not answer — which is also why liveness does not look at the store:
+begins. A rolling update then stops traffic arriving before the process stops accepting it.
+Readiness also fails when the store does not answer. Liveness does not look at the store, because
 restarting on an unreachable database turns an outage into a crash loop.
 
 `helm test` asks for `/readyz` through the Service.
 
-There is no `startupProbe` by default: starting is opening the database and
-running its migrations, which liveness covers. `values.yaml` carries one
-commented out for the case that does not — the first start after an upgrade
-that rebuilds a table, where a long migration can outlast the liveness probe
-and turn into a restart loop that never finishes it.
+There is no `startupProbe` by default. Starting means opening the database and running its
+migrations, and liveness covers that. `values.yaml` carries one, commented out, for the case that
+liveness does not cover. That case is the first start after an upgrade that rebuilds a table. A long
+migration can outlast the liveness probe and turn into a restart loop that never finishes it.
 
-`make chart-lint` renders the chart from each of the `ci/` value sets and
-asserts what comes out: both probes present on whichever workload was asked
-for, exactly one of each, the port they name, the config mount, the data
-volume, and a metrics port that either appears on both the container and the
-Service or on neither. It also checks that the guards still refuse a loopback
-metrics address, a metrics port colliding with the server's, and a
-ServiceMonitor with no listener to scrape. A probe dropped because a values key
-was emptied or a helper refactored is the sort of change that deploys happily
-and is noticed at three in the morning.
+`make chart-lint` renders the chart from each of the `ci/` value sets and asserts what comes out:
+
+* Both probes are present on whichever workload was asked for, exactly one of each.
+* The port that they name, the config mount and the data volume are present.
+* A metrics port either appears on both the container and the Service, or on neither.
+
+It also checks that the guards still refuse a loopback metrics address, a metrics port that collides
+with the server's, and a ServiceMonitor with no listener to scrape. A probe can drop because a
+values key was emptied or a helper was refactored. That change deploys without an error, and someone
+notices it at three in the morning.
 
 ## Metrics
 
-Off, as in the application. There are two shapes, and the chart renders only what the one you chose
-needs — a port exists when something listens on it, and not otherwise.
+Off, as in the application. There are two shapes. The chart renders only what the shape you chose
+needs. A port exists when something listens on it, and not otherwise.
 
 ### Scraped: the Prometheus exporter
 
@@ -359,19 +359,19 @@ metrics:
       release: kube-prometheus-stack
 ```
 
-Two settings, because they answer different questions: `config.settings.metrics` is teamster's own
-configuration, written into `config.yaml` verbatim; `metrics.serviceMonitor` is how Kubernetes is
-told to scrape it. The container port, the Service port and the ServiceMonitor's `port: metrics` all
-come from `config.settings.metrics.addr`, so they cannot drift.
+There are two settings, because they answer different questions. `config.settings.metrics` is
+teamster's own configuration, written into `config.yaml` verbatim. `metrics.serviceMonitor` tells
+Kubernetes how to scrape it. The container port, the Service port and the ServiceMonitor's
+`port: metrics` all come from `config.settings.metrics.addr`, so they cannot drift.
 
-The listener **asks for no credentials**, exactly like the probes. The application binds it to
-`127.0.0.1` for that reason; in a pod that reaches nothing, so the chart binds all interfaces and
-**refuses a loopback `addr`** rather than publishing a Service port that resolves to silence. The
-boundary here is the pod network — use a NetworkPolicy admitting only Prometheus.
+The listener **asks for no credentials**, exactly like the probes. For that reason the application
+binds it to `127.0.0.1`. In a pod that reaches nothing, so the chart binds all interfaces and
+**refuses a loopback `addr`**. Otherwise it publishes a Service port that resolves to silence. The
+boundary here is the pod network, so use a NetworkPolicy that admits only Prometheus.
 
 ### Pushed: OTLP to a collector
 
-Set an endpoint, and turn the exporter off if scraping is not also wanted:
+Set an endpoint. If you do not also want scraping, turn the exporter off:
 
 ```yaml
 config:
@@ -384,15 +384,15 @@ config:
 ```
 
 Push-only renders **no container port, no Service port and no ServiceMonitor**: nothing listens, so
-publishing anything would point at a closed socket. `addr` is never read in this shape, and the
-loopback guard does not apply to it.
+publishing anything points at a closed socket. `addr` is never read in this shape, and the loopback
+guard does not apply to it.
 
-Both at once is fine — leave `prometheus: true` and set an endpoint.
+Both at once is fine. Leave `prometheus: true` and set an endpoint.
 
 ### A collector in the pod
 
-`sidecars` puts one beside the service. A sidecar shares the pod's network namespace, which is what
-makes `localhost` the right endpoint there — nothing leaves the pod on the way to it:
+`sidecars` puts one beside the service. A sidecar shares the pod's network namespace, so `localhost`
+is the right endpoint there. Nothing leaves the pod on the way to it:
 
 ```yaml
 config:
@@ -419,7 +419,7 @@ volumes:
 
 [`ci/otlp-values.yaml`](ci/otlp-values.yaml) is that shape end to end, collector config included.
 
-`otlp-insecure: true` is plaintext, which is what a loopback hop inside one pod wants. Across the
+`otlp-insecure: true` is plaintext, which is what a loopback hop inside one pod needs. Across the
 cluster to a collector Service, leave it off.
 
 ### What the chart refuses
@@ -440,7 +440,7 @@ for `PrometheusProto` first, but Prometheus itself must be started with:
 ```
 
 Without it the scrape does **not** fail. It falls back to text, and every histogram arrives with its
-buckets gone — `_sum` and `_count` and a single `+Inf`. Rates and averages keep working,
+buckets gone. Only `_sum`, `_count` and a single `+Inf` remain. Rates and averages keep working,
 `histogram_quantile` returns `NaN`, and the heatmaps are empty. The dashboard renders, which is
 worse than an outage. The rule that catches it:
 
