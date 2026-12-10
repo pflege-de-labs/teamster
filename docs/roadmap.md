@@ -1,8 +1,8 @@
 # Roadmap
 
-Planned work that is not implemented yet, in the order we intend to build it. Each feature is
-designed before it is implemented: a short design note in its pull request, an [ADR](adr/) when it
-changes how components are structured, and one feature per pull request.
+Planned work that is not implemented yet, in the order we intend to build it. We design each feature
+before we implement it. A feature pull request has a short design note, and an [ADR](adr/) when it
+changes how components are structured. One pull request holds one feature.
 
 This file records intent, not commitments. When a milestone ships it is removed from here and
 recorded in the [changelog](../CHANGELOG.md), and its behaviour is documented in the
@@ -62,48 +62,50 @@ it on the notifications page, and letting `User` be a permissioned type.
 
 ## Milestone 23 — Messages to individual people
 
-Installing the app for everyone, messages addressed to the people they name, and binding a user's
-own chat from their sign-in are built
-([ADR 0059](adr/0059-install-the-teams-app-for-every-member.md) to
-[ADR 0065](adr/0065-your-own-chat-is-found-from-your-sign-in.md)); see the
-[changelog](../CHANGELOG.md). What is left:
+Three parts are built: installing the app for everyone, messages addressed to the people they name,
+and binding a user's own chat from their sign-in ([ADR
+0059](adr/0059-install-the-teams-app-for-every-member.md) to [ADR
+0065](adr/0065-your-own-chat-is-found-from-your-sign-in.md)). See the [changelog](../CHANGELOG.md).
+What is left:
 
 ### 23.4 Idempotent one-shot fan-out
 
-A one-shot event (no `state`) retried after a 502 reaches everyone again. An explicit `key` could
-serve as an idempotency key for a short window. Only if senders need it.
+A one-shot event (no `state`) retried after a 502 reaches everyone again. An explicit `key` can
+serve as an idempotency key for a short window. Build it only if senders need it.
 
 ### 23.5 Verify against a real tenant
 
-Whether the Bot Connector accepts an Entra object id as the member of a new personal conversation,
-whether the public service URL works before any activity has arrived, whether `From.aadObjectId` on
-a personal install event names the person when Graph did the install, and how long a first run on a
-large tenant takes under Graph's throttling.
+Four questions are open:
+
+* Does the Bot Connector accept an Entra object id as the member of a new personal conversation?
+* Does the public service URL work before any activity has arrived?
+* Does `From.aadObjectId` on a personal install event name the person when Graph did the install?
+* How long does a first run on a large tenant take under Graph's throttling?
 
 ## Milestone 24 — Announcements
 
-Broadcasts to everyone the bot can reach are built: `"broadcast": true`, accepted with 202,
-delivered by a leased background run with progress, and their own Cedar action
-([ADR 0083](adr/0083-broadcasts-run-in-the-background.md)); see the [changelog](../CHANGELOG.md).
-What is left:
+Broadcasts to everyone the bot can reach are built. A broadcast uses `"broadcast": true`. Teamster
+accepts it with 202 and delivers it in a leased background run with progress. It has its own Cedar
+action ([ADR 0083](adr/0083-broadcasts-run-in-the-background.md)). See the
+[changelog](../CHANGELOG.md). What is left:
 
 ### 24.1 Each person exactly once
 
 A takeover repeats the chunk the previous owner was sending, so up to 25 people get a broadcast
 twice. Two ways to close it, to be decided in an ADR:
 
-* **Completion tracked in the database.** A row per person and broadcast, claimed before the send
-  and completed after it, as `active_event_recipients` does for a tracked event
-  ([ADR 0064](adr/0064-chat-claims-for-people-share-the-recipient-table.md)). A takeover skips
-  completed rows and waits out claims in flight. It costs two writes per person.
+* **Completion tracked in the database.** A row per person and broadcast. Teamster claims it before
+  the send and completes it after, as `active_event_recipients` does for a tracked event ([ADR
+  0064](adr/0064-chat-claims-for-people-share-the-recipient-table.md)). A takeover skips completed
+  rows and waits out claims in flight. It costs two writes per person.
 * **NATS JetStream as the queue.** One message per person, published with a `Nats-Msg-Id` of
-  broadcast and person, and consumed by a durable work-queue consumer with explicit acks shared by
-  every replica. Redelivery replaces the lease and the cursor. It makes NATS a delivery dependency
-  rather than an export ([ADR 0071](adr/0071-publish-audit-events-to-nats-jetstream.md)), and the
-  chart can declare the stream and consumer
-  ([ADR 0079](adr/0079-the-chart-declares-the-audit-stream-through-nack.md)).
+  broadcast and person. A durable work-queue consumer with explicit acks reads it, and every replica
+  shares that consumer. Redelivery replaces the lease and the cursor. It makes NATS a delivery
+  dependency rather than an export ([ADR 0071](adr/0071-publish-audit-events-to-nats-jetstream.md)),
+  and the chart can declare the stream and consumer ([ADR
+  0079](adr/0079-the-chart-declares-the-audit-stream-through-nack.md)).
 
-Either one should also retry a failed send instead of only counting it.
+Either one must also retry a failed send instead of only counting it.
 
 ### 24.2 The rest
 
@@ -113,16 +115,16 @@ Either one should also retry a failed send instead of only counting it.
 
 ## Milestone 25 — Pacing across replicas
 
-Every Bot Connector call is paced per process, and a 429 holds back the calls behind it
-([ADR 0085](adr/0085-pace-bot-connector-calls.md)). Each replica has a budget of its own, so the
-operator divides the tenant's budget by the replica count. Two more values for
-`bot.pacing.strategy` would share one budget:
+Every Bot Connector call is paced per process, and a 429 holds back the calls behind it ([ADR
+0085](adr/0085-pace-bot-connector-calls.md)). Each replica has a budget of its own, so the operator
+divides the tenant's budget by the replica count. Two more values for `bot.pacing.strategy` can
+share one budget:
 
 ### 25.1 `database`
 
-One budget for every replica, shared through Postgres: a row per time slot that a call claims a
-token from, and a pause that a 429 writes for everyone. It is exact, but it costs a round trip per
-call. SQLite has only one replica and does not need it.
+One budget for every replica, shared through Postgres. A row per time slot holds the tokens that a
+call claims. A 429 writes a pause for everyone. It is exact, but it costs a round trip per call.
+SQLite has only one replica and does not need it.
 
 ### 25.2 `nats`
 
@@ -133,11 +135,17 @@ exactly once. It makes NATS a delivery dependency
 
 ## Milestone 26 — Record pages for every resource
 
-The other resources get list, record and new pages on the frame of
-[ADR 0105](adr/0105-give-each-record-a-page-of-its-own.md), one pull request each, in this
-order: routes (a tree in the list; the new page takes `?parent=<id>`), groups,
-access tokens (secret shown once), recipients and users (unlink or disable only), delivery
-permissions (list and new only). Each keeps its old `?edit=` link working with a 301.
+The other resources get list, record and new pages on the frame of [ADR
+0105](adr/0105-give-each-record-a-page-of-its-own.md). Each resource gets one pull request, in this
+order:
+
+1. Routes: a tree in the list, and the new page takes `?parent=<id>`.
+2. Groups.
+3. Access tokens: the secret is shown once.
+4. Recipients and users: unlink or disable only.
+5. Delivery permissions: list and new only.
+
+Each keeps its old `?edit=` link working with a 301.
 
 ## Milestone 27 — MCP
 
@@ -162,28 +170,27 @@ Smaller items left open when a milestone shipped. Each is picked up on its own.
 * **Retire `X-Teamster-Token`.** Remove the header in a breaking release, and decide whether
   `webhook.token` stays as the declarative bootstrap token
   ([ADR 0044](adr/0044-webhook-access-tokens.md)).
-* **Bearer tokens on `/api`.** Scoped tokens could admit scripts to the admin API, with the
-  same double check as the webhooks
-  ([ADR 0077](adr/0077-scoped-tokens-answer-to-their-creator.md)). Basic auth with the local
-  credentials is the only way in today. MCP tokens do not open `/api`.
-* **Install the Teams app into a team from Teamster.** Graph allows it; a separate ADR would decide
-  whether Teamster should ([ADR 0045](adr/0045-channel-delivery-through-the-bot.md)). Installing
+* **Bearer tokens on `/api`.** Scoped tokens can admit scripts to the admin API, with the same
+  double check as the webhooks ([ADR 0077](adr/0077-scoped-tokens-answer-to-their-creator.md)).
+  Basic auth with the local credentials is the only way in today. MCP tokens do not open `/api`.
+* **Install the Teams app into a team from Teamster.** Graph allows it. A separate ADR must decide
+  whether Teamster does it ([ADR 0045](adr/0045-channel-delivery-through-the-bot.md)). Installing
   for people is milestone 23.
-* **Verify bot delivery against a real tenant.** Whether an edit through the stored conversation id
-  updates the channel post, whether an app upgrade re-sends install events, and whether the bot can
-  post to private and shared channels.
-* **Where Cedar policies live.** Grants are generated policies
-  ([ADR 0075](adr/0075-own-and-share-records-through-generated-policies.md)); the role policies
-  are still embedded. An operator file of extra policies is still open
-  ([ADR 0012](adr/0012-role-based-authorization.md)).
+* **Verify bot delivery against a real tenant.** Three questions are open. Does an edit through the
+  stored conversation id update the channel post? Does an app upgrade re-send install events? Can
+  the bot post to private and shared channels?
+* **Where Cedar policies live.** Grants are generated policies ([ADR
+  0075](adr/0075-own-and-share-records-through-generated-policies.md)). The role policies are still
+  embedded. An operator file of extra policies is still open ([ADR
+  0012](adr/0012-role-based-authorization.md)).
 * **Activity-feed notifications.** Route C from milestone 13: `sendActivityNotification` with
-  `TeamsActivity.Send`, a notification rather than a chat message, if a lighter option than the bot
-  is wanted ([ADR 0026](adr/0026-alerts-in-a-persons-chat.md)).
+  `TeamsActivity.Send`, a notification rather than a chat message. Use it if you want a lighter
+  option than the bot ([ADR 0026](adr/0026-alerts-in-a-persons-chat.md)).
 * **Stop closing per-alert Alertmanager cards.** Remove `closeLegacyAlertCards` once no
   installation can still hold a card posted per alert before
   [ADR 0084](adr/0084-an-alertmanager-notification-is-one-event.md).
-* **Visual card designer.** Not planned. [ADR 0014](adr/0014-card-editor.md) records why, and is
-  where the case to supersede it would be written.
+* **Visual card designer.** Not planned. [ADR 0014](adr/0014-card-editor.md) records why. A case to
+  supersede it goes in that ADR.
 
 ## Sequencing
 
@@ -205,22 +212,22 @@ Follow-ups are unordered and can be pulled in between milestones.
 
 ## Open questions
 
-* Should a message that carries only text still be updated in place when an event closes, or is
-  editing a plain message in Teams confusing in a way editing a card is not?
+* Does a message that carries only text still update in place when an event closes? Or is editing a
+  plain message in Teams confusing in a way that editing a card is not?
 * Read replicas. Nothing routes a read anywhere in particular, and `target_session_attrs` is only
-  reachable through the connection-URL escape hatch. Worth a first-class setting, or is the read
-  load simply too small to care?
+  reachable through the connection-URL escape hatch. Is it worth a first-class setting, or is the
+  read load too small to matter?
 * The directory cache is per-process, so every replica warms its own and each pays Graph for it. A
   shared table, or leave it?
 * `sweepSessions` runs hourly in every replica against the same tables. It is an idempotent set
-  delete with no user-visible effect, so duplicating it is harmless and leader-electing it would
-  add a lease, renewal and clock assumptions to protect a `DELETE`. Leave it, or is the waste worth
+  delete with no user-visible effect, so running it twice is harmless. Leader election adds a lease,
+  renewal and clock assumptions to protect a `DELETE`. Do we leave it, or is the waste worth
   removing?
-* Nothing stops two routes claiming `is_default`; `selectRoots` takes whichever sorts first. A
-  partial unique index would express it, but it is a new rule rather than a race, and a migration
-  that fails on an installation which already has two needs its own thought. Destinations already
-  have such an index, since the global default was introduced with it
-  ([ADR 0038](adr/0038-global-default-destination.md)).
+* Nothing stops two routes claiming `is_default`. `selectRoots` takes whichever sorts first. A
+  partial unique index can express it, but it is a new rule rather than a race. A migration fails on
+  an installation that already has two, so it needs its own thought. Destinations already have such
+  an index, since the global default was introduced with it ([ADR
+  0038](adr/0038-global-default-destination.md)).
 * pgbouncer in transaction-pooling mode: safe, or does the store hold session state? Prepared
   statements and advisory locks are session-scoped, so this needs an answer before it is documented
   as supported.

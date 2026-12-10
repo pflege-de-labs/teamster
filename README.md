@@ -38,13 +38,12 @@ signal kills it immediately.
 - Access tokens for the senders (see [Authenticating a sender](#authenticating-a-sender))
 - MCP tokens for AI assistants (see [MCP tokens](#mcp-tokens))
 
-The admin sidebar groups the pages (Configuration, Delivery, Access, Administration); routes,
-templates, destinations and webhooks each have a page, such as `/admin/routes`
-([ADR 0103](docs/adr/0103-group-the-admin-sidebar-and-give-each-resource-a-page.md)).
-Destinations, templates and webhooks are a list such as `/admin/destinations`, a record page per
-record and a create page; **Edit** on a record switches it to its form in place, and a failed save
-keeps what you typed
-([ADR 0105](docs/adr/0105-give-each-record-a-page-of-its-own.md)).
+The admin sidebar groups the pages (Configuration, Delivery, Access, Administration). Routes,
+templates, destinations and webhooks each have a page, such as `/admin/routes` ([ADR
+0103](docs/adr/0103-group-the-admin-sidebar-and-give-each-resource-a-page.md)). Destinations,
+templates and webhooks are a list such as `/admin/destinations`, a record page per record and a
+create page. **Edit** on a record switches it to its form in place. A failed save keeps what you
+typed ([ADR 0105](docs/adr/0105-give-each-record-a-page-of-its-own.md)).
 
 ## Configuration
 
@@ -58,9 +57,9 @@ Config files are searched in this order, following the XDG Base Directory Specif
 3. `./config.yaml`
 
 Later files override earlier ones. `--config FILE` (`-c`, `$TEAMSTER_CONFIG`) overrides the whole
-search, and command line flags override everything. Environment variables named after the flags —
-`TEAMSTER_SERVER_ADDR`, `TEAMSTER_GRAPH_CLIENT_SECRET`, and so on — apply only when no config file
-sets the value.
+search, and command line flags override everything. Environment variables named after the flags
+apply only when no config file sets the value. Examples are `TEAMSTER_SERVER_ADDR` and
+`TEAMSTER_GRAPH_CLIENT_SECRET`.
 
 YAML keys match the flag names, so nested keys are hyphenated:
 
@@ -70,18 +69,18 @@ graph:
   client-secret: "your-client-secret"
 ```
 
-Unknown keys are ignored silently, so a misspelled key shows up as a startup failure in
+Teamster ignores unknown keys silently, so a misspelled key shows up as a startup failure in
 validation. See [config.example.yaml](config.example.yaml) for the full set.
 
 ### Talking to something other than the public Graph
 
-`graph.base-url`, `graph.token-url` and `graph.scope` are the three settings that decide which
-Graph this talks to. Leaving `token-url` empty derives
-`https://login.microsoftonline.com/<tenant-id>/oauth2/v2.0/token`, which is what a normal
-deployment wants.
+`graph.base-url`, `graph.token-url` and `graph.scope` are the three settings that decide which Graph
+Teamster talks to. If you leave `token-url` empty, Teamster derives
+`https://login.microsoftonline.com/<tenant-id>/oauth2/v2.0/token`. A normal deployment wants this
+value.
 
-Change all three together for a sovereign cloud, or point them at a server you control to exercise
-delivery without a Microsoft tenant:
+Change all three together for a sovereign cloud. You can also point them at a server you control, to
+test delivery without a Microsoft tenant:
 
 ```yaml
 graph:
@@ -104,24 +103,24 @@ The `graph` registration signs in as the application itself (client credentials)
 | `TeamsAppInstallation.ReadWriteForUser.All` (with `bot.global-install`, optional) | installing the bot's Teams app for each member; without it, only people who already have the app are found |
 | `AppCatalog.Read.All` (with `bot.global-install`, unless `bot.catalog-app-id` is set) | finding the app in the organization catalog |
 
-`User.ReadBasic.All` is not enough for `bot.global-install`: it cannot read or filter
+`User.ReadBasic.All` is not enough for `bot.global-install`. It cannot read or filter
 `accountEnabled` and `userType`, and Graph answers the member listing with
-`403 Authorization_RequestDenied`. Of the install permissions Graph lists in a refusal, grant
-`TeamsAppInstallation.ReadWriteForUser.All`: the `Self` variants cover only a Teams app tied to the
-`graph` registration, and Teamster's app belongs to the bot registration. The roles are baked into
-the access token, so restart Teamster after granting consent, or it keeps the old token for up to
-an hour.
+`403 Authorization_RequestDenied`. From the install permissions that Graph lists in a refusal, grant
+`TeamsAppInstallation.ReadWriteForUser.All`. The `Self` variants cover only a Teams app tied to the
+`graph` registration, and Teamster's app belongs to the bot registration. The access token contains
+the roles. After you grant consent, restart Teamster. If you do not, it keeps the old token for up
+to an hour.
 
-What each permission reaches beyond Teamster's use, what a leaked secret exposes, and how to run
-with fewer permissions are covered in
-[Entra permissions and how to minimise them](docs/permissions.md).
+[Entra permissions and how to minimise them](docs/permissions.md) covers three topics. They are what
+each permission reaches beyond Teamster's use, what a leaked secret exposes, and how to run with
+fewer permissions.
 
 **Graph does not post anything.** Microsoft Graph does not let an application post or edit
 channel messages:
 
 - Posting as an application is limited to `Teamwork.Migrate.All`, which is for importing message
   history. Do not grant it for this.
-- Editing as an application is limited to `ChannelMessage.UpdatePolicyViolation.All`, which may
+- Editing as an application is limited to `ChannelMessage.UpdatePolicyViolation.All`, which can
   change only a message's `policyViolation` field.
 
 So the bot below posts and edits channel cards instead
@@ -130,58 +129,63 @@ So the bot below posts and edits channel cards instead
 ### The Teams bot
 
 `bot.tenant-id`, `bot.client-id` and `bot.client-secret` configure a second, separate Entra
-registration for a Teams bot. The bot posts and edits every channel card, and can send an alert
-directly to a person as well
-([ADR 0045](docs/adr/0045-channel-delivery-through-the-bot.md),
-[ADR 0026](docs/adr/0026-alerts-in-a-persons-chat.md)). This is unrelated to the `graph`
-credential above: revoking or rotating one never touches the other. The registration must also be
-a Bot Framework bot with the Microsoft Teams channel enabled — see
-[Registering the bot](manifest/README.md#registering-the-bot).
+registration for a Teams bot. The bot posts and edits every channel card. It can also send an alert
+directly to a person ([ADR 0045](docs/adr/0045-channel-delivery-through-the-bot.md), [ADR
+0026](docs/adr/0026-alerts-in-a-persons-chat.md)). This is unrelated to the `graph` credential
+above. Revoking or rotating one never touches the other. The registration must also be a Bot
+Framework bot with the Microsoft Teams channel enabled. See [Registering the
+bot](manifest/README.md#registering-the-bot).
 
 **Without the bot nothing reaches a channel.** Startup logs that, and each channel delivery fails
-with `502` saying so. Set all three together, since setting only one is rejected at startup.
+with `502` saying so. Set all three together. Teamster rejects a single one at startup.
 
 **Every team a route posts to needs the Teams app installed** — see
-[`manifest/README.md`](manifest/README.md). When the app is added to a team, the bot records that
-team's regional Bot Connector endpoint. A team that installed the app before this release is
-reached through `bot.service-url` (default `https://smba.trafficmanager.net/teams/`) until it
-sends the bot any activity. A post to a team without the app fails with a message asking whether
-it is installed.
+[`manifest/README.md`](manifest/README.md). When someone adds the app to a team, the bot records
+that team's regional Bot Connector endpoint. Teamster reaches a team that installed the app before
+this release through `bot.service-url` (default `https://smba.trafficmanager.net/teams/`). It does
+so until the team sends the bot any activity. A post to a team without the app fails with a message
+asking whether it is installed.
 
 **`/admin/teams` shows where the app is installed**, and what depends on each team: its destinations
 and the routes that use them. Teams that destinations use but that lack the app come first, with the
-steps to install it. The Team picker groups Teams the same way and warns when the chosen one lacks
+steps to install it. The Team picker groups Teams the same way. It warns when the chosen one lacks
 the app. The destinations list and the routing graph mark a destination whose team lacks the app. A
 team is:
 
 - **installed** once the bot has heard from it, or once Graph confirms the app is there;
 - **missing** when Graph says the app is not there;
-- **unknown** when neither can tell — without `TeamsAppInstallation.ReadForTeam.All`, that is every
+- **unknown** when neither can tell. Without `TeamsAppInstallation.ReadForTeam.All`, that is every
   team that installed the app before Teamster was listening.
 
 Graph finds the app by its bot, so the id it matches is `bot.client-id`: the manifest's own `id`
 does not matter.
 
-Graph is asked at most eight teams at a time, for at most five seconds per page, and each answer is
-kept for five minutes.
+Teamster asks Graph about at most eight teams at a time, for at most five seconds per page. It keeps
+each answer for five minutes.
 
-Teamster cannot install the app into a team itself; a team owner or a Teams admin does that in
-Teams. Not yet confirmed against a real tenant: posting to private and shared channels, editing a
-card through its stored conversation id, and whether an app upgrade re-sends install events.
+Teamster cannot install the app into a team itself. A team owner or a Teams admin does that in
+Teams. Three things are not yet confirmed against a real tenant:
 
-`bot.tenant-type` distinguishes a registration that only ever signs in this tenant's users
-(`single`, the default) from one registered to accept any tenant's users (`multi`), which
-authenticates through a shared Microsoft endpoint rather than this tenant's own. `bot.metadata-url`
-defaults to Microsoft's public endpoint and must stay `https`: it is the trust anchor every inbound
-activity is checked against, so turning the feature on with it cleared or pointed at plain `http` is
-rejected at startup rather than registering a route that would never validate anything. Turning the
-feature on also registers `POST /bot/messages`, the endpoint the bot receives Teams activities on,
-and `/admin/notifications` and its actions, described below, along with the **My notifications**
-user menu entry;
-leaving it off registers none of that, so an unconfigured deployment exposes nothing new and offers
-nobody a page that instructs them to talk to a bot that does not exist. Once a chat is linked, point
-a route at that person and alerts arrive there — see the routing notes for how a route addresses a
-channel or a person.
+- Posting to private and shared channels.
+- Editing a card through its stored conversation id.
+- Whether an app upgrade re-sends install events.
+
+`bot.tenant-type` is `single` (the default) or `multi`. `single` is a registration that only ever
+signs in this tenant's users. `multi` is a registration that accepts any tenant's users. It
+authenticates through a shared Microsoft endpoint, not this tenant's own. `bot.metadata-url`
+defaults to Microsoft's public endpoint and must stay `https`. It is the trust anchor that Teamster
+checks every inbound activity against. If you turn the feature on with it cleared or pointed at
+plain `http`, Teamster rejects the configuration at startup. Otherwise it would register a route
+that never validates anything.
+
+Turning the feature on also registers `POST /bot/messages`, the endpoint the bot receives Teams
+activities on. It also registers `/admin/notifications` and its actions, described below, and the
+**My notifications** user menu entry. If you leave the feature off, Teamster registers none of that.
+An unconfigured deployment then exposes nothing new. It also offers nobody a page that tells them to
+talk to a bot that does not exist.
+
+Once a chat is linked, point a route at that person and alerts arrive there. See the routing notes
+for how a route addresses a channel or a person.
 
 #### Linking your chat
 
@@ -193,54 +197,70 @@ Entra, see [Finding each user's own Teams chat](docs/keycloak.md#finding-each-us
 
 Otherwise:
 
-1. Any signed-in person — `viewer` and up — opens **My notifications** (`/admin/notifications`, in
-   the user menu) in the admin UI and asks for a code. The same thing is available to a script as
+1. Any signed-in person (`viewer` and up) opens **My notifications** (`/admin/notifications`, in the
+   user menu) in the admin UI and asks for a code. A script can do the same with
    `POST /api/recipients/link`, which returns the code as JSON:
 
    ```json
    { "code": "AB3D-EFGH-J2MN", "expires_at": "2026-09-16T10:30:00Z" }
    ```
 
-   Basic auth is refused on both — the API endpoint and the page's own controls — even though it
-   works everywhere else in the admin API: it authenticates every script as the same configured admin
-   username, and a code has to bind the person who is actually asking, not whoever holds that shared
-   password.
-2. That person opens a 1:1 chat with the bot in Teams (adding it first if they have not) and sends
-   the code, mention markup and all — pasting it after `@`-mentioning the bot works.
-3. The bot confirms in the same chat. The code is single-use and expires after ten minutes; an
-   expired or already-used one gets a reply that does not say which.
-4. A route picks that chat in **Delivers to**. An editor may pick only their own chat, an admin
-   anyone's. A route delivers to one channel or one person, never both.
+      Both the API endpoint and the page's own controls refuse basic auth, although it works
+      everywhere else in the admin API. Basic auth authenticates every script as the same configured
+      admin username. A code must bind the person who is actually asking, not whoever holds that
+      shared password.
+2. That person opens a 1:1 chat with the bot in Teams and sends the code. If they have not added the
+   bot yet, they add it first. They can send the code with the mention markup included. Pasting it
+   after `@`-mentioning the bot works.
+3. The bot confirms in the same chat. The code is single-use and expires after ten minutes. If the
+   code is expired or already used, the bot replies without saying which.
+4. A route picks that chat in **Delivers to**. An editor can pick only their own chat. An admin can
+   pick anyone's. A route delivers to one channel or one person, never both.
 
-Redeeming a code for a subject that is already linked moves the alert stream to the new chat and
-tells the *old* chat it was displaced — a code that leaks does not silently steal someone else's
-alerts without them finding out.
+If you redeem a code for a subject that is already linked, the alert stream moves to the new chat.
+The bot tells the *old* chat that it was displaced. A code that leaks therefore cannot silently
+steal someone else's alerts.
 
-In the chat, a repeated open event edits the message that is already there and a close arrives as a
-new message, so the notification that matters is the one saying it cleared.
+In the chat, a repeated open event edits the message that is already there. A close arrives as a new
+message. The notification that matters is therefore the one that says the alert cleared.
 
-**Notifications** also shows whether a chat is linked already — the display name captured at link
-time (truncated if Teams handed back an implausibly long one — that name is whoever redeemed the
-code, not something this person chose), when the link was first established, and when it last
-changed, worded to make clear that a service-url refresh updates the same field a new redemption
-does, so a change there alone is not proof of a takeover. It never shows the raw Bot Framework
-conversation id or Azure AD object id, which are opaque identifiers with no reason to be in a
-screenshot or a support ticket. It offers **Unlink**, which removes the caller's own recipient and
-stops delivery there, resolved from the signed-in session, not from anything the form carries, so it
-can only ever remove the caller's own link. It also offers **Cancel my code**, available whether or
-not the caller is currently linked, which invalidates every code outstanding for their subject —
-minting a new one already supersedes an old one, but only once the replacement exists, which is no
-help if a code was pasted into the wrong window and nobody wants a replacement yet. Every response on
-this page is sent `Cache-Control: no-store`, including the page itself: it can show a live code or
-who currently holds one, and unlike the URL or an access log, the response body is what a shared
-machine's cache or a signed-out browser's Back button would otherwise replay.
+**Notifications** also shows whether a chat is linked already. For a linked chat, it shows:
 
-Nothing about this endpoint is authenticated by teamster's own webhook token, admin password or
-session cookie: `POST /bot/messages` is public, and every request on it is authenticated entirely
-by **Microsoft's** own signature, checked against the Bot Framework's published metadata document
-(`bot.metadata-url`) per its [authentication spec][bot-auth-spec]. Issuer, audience, signature,
-expiry, the activity's `serviceUrl` claim and the channel the signing key is endorsed for are all
-checked before anything in the request body is acted on.
+- The display name captured at link time. Teamster truncates it if Teams handed back an implausibly
+  long one. That name is whoever redeemed the code, not something this person chose.
+- When the link was first established.
+- When the link last changed. The wording makes clear that a service-url refresh updates the same
+  field a new redemption does. A change there alone is therefore not proof of a takeover.
+
+It never shows the raw Bot Framework conversation id or Azure AD object id. These are opaque
+identifiers with no reason to be in a screenshot or a support ticket.
+
+The page offers **Unlink**, which removes the caller's own recipient and stops delivery there.
+Teamster resolves the recipient from the signed-in session, not from anything the form carries. It
+can therefore only ever remove the caller's own link.
+
+The page also offers **Cancel my code**. It is available whether or not the caller is currently
+linked. It invalidates every code outstanding for their subject. Minting a new code already
+supersedes an old one, but only once the replacement exists. That does not help if someone pasted a
+code into the wrong window and nobody wants a replacement yet.
+
+Teamster sends every response on this page with `Cache-Control: no-store`, including the page
+itself. The page can show a live code or who currently holds one. Unlike the URL or an access log,
+the response body is what a shared machine's cache or a signed-out browser's Back button would
+otherwise replay.
+
+Teamster's own webhook token, admin password or session cookie does not authenticate this endpoint.
+`POST /bot/messages` is public. **Microsoft's** own signature authenticates every request on it
+entirely. Teamster checks the signature against the Bot Framework's published metadata document
+(`bot.metadata-url`) per its [authentication spec][bot-auth-spec]. Teamster checks these items
+before it acts on anything in the request body:
+
+- Issuer
+- Audience
+- Signature
+- Expiry
+- The activity's `serviceUrl` claim
+- The channel the signing key is endorsed for
 
 [bot-auth-spec]: https://learn.microsoft.com/en-us/azure/bot-service/rest-api/bot-framework-rest-connector-authentication
 
@@ -256,9 +276,9 @@ In the personal chat the bot answers:
 | `unlink` | Stops alerts arriving here (see below). |
 
 Pick them from the bot's command menu above the compose box, or type them. A command is the whole
-message; `/help` with a slash works too, but Teams' own `/` menu may get there first. Anything else
-is read as a link code. If `test` gets no answer at all, the bot cannot send: check the
-`bot reply` and `bot test` lines in the log, and that `bot.tenant-type` matches the bot
+message. `/help` with a slash works too, but Teams' own `/` menu can get there first. The bot reads
+anything else as a link code. If `test` gets no answer at all, the bot cannot send. Check the
+`bot reply` and `bot test` lines in the log. Also check that `bot.tenant-type` matches the bot
 registration.
 
 In a team channel where the app is installed, mention the bot: `@Teamster help`,
@@ -270,49 +290,49 @@ your message. Group chats are not supported
 
 #### Leaving
 
-Three ways out, and the two new ones need no admin UI at all:
+Three ways out. The first two need no admin UI at all:
 
-- **Send `unlink` to the bot** — or `stop`, or `unsubscribe`. The message has to *be*
-  the word: "how do I unlink this chat?" is a question, not a command, and is treated as one. The bot
-  confirms, and a new link code reconnects whenever you want it back.
-- **Uninstall the bot.** Teams reports the removal and the link retires itself, so alerts stop
-  rather than piling up as permanent send failures.
-- **Unlink in the admin UI** — your own chat from **Notifications**, or anyone's from
-  **Recipients** if you administer them.
+- **Send `unlink` to the bot**, or `stop`, or `unsubscribe`. The message has to *be* the word. "how
+  do I unlink this chat?" is a question, not a command, and the bot treats it as one. The bot
+  confirms. A new link code reconnects whenever you want it back.
+- **Uninstall the bot.** Teams reports the removal and the link retires itself. Alerts then stop and
+  do not pile up as permanent send failures.
+- **Unlink in the admin UI**. Unlink your own chat from **Notifications**. If you administer
+  recipients, unlink anyone's from **Recipients**.
 
 Whichever way, the recipient row and any alert cards still tracked for it go together.
 
-With [`bot.global-install`](#installing-the-bot-for-everyone) on, the first two are gone: the bot
-answers `unlink` by saying IT manages the chat, **Notifications** has no Unlink button, and a
-removed app is reinstalled by the next run. An admin can still remove a recipient from
-**Recipients** ([ADR 0061](docs/adr/0061-no-opt-out-when-installed-for-everyone.md)).
+With [`bot.global-install`](#installing-the-bot-for-everyone) on, the first two are gone. The bot
+answers `unlink` by saying IT manages the chat. **Notifications** has no Unlink button. The next run
+reinstalls a removed app. An admin can still remove a recipient from **Recipients** ([ADR
+0061](docs/adr/0061-no-opt-out-when-installed-for-everyone.md)).
 
 #### Managing recipients
 
-**Recipients** (`/admin/recipients`) lists everybody who has linked a chat: their display name (or
-subject, when Teams gave no name), when they linked, and which routes deliver to them by name — so
-an admin about to unlink somebody can see what stops arriving before doing it, not after. Viewing
-needs the `viewer` role and up; unlinking needs `editor` and up, the same split every other admin
-list uses, and the button is hidden from a viewer rather than merely refused. Unlinking removes the
-recipient even if a route still names them — the same as deleting a destination — and a route left
-pointing at nobody shows up as a "missing recipient" in `/admin/routing` rather than failing
-silently.
+**Recipients** (`/admin/recipients`) lists everybody who has linked a chat. It shows their display
+name (or subject, when Teams gave no name), when they linked, and which routes deliver to them by
+name. So an admin about to unlink somebody can see what stops arriving before doing it, not after.
+Viewing needs the `viewer` role and up. Unlinking needs `editor` and up, the same split every other
+admin list uses. The page hides the button from a viewer and does not merely refuse the click.
+Unlinking removes the recipient even if a route still names them, the same as deleting a
+destination. A route left pointing at nobody shows up as a "missing recipient" in `/admin/routing`
+and does not fail silently.
 
-A permanent send failure — the person uninstalled or blocked the bot — is recorded on the row as
-**blocked**, with the reason and when, shown plainly rather than as an icon to hover over. This flag
-is informational only: it never stops the next alert from being attempted, and a successful send or
-update clears it automatically. Treating it as a switch that turns delivery off would trade a
-visible problem (this flag, and the metric behind it) for an invisible one — a person who
-reinstalled the bot would otherwise receive nothing again until an admin happened to notice and
-clear it by hand. `GET /api/recipients` and `DELETE /api/recipients/{id}` are the same list and
-unlink action over the API; the response omits the Bot Framework conversation reference, since
-nothing an admin does with this API needs it.
+A permanent send failure means the person uninstalled or blocked the bot. Teamster records it on the
+row as **blocked**, with the reason and when. The page shows it plainly, not as an icon to hover
+over. This flag is informational only. It never stops Teamster from attempting the next alert, and a
+successful send or update clears it automatically. A switch that turns delivery off would trade a
+visible problem (this flag, and the metric behind it) for an invisible one. A person who reinstalled
+the bot would then receive nothing again until an admin happened to notice and clear it by hand.
+`GET /api/recipients` and `DELETE /api/recipients/{id}` are the same list and unlink action over the
+API. The response omits the Bot Framework conversation reference, because nothing an admin does with
+this API needs it.
 
 #### Installing the bot for everyone
 
 With `bot.global-install: true`, Teamster installs the bot's Teams app for every enabled member of
-the tenant (not guests), so IT can message anyone without them linking a chat first
-([ADR 0059](docs/adr/0059-install-the-teams-app-for-every-member.md)).
+the tenant (not guests). IT can then message anyone without them linking a chat first ([ADR
+0059](docs/adr/0059-install-the-teams-app-for-every-member.md)).
 
 - The app has to be **published to the organization catalog**. Set `bot.app-id` to the manifest's
   `id`, or `bot.catalog-app-id` to the catalog id, so Teamster can find it.
@@ -323,36 +343,34 @@ the tenant (not guests), so IT can message anyone without them linking a chat fi
   chats of people who already have the app.
 - A person who left is marked departed once a listing no longer returns them, and removed 30 days
   later.
-- **Nobody can opt out**: see [Leaving](#leaving). A person who removes the app gets it back with
+- **Nobody can opt out**. See [Leaving](#leaving). A person who removes the app gets it back with
   the next run.
 - The bot records every personal install it hears about, and greets a new install with
   `bot.welcome-message` when that is set. It says nothing otherwise.
 
 **People** (`/admin/people`, admins only) shows how many people have the app, the latest run with
-its progress, and the installs that failed and why. **Install for all users** starts a run now,
-rather than at the next interval; `POST /api/people/install` does the same, and
-`GET /api/people/runs/latest` reports progress. A run started this way retries every failed and
-ineligible install at once, without waiting for its next attempt, so it is the step to take after
-granting a permission.
+its progress, and the installs that failed and why. **Install for all users** starts a run now, not
+at the next interval. `POST /api/people/install` does the same, and `GET /api/people/runs/latest`
+reports progress. A run started this way retries every failed and ineligible install at once,
+without waiting for its next attempt. Use it after you grant a permission.
 
-A route can deliver to **Any person named in the message** instead of a channel or one person:
-pick it in **Delivers to**. Anyone who may edit routes may create one
-([ADR 0087](docs/adr/0087-anyone-may-route-to-the-people-a-message-names.md)). Whom it reaches is
-decided by the sender's message level, not by the route: a token that may message only its creator
-reaches only them through it, however broad the selector. A message names
-the people in `recipients` or the `teamster_recipient` label; see
-[Messages to individual people](#messages-to-individual-people).
+A route can deliver to **Any person named in the message** instead of a channel or one person: pick
+it in **Delivers to**. Anyone who can edit routes can create one ([ADR
+0087](docs/adr/0087-anyone-may-route-to-the-people-a-message-names.md)). The sender's message level
+decides whom it reaches, not the route. A token that can message only its creator reaches only them
+through it, however broad the selector. A message names the people in `recipients` or the
+`teamster_recipient` label. See [Messages to individual people](#messages-to-individual-people).
 
-Turning this on also needs a Teams app package: [`manifest/`](manifest/) holds the `manifest.json`
-and icons an operator uploads to Teams admin center so the bot can be installed at all, separate
-from the runtime configuration above. See [`manifest/README.md`](manifest/README.md) for what to
-replace before packaging and how to build the zip.
+Turning this on also needs a Teams app package, separate from the runtime configuration above.
+[`manifest/`](manifest/) holds the `manifest.json` and icons that an operator uploads to Teams admin
+center. Without them, nobody can install the bot. See [`manifest/README.md`](manifest/README.md) for
+what to replace before packaging and how to build the zip.
 
 #### Pacing
 
-Teams throttles the bot as a whole, across every message, broadcast and install. Teamster paces
-each call to stay under that limit rather than finding it
-([ADR 0085](docs/adr/0085-pace-bot-connector-calls.md)):
+Teams throttles the bot as a whole, across every message, broadcast and install. Teamster paces each
+call to stay under that limit. It does not find the limit by hitting it ([ADR
+0085](docs/adr/0085-pace-bot-connector-calls.md)):
 
 ```yaml
 bot:
@@ -366,12 +384,11 @@ bot:
     max-retry-wait: "30s"
 ```
 
-- With several replicas, each one has its own budget, so divide the tenant's budget by their
-  number.
+- With several replicas, each one has its own budget. Divide the tenant's budget by their number.
 - A `429` holds back **every** call until its `Retry-After` has passed, not only the one that got it.
-- Nothing but a `429` or `503` is retried. After a `502` the message may have arrived already.
+- Nothing but a `429` or `503` is retried. After a `502` the message can have arrived already.
 - A message that names people still has to finish within `server.write-timeout`. A send that would
-  wait longer fails as transient (`502`), so the sender retries it.
+  wait longer fails as transient (`502`). The sender then retries it.
 - `teamster.throttled` and `teamster.pacing.wait` show how often Microsoft pushed back and how long
   calls waited (see [Metrics](#metrics)).
 
@@ -385,8 +402,8 @@ bot:
 Several instances means a few replicas behind one Service, each able to take any request. There is
 no queue, no leader election and no sharding.
 
-Postgres is configured with discrete settings rather than a connection string, because a config
-file value beats an environment variable — so a URL in the file would take the password with it:
+You configure Postgres with discrete settings, not a connection string. A config file value beats an
+environment variable, so a URL in the file would take the password with it:
 
 ```yaml
 database:
@@ -402,17 +419,17 @@ The password is the fifth value that must stay out of the config file, alongside
 the admin password and the two client secrets. Set `TEAMSTER_DATABASE_POSTGRES_PASSWORD`.
 
 `sslmode` defaults to `require`. `verify-ca` and `verify-full` check the server against
-`database.postgres.sslrootcert`, which a managed Postgres usually needs, because the container
-image carries the public roots and not the provider's own.
+`database.postgres.sslrootcert`. A managed Postgres usually needs this, because the container image
+carries the public roots and not the provider's own.
 
 ### Moving from SQLite to Postgres
 
 Take a bundle with `teamster export` (or `GET /api/config/export`), point the configuration at
 Postgres, run `teamster migrate up`, and import it. **The bundle carries configuration, not runtime
-state**: sessions, login flows and active events stay behind. So everyone signs in again, and any
-event open at the moment you cut over has a card in Teams the new instance has never heard of —
-the next `open` posts a second one, and the eventual `closed` never edits the first. Close what
-you can first.
+state**: sessions, login flows and active events stay behind. So everyone signs in again. Any event
+open at the moment you cut over has a card in Teams that the new instance has never heard of. The
+next `open` posts a second card, and the eventual `closed` never edits the first. Close what you can
+first.
 
 ## Shell completion
 
@@ -422,21 +439,19 @@ teamster completion zsh  > "${fpath[1]}/_teamster"
 teamster completion fish > ~/.config/fish/completions/teamster.fish
 ```
 
-The script is generated from the command tree itself, so it knows every command,
-every flag, and the values an enum flag accepts — `--database-driver <TAB>`
-offers `sqlite` and `postgres`. Regenerate it after upgrading and it picks up
-whatever the new release added.
+Teamster generates the script from the command tree itself, so it knows every command, every flag,
+and the values an enum flag accepts. For example, `--database-driver <TAB>` offers `sqlite` and
+`postgres`. Regenerate it after you upgrade, and it picks up whatever the new release added.
 
-One thing to know about bash: because every flag here also reads an environment
-variable, an enum flag completes to that variable's current value instead of to
-the values the flag accepts — nothing when it is unset, and whatever it says
-when it is set, valid or not. Commands and flags complete normally, and zsh and
-fish offer the real values. Reported upstream.
+Bash behaves differently. Every flag here also reads an environment variable, so an enum flag
+completes to that variable's current value and not to the values the flag accepts. When the variable
+is unset, nothing completes. When it is set, the completion is whatever it says, valid or not.
+Commands and flags complete normally, and zsh and fish offer the real values. Reported upstream.
 
 ## Schema migrations
 
-The schema is versioned. Starting the server applies whatever is missing, which is what a single
-instance wants and what every earlier release did implicitly, so upgrading needs nothing extra.
+The schema is versioned. Starting the server applies whatever is missing. A single instance wants
+this, and every earlier release did it implicitly. Upgrading needs nothing extra.
 
 To make it a step of its own instead:
 
@@ -454,8 +469,8 @@ teamster migrate down        # roll back one migration
 | `verify` | Refuse to start, naming `teamster migrate up`. |
 | `off` | Open it as it is. |
 
-Set `verify` when a schema change should be something you watch — a deployment that runs
-`teamster migrate up` as its own step before rolling out the new version, or an installation whose
+Set `verify` when you want to watch a schema change. Two examples are a deployment that runs
+`teamster migrate up` as its own step before it rolls out the new version, and an installation whose
 database user is not allowed to change the schema.
 
 `teamster export` never migrates, whatever the setting: taking a backup must not be the thing that
@@ -465,70 +480,71 @@ changes an installation.
 
 ### Alertmanager (0.31)
 
-`POST /webhook/alertmanager`, authenticated with `Authorization: Bearer <token>` — see
+`POST /webhook/alertmanager`, authenticated with `Authorization: Bearer <token>`. See
 [Authenticating a sender](#authenticating-a-sender).
 
 A notification is one message, however many alerts Alertmanager grouped into it: one card per
 `groupKey`, edited as alerts join, change and resolve. It routes on `commonLabels` (for a group of
 one alert, that alert's labels) and on `teamster_receiver`, the receiver that sent it. It opens
-while the group's `status` is `firing` and closes when it is `resolved`. A template finds the
-alerts in `.Event.Alertmanager.Alerts` — see [Groups of alerts](#groups-of-alerts). Cards an
-earlier release posted per alert are closed as their alerts resolve
-([ADR 0084](docs/adr/0084-an-alertmanager-notification-is-one-event.md)).
+while the group's `status` is `firing` and closes when it is `resolved`. A template finds the alerts
+in `.Event.Alertmanager.Alerts`. See [Groups of alerts](#groups-of-alerts). Teamster closes cards
+that an earlier release posted per alert as their alerts resolve ([ADR
+0084](docs/adr/0084-an-alertmanager-notification-is-one-event.md)).
 
 ### Universal webhook
 
-`POST /webhook/universal`, authenticated the same way. Routes on `labels` and renders its
-`attributes` the way an Alertmanager alert's annotations are — `state` is what's optional. A
-`state` of `open` or `closed` opts into the tracked lifecycle: a repeat post with the same `key`
-edits the card in place, and `closed` clears it. No `state` at all, the shape for a sender with no
-such lifecycle, is delivered once and tracked nowhere, the same fire-and-forget contract the Teams
-V2 webhook below has, just routed and templated first. Any other `state` is refused with `400`.
-Alertmanager's `firing` and `resolved` arrive as `open` and `closed`. See
-[ADR 0056](docs/adr/0056-events-not-alerts.md).
+`POST /webhook/universal`, authenticated the same way. It routes on `labels` and renders its
+`attributes` the way an Alertmanager alert's annotations are rendered. `state` is optional. A
+`state` of `open` or `closed` opts into the tracked lifecycle. A repeat post with the same `key`
+edits the card in place, and `closed` clears it. A message with no `state` is for a sender with no
+such lifecycle. Teamster delivers it once and tracks it nowhere. This is the same fire-and-forget
+contract that the Teams V2 webhook below has, but Teamster routes and templates the message first.
+Any other `state` is refused with `400`. Alertmanager's `firing` and `resolved` arrive as `open` and
+`closed`. See [ADR 0056](docs/adr/0056-events-not-alerts.md).
 
 ### Messages to individual people
 
-A message names the people it is for in a top-level `recipients` list: UPNs, mail addresses or
-Entra object ids. A sender without such a field, such as Alertmanager, sets the label
-`teamster_recipient`, several addresses separated by commas. The list wins when both are there. A
-route whose **Delivers to** is **Any person named in the message** sends each of them their own message,
-rendered for them, so a template can greet them by `{{ .Recipient.GivenName }}`
-([ADR 0063](docs/adr/0063-a-message-names-its-recipients.md)). See
+A message names the people it is for in a top-level `recipients` list: UPNs, mail addresses or Entra
+object ids. A sender without such a field, such as Alertmanager, sets the label `teamster_recipient`
+instead. It holds several addresses separated by commas. The list wins when both are there. A route
+whose **Delivers to** is **Any person named in the message** sends each of them their own message,
+rendered for them. A template can therefore greet them by `{{ .Recipient.GivenName }}` ([ADR
+0063](docs/adr/0063-a-message-names-its-recipients.md)). See
 [samples/universal-password-expiry.json](samples/universal-password-expiry.json).
 
 **Naming people takes permission** ([ADR 0082](docs/adr/0082-naming-people-takes-permission.md)).
-A message that names anyone, in `recipients` or in the label, is refused with `403` unless its token
-may name them:
+Teamster refuses a message that names anyone, in `recipients` or in the label, with `403` unless its
+token can name them:
 
-- The token needs a message level, chosen when it is minted: **only me**, **anyone**, or
-  **anyone, and broadcast** (see [Broadcasts](#broadcasts)). It can never be higher than its
-  creator's own level, and every use checks the creator's level as it is now.
-- **Only me** is open to everyone who may use the webhook. Every address must be the token's
+- The token needs a message level, chosen when it is minted: **only me**, **anyone**, or **anyone,
+  and broadcast** (see [Broadcasts](#broadcasts)). It can never be higher than its creator's own
+  level. Every use checks the creator's level as it is now.
+- **Only me** is open to everyone who can use the webhook. Every address must be the token's
   creator: their Entra object id from their last sign-in (`auth.object-id-claim`), or the chat they
-  linked. Naming anyone else is refused.
+  linked. Teamster refuses a message that names anyone else.
 - **Anyone** needs the level *anyone* under [Who may do what](#who-may-do-what), granted to a
   user, a group, a provider group or a role. Admins have it.
-- `webhook.token` and tokens from before 0.11 have no creator, so they cannot name people. Mint a
-  token with a message level for such a sender.
+- `webhook.token` and tokens from before 0.11 have no creator, so they cannot name people. For such
+  a sender, mint a token with a message level.
 
-- An address is an Entra object id (a GUID), a UPN, or a mail address, which matches the primary
-  mail or any SMTP alias when no UPN does. Case is ignored; anything else is `invalid-address`.
-- A person is looked up in the directory Teamster keeps, and in Graph when they are not there or
-  the entry is older than `bot.directory-ttl`. Aliases are found through Graph only. An address
-  Graph does not know is not asked about again for 10 minutes. Guests, disabled accounts and
-  people who left are not reached (`ineligible`).
-- A mail address two people share names nobody for certain and is reported as
-  `ambiguous-address`; name the person by UPN or object id instead.
-- Alertmanager sets the label in the alerting rule, from another label or as a fixed list:
-  `teamster_recipient: "{{ $labels.owner_email }}"`.
-- The bot needs a chat with them. With `bot.global-install` on, a message may install the app for
-  up to `bot.inline-install-budget` people who lack it; the rest wait for the next run.
-- A message may name at most `webhook.max-recipients` people (default 100) and is refused with
-  `400` above that. Up to `webhook.fanout-concurrency` people are sent to at once.
-- With `state` `open`, each person's message is updated in place on a repeat, and a `closed` post
-  with the same `key` sends each person the close; it does not need to repeat the recipients. A
-  message with no `key` gets one derived from its labels, time, url and recipients.
+- An address is an Entra object id (a GUID), a UPN, or a mail address. A mail address matches the
+  primary mail or any SMTP alias when no UPN does. Case is ignored. Anything else is
+  `invalid-address`.
+- Teamster looks a person up in the directory it keeps. It also looks them up in Graph when they are
+  not there or the entry is older than `bot.directory-ttl`. Teamster finds aliases through Graph
+  only. It does not ask Graph again for 10 minutes about an address that Graph does not know.
+  Teamster does not reach guests, disabled accounts and people who left (`ineligible`).
+- A mail address that two people share names nobody for certain. Teamster reports it as
+  `ambiguous-address`. Name the person by UPN or object id instead.
+- Alertmanager sets the label in the alerting rule, from another label or as a fixed list. For
+  example: `teamster_recipient: "{{ $labels.owner_email }}"`.
+- The bot needs a chat with them. With `bot.global-install` on, a message can install the app for up
+  to `bot.inline-install-budget` people who lack it. The rest wait for the next run.
+- A message can name at most `webhook.max-recipients` people (default 100). Teamster refuses a
+  longer list with `400`. Up to `webhook.fanout-concurrency` people are sent to at once.
+- With `state` `open`, Teamster updates each person's message in place on a repeat. A `closed` post
+  with the same `key` sends each person the close. It does not need to repeat the recipients. A
+  message with no `key` gets one that Teamster derives from its labels, time, url and recipients.
 
 ### Broadcasts
 
@@ -544,32 +560,31 @@ may name them:
 }
 ```
 
-- It needs a token with the message level **anyone, and broadcast**, whose creator holds the level
-  **everyone** (see [Who may do what](#who-may-do-what)). Admins do.
-- It goes through the routes like any message. Those that deliver to **People named in the
-  message** send it to everyone; channels and linked chats it matches get it at once. Without such a
-  route nothing is sent, not even to channels, and the answer is `422` with reason
+- It needs a token with the message level **anyone, and broadcast**. The creator of the token must
+  hold the level **everyone** (see [Who may do what](#who-may-do-what)). Admins do.
+- It goes through the routes like any message. Those that deliver to **People named in the message**
+  send it to everyone. Channels and linked chats that it matches get it at once. Without such a
+  route, Teamster sends nothing, not even to channels, and the answer is `422` with reason
   `no-addressed-route`.
-- Everyone is every enabled member with the app installed, from the directory global install
-  keeps, plus everyone who linked a chat, each once. Without `bot.global-install` that is only the
+- Everyone is every enabled member with the app installed, from the directory that global install
+  keeps, plus everyone who linked a chat, each once. Without `bot.global-install`, that is only the
   people who linked a chat.
-- It is delivered once: `recipients`, the `teamster_recipient` label and `state` are refused with
-  `400`.
+- Teamster delivers it once. It refuses `recipients`, the `teamster_recipient` label and `state`
+  with `400`.
 - The webhook answers `202` with the broadcast's `id` and a `status_url`. The run continues in the
-  background, on whichever replica takes it. A replica that stops is taken over within two minutes
-  from where it got to, so up to 25 people may get it twice.
+  background, on whichever replica takes it. Another replica takes over from a replica that stops,
+  within two minutes and from where it got to. Up to 25 people can therefore get the message twice.
 
 ```json
 {"status": "accepted", "broadcast": {"id": "…", "state": "requested", "total": 0, …},
  "status_url": "/webhook/broadcasts/…", "delivered": 0}
 ```
 
-`GET /webhook/broadcasts/{id}`, with a token of the same creator whose scope includes the universal
-webhook, answers with the state
-(`requested`, `running`, `done` or `failed`) and the counts `total`, `delivered`, `unreachable`
-(blocked or removed the bot) and `failed`. **Broadcasts** in the navigation (`/admin/broadcasts`,
-`GET /api/broadcasts`) lists your own, and everyone's for admins. Finished broadcasts are kept for
-30 days.
+`GET /webhook/broadcasts/{id}` needs a token of the same creator whose scope includes the universal
+webhook. It answers with the state (`requested`, `running`, `done` or `failed`) and the counts
+`total`, `delivered`, `unreachable` (blocked or removed the bot) and `failed`. **Broadcasts** in the
+navigation (`/admin/broadcasts`, `GET /api/broadcasts`) lists your own, and everyone's for admins.
+Finished broadcasts are kept for 30 days.
 
 The answer says who was not reached:
 
@@ -580,10 +595,15 @@ The answer says who was not reached:
 | `422 {"status":"undelivered", ...}` | Nobody could be reached. Alertmanager does not retry a 4xx. |
 | `502` | Something that may come right failed. Retry. |
 
-Each entry in `undelivered` has the `recipient` as given and a `reason`: `invalid-address`,
-`unknown-recipient`, `ambiguous-address` (a mail address more than one person carries),
-`ineligible`, `not-installed`, `no-recipient` (the route addresses people and the message named
-none) or `blocked` (the person blocked or removed the bot).
+Each entry in `undelivered` has the `recipient` as given and a `reason`. The reasons are:
+
+- `invalid-address`
+- `unknown-recipient`
+- `ambiguous-address` (a mail address more than one person carries)
+- `ineligible`
+- `not-installed`
+- `no-recipient` (the route addresses people and the message named none)
+- `blocked` (the person blocked or removed the bot)
 
 A message without a `state` that is retried after a `502` is delivered again to everybody, because
 nothing identifies it as the same message. Use `state` `open` and a `key` when that matters.
@@ -669,58 +689,61 @@ curl -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
   - No token at all: with `webhook.token` unset and none issued, every sender is refused. Teamster
     logs this at startup.
 - **`403 RBAC: access denied`**: this is not Teamster's answer. It is the wording of Envoy's RBAC
-  filter, so a service mesh (an Istio `AuthorizationPolicy`) or a gateway in front of the pod
-  refused the request before it arrived. Allow the sender's workload to reach the webhook path
-  there. Teamster's own `403` on `/webhook/*` is JSON: `{"error": "the token's scope, or its
-  creator, does not allow this webhook"}`.
+  filter. A service mesh (an Istio `AuthorizationPolicy`) or a gateway in front of the pod refused
+  the request before it arrived. Allow the sender's workload to reach the webhook path there.
+  Teamster's own `403` on `/webhook/*` is JSON:
+  `{"error": "the token's scope, or its creator, does not allow this webhook"}`.
 - **`403` with that JSON body**: a scoped token was used for a webhook its scope does not name, or
   its creator may no longer use it (disabled, removed from a group, or a level taken away). The
   log line `webhook refused` names the token and its creator, and the refusal is counted in
   `teamster.webhook.receipts` with state `forbidden`.
-- **`403` naming recipients**: the message names people its token may not. `this token may not
-  name recipients` means the token has no message level, is `webhook.token` or predates 0.11, or
-  its creator lost the level. `this token may only name its creator` means an **only me** token
-  named someone else, or Teamster does not know the creator's object id: they sign in once, or
-  link their chat. `this token may not broadcast` means a broadcast from a token below
-  **anyone, and broadcast**, or whose creator lost the level **everyone**.
+- **`403` naming recipients**: the message names people that its token may not name. Three messages
+  are possible:
+  - `this token may not name recipients` means the token has no message level, is `webhook.token` or
+    predates 0.11, or its creator lost the level.
+  - `this token may only name its creator` means an **only me** token named someone else, or
+    Teamster does not know the creator's object id. In the second case, the creator signs in once or
+    links their chat.
+  - `this token may not broadcast` means a broadcast from a token below **anyone, and broadcast**,
+    or from a token whose creator lost the level **everyone**.
 - **`503`**: Teamster could not check the token because the database did not answer. The sender
-  should retry, as it does for any 5xx.
+  retries, as it does for any 5xx.
 
 ### What the webhook tokens protect
 
-The webhook endpoints are authenticated by their tokens and nothing else. It is worth being
-concrete about what somebody holding it can do, because it is more than "file a spurious alert".
+Only their tokens authenticate the webhook endpoints. Someone who holds a token can do more than
+"file a spurious alert". The next paragraphs say what.
 
 Alert labels and annotations are interpolated into templates, and the rendered text reaches a Teams
-channel or a person's chat. The sanitizer bounds that: the markup allowlist is closed, `script` and
-`style` are dropped with their contents, every attribute except a link's `href` is discarded, and an
+channel or a person's chat. The sanitizer bounds that. The markup allowlist is closed. It drops
+`script` and `style` with their contents and discards every attribute except a link's `href`. An
 `href` survives only for `http`, `https` and `mailto`. No scripts, no images, no pixel trackers, no
 `javascript:`.
 
 What it does **not** bound is links themselves. Message text is Markdown, so an annotation
-containing `[Open the runbook](https://evil.example/login)` renders as exactly that: a link whose
-visible text says one thing and whose destination is another, delivered by a service your people
-trust, in a channel or a 1:1 chat they are on call for. That is a workable phishing setup, and
-three-in-the-morning alert traffic is close to the worst context in which to ask somebody to check a
-URL before clicking.
+containing `[Open the runbook](https://evil.example/login)` renders as exactly that. The visible
+text says one thing and the destination is another. A service your people trust delivers it, in a
+channel or a 1:1 chat they are on call for. That is a workable phishing setup. Alert traffic at
+three in the morning is close to the worst context in which to ask somebody to check a URL before
+they click.
 
-Links are deliberately kept — templates link to runbooks and dashboards, which is most of what
-message text is for — so the control is the token, not the allowlist:
+The sanitizer keeps links on purpose, because templates link to runbooks and dashboards, which is
+most of what message text is for. So the control is the token, not the allowlist:
 
 - **Treat a token as a credential, not a formality.** It is the whole boundary. Revoke an issued
   token at `/admin/tokens`. Rotate `webhook.token` by changing the config and restarting.
 - **Do not expose the webhook endpoints to the internet** if only in-cluster senders need them.
   Alertmanager posting from inside the same cluster needs no ingress at all.
-- **Give each sender its own issued token**, so one can be revoked without breaking the others.
+- **Give each sender its own issued token**. You can then revoke one without breaking the others.
   Scope it to the one webhook the sender uses. A token still reaches every route behind that
   webhook, so senders in different trust boundaries still need separate deployments.
 - **Terminate TLS in front of Teamster.** The token travels in a header on every request.
 - A refused token is counted (`teamster.webhook.receipts`, state `refused`), so a token being
-  guessed at is visible rather than silent. Alert on it.
+  guessed at is visible and not silent. Alert on it.
 
-The same reasoning applies to anyone who can edit templates, who can of course write whatever link
-they like — but that is an authenticated admin action, scoped by permission grants, and a far
-smaller group than "whatever can reach the webhook port".
+The same reasoning applies to anyone who can edit templates. They can of course write whatever link
+they like. But that is an authenticated admin action, scoped by permission grants, and a far smaller
+group than "whatever can reach the webhook port".
 
 Payload shape, for an event with a lifecycle:
 
@@ -766,34 +789,35 @@ Before ADR 0056 this webhook took `status`, `fingerprint`, `annotations`, `start
 `generator`. They are gone, not aliased: rename them to `state` (`firing` → `open`, `resolved` →
 `closed`), `key`, `attributes`, `time` and `url`, and drop `ends_at`.
 
-`title`, `text` and `card` matter only for a route with no `TemplateID`: a route that has one
-renders through it exactly as before, and these three fields are ignored for that delivery. A
-route with no template sends them directly instead. This is what lets a sender that already knows
-what it wants to say skip writing a template. A message that has no template and carries none of the
-three still goes out, with teamster's built-in default: a title taken from `summary` or
-`alertname`, the state and description, and the event as a JSON block. Every message sent without
-a template is followed by a small card saying so. Set `server.external-url` to the address people
-use for the admin UI, and that card links straight to where templates are created. See
-[samples/universal-direct-message.json](samples/universal-direct-message.json) and
-[ADR 0036](docs/adr/0036-direct-content-when-a-route-has-no-template.md) and
-[ADR 0039](docs/adr/0039-built-in-default-message.md).
+`title`, `text` and `card` matter only for a route with no `TemplateID`. A route that has one
+renders through it exactly as before, and Teamster ignores these three fields for that delivery. A
+route with no template sends them directly instead. A sender that already knows what it wants to say
+can therefore skip writing a template. A message that has no template and carries none of the three
+still goes out, with teamster's built-in default. The default has a title taken from `summary` or
+`alertname`, the state and description, and the event as a JSON block. A small card that says so
+follows every message sent without a template. Set `server.external-url` to the address people use
+for the admin UI, and that card links straight to where templates are created. See
+[samples/universal-direct-message.json](samples/universal-direct-message.json) and [ADR
+0036](docs/adr/0036-direct-content-when-a-route-has-no-template.md) and [ADR
+0039](docs/adr/0039-built-in-default-message.md).
 
 ### Teams V2 (Power Automate) webhook
 
-For migrating a sender that already posts to a Microsoft Teams "Workflows" webhook. It accepts the
-payloads that webhook accepts, so moving a sender is changing one URL rather than rewriting it.
+This webhook is for migrating a sender that already posts to a Microsoft Teams "Workflows" webhook.
+It accepts the payloads that webhook accepts. To move a sender, you change one URL and do not
+rewrite the sender.
 
-`POST /teamsv2/{team}/{channel}/{token}` — no header, because the URL is the credential, exactly as
-it was before.
+`POST /teamsv2/{team}/{channel}/{token}`. It needs no header, because the URL is the credential,
+exactly as it was before.
 
 Create the endpoint under **Teams V2 webhooks** on `/admin`: pick the destination to post into and
-give the URL two readable segments (lower case letters, digits and hyphens). The full URL, token
-included, is shown once on the page that answers the form. Its host is `server.webhook-url`, or the
-host the page is read on when that is empty. Only a digest of the token is stored, so
-there is no way to show it again — if it is lost, or leaks, use **New token**, which replaces it and
-stops the old URL working.
+give the URL two readable segments (lower case letters, digits and hyphens). The page that answers
+the form shows the full URL, token included, once. Its host is `server.webhook-url`, or the host the
+page is read on when that is empty. Teamster stores only a digest of the token, so it cannot show
+the token again. If the token is lost or leaks, use **New token**. It replaces the token and stops
+the old URL working.
 
-Three bodies are accepted, and the shape is recognised from the body itself:
+The endpoint accepts three bodies. It recognises the shape from the body itself:
 
 ```json
 {
@@ -827,15 +851,15 @@ Three bodies are accepted, and the shape is recognised from the body itself:
 An Adaptive Card is forwarded to Teams byte for byte. Text is sanitized against the same allow-list
 the templates use.
 
-A MessageCard is converted into one Adaptive Card, and loses two things in the process. Actions
-other than `OpenUri` — `HttpPOST`, `ActionCard`, `InvokeAddInCommand` — are dropped, because each
-needs the connector to call the sender back and nothing here can. `themeColor` becomes one of the
-five container styles Adaptive Cards has, chosen by hue: red reads as `attention`, orange and
-yellow as `warning`, green as `good`, blue and purple as `accent`, and a grey gets none.
+Teamster converts a MessageCard into one Adaptive Card, and the conversion loses two things.
+Teamster drops actions other than `OpenUri` (`HttpPOST`, `ActionCard`, `InvokeAddInCommand`),
+because each needs the connector to call the sender back and nothing here can. `themeColor` becomes
+one of the five container styles that Adaptive Cards has, chosen by hue. Red reads as `attention`,
+orange and yellow as `warning`, green as `good`, blue and purple as `accent`, and a grey gets none.
 
-By default the payload is posted as it came, with a small card after it saying that no template is
-defined. You can instead pick a **Template** for the endpoint in its form. The template then shapes
-the message:
+By default Teamster posts the payload as it came, with a small card after it that says no template
+is defined. You can instead pick a **Template** for the endpoint in its form. The template then
+shapes the message:
 
 - `.Event.Title`, `.Event.Text` and `.Event.Card` hold the parsed message, and `.Event.Source` is
   `teamsv2`. `Text` is already HTML. There is no `.Event.Alertmanager` or `.Event.Universal`.
@@ -845,19 +869,25 @@ the message:
 The template preview has a **Teams V2: build failed** sample to try this against, and a **Teams
 V2: card with long facts** sample.
 
-Some cards render badly in Teams — a FactSet with long values squeezes its titles to a letter a
-line. To change the layout and keep the content, take the card apart with `cardParts` in a
-template and choose that template for the endpoint, or make it the Teams V2 default (see
-[Default templates](#default-templates)). Two presets do this already: **Teams V2 webhook message
-as text** sends the card's first text as the title and the facts in a code block, and **Teams V2
-webhook card, facts stacked** sends a card with each fact as a heading over its value.
+Some cards render badly in Teams. For example, a FactSet with long values squeezes its titles to a
+letter a line. To change the layout and keep the content, take the card apart with `cardParts` in a
+template. Then choose that template for the endpoint, or make it the Teams V2 default (see [Default
+templates](#default-templates)). Two presets do this already. **Teams V2 webhook message as text**
+sends the card's first text as the title and the facts in a code block. **Teams V2 webhook card,
+facts stacked** sends a card with each fact as a heading over its value.
 
-Nothing is tracked afterwards. There is no state and no key in these payloads, so a message sent
-this way is never updated or closed — unlike an event with a state, which keeps its card up to date.
+Teamster tracks nothing afterwards. These payloads have no state and no key, so a message sent this
+way is never updated or closed. An event with a state is different, because Teamster keeps its card
+up to date.
 
-Responses: `200` when the message was posted, `404` for a team and channel nobody configured, `401`
-for a wrong token, `400` for a body that carries neither text nor a card, `413` for a body over
-128 KiB, and `502` when Teams or the database fails, or the endpoint's template does not render.
+The endpoint answers with these codes:
+
+- `200` when the message was posted.
+- `404` for a team and channel nobody configured.
+- `401` for a wrong token.
+- `400` for a body that carries neither text nor a card.
+- `413` for a body over 128 KiB.
+- `502` when Teams or the database fails, or the endpoint's template does not render.
 
 ## Templates
 
@@ -866,16 +896,16 @@ and **Teams V2 webhook**. Leave all unticked for any.
 
 - A Teams V2 endpoint only offers templates that handle Teams V2 payloads.
 - A route whose selector pins `teamster_source` only offers templates for that webhook.
-- An event that reaches a template not written for its webhook gets its webhook's default template
-  instead, or the built-in message when there is none, and a warning is logged.
-- A template that a route or a Teams V2 endpoint still uses cannot be deleted. The refusal names
-  the routes and webhooks to give another template first; those you may not read are only counted.
+- If an event reaches a template that is not written for its webhook, the event gets its webhook's
+  default template instead, or the built-in message when there is none. Teamster logs a warning.
+- A template that a route or a Teams V2 endpoint still uses cannot be deleted. The refusal names the
+  routes and webhooks to give another template first. It only counts those you cannot read.
   `DELETE /api/templates/{id}` answers `409 Conflict` with the same message.
 
 ### Default templates
 
-Each webhook has a **default template**: what a message from it renders with when its route (or
-Teams V2 endpoint) names no template that handles it. Choose them under **Default template per
+Each webhook has a **default template**. A message from it renders with this template when its route
+(or Teams V2 endpoint) names no template that handles it. Choose them under **Default template per
 webhook** in the templates panel, or with `GET`/`PUT /api/templates/source-defaults`:
 
 ```json
@@ -884,7 +914,7 @@ webhook** in the templates panel, or with `GET`/`PUT /api/templates/source-defau
 
 An empty id is the built-in message. Only a template that handles the webhook can be its default.
 
-On its first start, teamster stores three presets and makes each the default of its webhook, unless
+On its first start, teamster stores three presets. It makes each the default of its webhook, unless
 that webhook already has a default:
 
 | Preset | Renders |
@@ -893,17 +923,16 @@ that webhook already has a default:
 | Universal webhook (default) | The sender's own card or text when it sent one, otherwise a state-coloured card: summary, state, description, labels and the URL |
 | Teams V2 webhook (default) | The payload's card, a MessageCard converted to one, or its text alone |
 
-They are ordinary templates: edit them freely, or delete them once nothing uses them. A deleted
-preset is not recreated. The same presets are under **Start from a preset** in the template editor,
-which fills the name, title, text, card and webhooks in one go. The editor also offers the two
-Teams V2 layouts described under
-[Teams V2 (Power Automate) webhook](#teams-v2-power-automate-webhook), which are never stored on
-their own.
+They are ordinary templates. Edit them freely, or delete them once nothing uses them. Teamster does
+not recreate a deleted preset. The same presets are under **Start from a preset** in the template
+editor, which fills the name, title, text, card and webhooks at once. The editor also offers the two
+Teams V2 layouts described under [Teams V2 (Power Automate)
+webhook](#teams-v2-power-automate-webhook), which are never stored on their own.
 
-A card body that renders to nothing sends no card rather than failing, as
-`{{ if .Event.Card }}…{{ end }}` does for a payload without a card.
+A card body that renders to nothing sends no card and does not fail.
+`{{ if .Event.Card }}…{{ end }}` does the same for a payload without a card.
 
-A template is three optional parts, and needs at least one of them:
+A template has three optional parts. It needs at least one of them:
 
 | Part | What it is | Where it shows |
 | --- | --- | --- |
@@ -912,34 +941,34 @@ A template is three optional parts, and needs at least one of them:
 | Adaptive Card JSON | The card, as before | Below the text |
 
 A message that is only a card previews in the activity feed as `Card`, which is why the title
-exists. A card without a title falls back to a summary line — the Alertmanager annotation or
-universal attribute `summary`, then `labels.alertname`, then `Update` — so a card-only template
-still previews as something readable. Text without a title is left alone: the feed previews the
-text itself.
+exists. A card without a title falls back to a summary line. That line is the Alertmanager
+annotation or universal attribute `summary`, then `labels.alertname`, then `Update`. So a card-only
+template still previews as something readable. Teamster leaves text without a title alone, because
+the feed previews the text itself.
 
 The bot sends the title as the activity's `summary`, which is the line the feed shows. A channel
-post with a card also puts the title at the top of the card, because a new channel post can only
-be one card ([ADR 0057](docs/adr/0057-channel-posts-carry-a-feed-summary.md)).
+post with a card also puts the title at the top of the card. A new channel post can be only one card
+([ADR 0057](docs/adr/0057-channel-posts-carry-a-feed-summary.md)).
 
-Message text is **Markdown**. It is rendered to HTML and sanitized before it is sent: `p`, `br`,
-`b`, `strong`, `i`, `em`, `u`, `s`, `code`, `pre`, `blockquote`, `ul`, `ol`, `li`, `h1`–`h3` and `a`
-survive, `script` and `style` are dropped with their contents, anything else is unwrapped to its
-text, and a link keeps its `href` only for `http`, `https` and `mailto`.
+Message text is **Markdown**. Teamster renders it to HTML and sanitizes it before it sends it. These
+elements survive: `p`, `br`, `b`, `strong`, `i`, `em`, `u`, `s`, `code`, `pre`, `blockquote`, `ul`,
+`ol`, `li`, `h1`–`h3` and `a`. Teamster drops `script` and `style` with their contents and unwraps
+anything else to its text. A link keeps its `href` only for `http`, `https` and `mailto`.
 
 Raw HTML passes through the Markdown parser, so **a template written as HTML keeps working** and
-needs no migration — that is what the passthrough is for. The one visible difference is that a
-fragment which is only inline markup, like `<b>bold</b>` with no block element around it, becomes
-the paragraph it always implied.
+needs no migration. That is what the passthrough is for. The one visible difference is a fragment
+that is only inline markup, like `<b>bold</b>` with no block element around it. It becomes the
+paragraph that it always implied.
 
-The same sanitized text reaches both transports: a Team channel gets the HTML, and a person's chat
-gets Markdown emitted from that sanitized HTML rather than from the template source. One sanitizer
+The same sanitized text reaches both transports. A Team channel gets the HTML. A person's chat gets
+Markdown that Teamster emits from that sanitized HTML, not from the template source. One sanitizer
 covers both.
 
-An annotation or attribute ends up in that text, so it cannot be trusted to be markup-free.
-Sanitizing bounds what it can do — no scripts, no images, no `javascript:` or `data:` links — but it
+An annotation or attribute ends up in that text, so you cannot trust it to be markup-free.
+Sanitizing bounds what it can do: no scripts, no images, no `javascript:` or `data:` links. But it
 does not make event data inert. Anyone who can POST a webhook can put a **link** in a message, with
-link text that need not match where it leads. See
-[what the webhook tokens protect](#what-the-webhook-tokens-protect).
+link text that need not match where it leads. See [what the webhook tokens
+protect](#what-the-webhook-tokens-protect).
 
 ## Template data
 
@@ -977,11 +1006,11 @@ render. A template that handles one webhook only can read its extension directly
 {{ with .Event.Universal }}{{ .Attributes.summary }}{{ end }}
 ```
 
-Stored templates written against the old `.Alert` data were rewritten by the migration that
-introduced events: `.Alert.Status` and `.Alert.Fingerprint` became `.Event.State` and `.Event.Key`,
-and `.Alert.Annotations` and its siblings moved into the Universal extension for a template that
-handles only the universal webhook, and into the Alertmanager one otherwise. See
-[ADR 0056](docs/adr/0056-events-not-alerts.md).
+The migration that introduced events rewrote stored templates written against the old `.Alert` data.
+`.Alert.Status` and `.Alert.Fingerprint` became `.Event.State` and `.Event.Key`.
+`.Alert.Annotations` and its siblings moved into the Universal extension for a template that handles
+only the universal webhook, and into the Alertmanager one otherwise. See [ADR
+0056](docs/adr/0056-events-not-alerts.md).
 
 Helper functions:
 
@@ -995,10 +1024,10 @@ Helper functions:
 - `default` to provide fallbacks, including for a key an event did not set. It takes the value
   first and the fallback second, the reverse of sprig's: write `default .x "y"`, not
   `.x | default "y"`, which always yields `"y"`
-- [sprig](https://masterminds.github.io/sprig/)'s functions — strings, regular expressions, lists,
-  dicts, semver and more — except `env`, `expandenv`, `getHostByName`, those that read the clock
-  or randomness (`now`, `ago`, `date`, `rand…`, `uuidv4`) and the crypto functions
-  ([ADR 0091](docs/adr/0091-sprig-template-functions.md))
+- [sprig](https://masterminds.github.io/sprig/)'s functions (strings, regular expressions, lists,
+  dicts, semver and more), except `env`, `expandenv`, `getHostByName`, those that read the clock or
+  randomness (`now`, `ago`, `date`, `rand…`, `uuidv4`) and the crypto functions ([ADR
+  0091](docs/adr/0091-sprig-template-functions.md))
 
 ### Personal messages
 
@@ -1019,9 +1048,9 @@ please return your laptop to {{ .Recipient.OfficeLocation }}, {{ .Recipient.Addr
 ```
 
 A field Entra does not have for someone is empty. People already in the directory get these fields
-at the next install run (`bot.reconcile-interval`), or the next time a message reads them after
-`bot.directory-ttl`. A linked chat has them when its person is in the directory, and otherwise only
-`ID` and `DisplayName`.
+at the next install run (`bot.reconcile-interval`). They also get them the next time a message reads
+them after `bot.directory-ttl`. A linked chat has them when its person is in the directory. If not,
+it has only `ID` and `DisplayName`.
 
 When a route delivers to the people a message names, each person's message names only them:
 
@@ -1030,7 +1059,7 @@ When a route delivers to the people a message names, each person's message names
 - An Alertmanager group holds only the alerts that name them and the alerts that name nobody. With
   one such alert left, the flat `Annotations`, `StartsAt`, `EndsAt` and `GeneratorURL` are filled.
 
-A template can therefore not show anybody who else got the message. A channel, and a route to one
+A template therefore cannot show anybody who else got the message. A channel, and a route to one
 linked chat, still sees the whole event.
 
 ### Groups of alerts
@@ -1050,10 +1079,10 @@ counts the alerts:
 {{ end }}
 ```
 
-The Alertmanager preset lists the alerts of a larger group, and the editor's palette has an
-**Alert list** snippet. A preset only seeds a new installation, so an installation seeded before
-ADR 0084 shows a group with its old default template: no alert list, and the shared `alertname` as
-its title. Apply the preset again with **Start from a preset** to update it.
+The Alertmanager preset lists the alerts of a larger group, and the editor's palette has an **Alert
+list** snippet. A preset only seeds a new installation. An installation seeded before ADR 0084 shows
+a group with its old default template, which has no alert list and has the shared `alertname` as its
+title. To update it, apply the preset again with **Start from a preset**.
 
 ## Editor completion
 
@@ -1062,19 +1091,19 @@ with completion. Inside `{{ … }}` they offer the template data (`.Event.State`
 `.Now`, …), the functions above and text/template's own, and the actions (`if`, `range`, `end`, …).
 After a label map such as `.Event.Labels.` or `.Event.Alertmanager.CommonLabels.`, or an attribute
 map such as `.Event.Alertmanager.Annotations.` or `.Event.Universal.Attributes.`, they offer the
-keys that recent events actually carried; a key that cannot follow a dot, such as
+keys that recent events actually carried. A key that cannot follow a dot, such as
 `app.kubernetes.io/name`, is inserted as `(index .Event.Labels "app.kubernetes.io/name")`. In the
 card they offer Adaptive Card element types, property names and enum values, taken from the same
-renderer the preview uses. A label selector, and the routing check, offer label keys and then the
+renderer the preview uses. A label selector and the routing check offer label keys, and then the
 recent values of the key chosen. `Ctrl-Space` asks for completion anywhere. Without JavaScript the
 fields are plain text boxes, as before.
 
-The label keys and values come from the events this service receives: every Alertmanager and
-universal event is sampled, whether or not a route matches it, and the samples are kept in the
-`event_samples` table. **Attribute values are never stored** — only the keys of Alertmanager
-annotations and universal attributes — because they are free text that may carry detail nobody asked
-this service to keep. Label values are stored, which is why only a role that may edit templates or
-routes can read them, at `GET /api/samples`.
+The label keys and values come from the events this service receives. Teamster samples every
+Alertmanager and universal event, whether or not a route matches it, and keeps the samples in the
+`event_samples` table. **Attribute values are never stored**. Teamster stores only the keys of
+Alertmanager annotations and universal attributes, because they are free text that can carry detail
+nobody asked this service to keep. Teamster stores label values. For that reason, only a role that
+can edit templates or routes can read them, at `GET /api/samples`.
 
 ```yaml
 samples:
@@ -1086,9 +1115,9 @@ samples:
   flush-interval: "5m"       # write a tuple already stored at most this often
 ```
 
-Sampling never delays a delivery: events are handed to a background writer that drops them if it
-falls behind, and a label every event carries is written once per `flush-interval` rather than once
-per event. Counts are therefore approximate. Replicas sharing Postgres add to the same rows. Setting
+Sampling never delays a delivery. Events go to a background writer that drops them if it falls
+behind. A label that every event carries is written once per `flush-interval`, not once per event.
+Counts are therefore approximate. Replicas sharing Postgres add to the same rows. Setting
 `enabled: false` stops sampling and serving; rows kept before stay in the table until deleted.
 
 ## Notes
@@ -1096,62 +1125,64 @@ per event. Counts are therefore approximate. Replicas sharing Postgres add to th
 - A route's selector matches when every one of its labels is on the alert with the same value.
   Every matching root route delivers, highest priority first. A selector left empty matches every
   alert.
-- Routes nest. A child refines its parent's match and sends the alert somewhere else — *as well as*
-  its parent, or *instead of* it when marked greedy. A child that names no destination, person or
-  template inherits the nearest ancestor's, so "the same card, one more channel" is a one-field
-  route. A greedy child takes *both* of its parent's deliveries with it, not just the one it shares
-  a kind with.
-- A child route without a selector receives every alert its parent does, so it is how to send all
-  of a route's alerts to one more channel. It cannot be greedy.
+- Routes nest. A child refines its parent's match and sends the alert somewhere else. It sends it
+  *as well as* its parent, or *instead of* it when marked greedy. A child that names no destination,
+  person or template inherits the nearest ancestor's, so "the same card, one more channel" is a
+  one-field route. A greedy child takes *both* of its parent's deliveries with it. It does not take
+  just the one it shares a kind with.
+- A child route without a selector receives every alert its parent does. Use it to send all of a
+  route's alerts to one more channel. It cannot be greedy.
 - A route marked **Child routes deliver as well as this route, never instead of it** cannot be
-  replaced: a greedy child below it is refused, and one saved before delivers as well as it.
-- A route has two targets and they are independent, not alternatives: a destination for a Team
-  channel and, optionally, a person for a chat. A route naming both sends both — one card and one
-  chat message, each claimed and tracked on its own, so one failing does not cost the other its
-  message. A route naming neither delivers nothing.
+  replaced. Teamster refuses a greedy child below it, and a greedy child saved before delivers as
+  well as it.
+- A route has two targets. They are independent, not alternatives. One is a destination for a Team
+  channel. The other, optional one is a person for a chat. A route naming both sends both: one card
+  and one chat message. Teamster claims and tracks each on its own, so one failing does not cost the
+  other its message. A route naming neither delivers nothing.
 - Delivering to a person needs a linked chat and a configured bot; see the recipient section. Any
-  admin or editor who may edit routes may point one at any linked person — grants scope Teams and
+  admin or editor who can edit routes can point one at any linked person. Grants scope Teams and
   channels, and a person is neither.
 - A root route must deliver to a channel or a person. A refining route either names its own target,
   or keeps its parent's and uses a different template.
-- A route with children cannot be deleted; remove or reparent them first, because an orphan becomes
-  a root that matches alerts its parent used to filter out.
-- A database file written before the `DATETIME` timestamp fix cannot be read. Migrating it fails
-  and names the file; delete it and start again to recreate the schema.
+- A route with children cannot be deleted. Remove or reparent them first. An orphan becomes a root
+  that matches alerts its parent used to filter out.
+- A database file written before the `DATETIME` timestamp fix cannot be read. Migrating it fails and
+  names the file. Delete it and start again to recreate the schema.
 - Every event carries the label `teamster_source`: `alertmanager`, `universal` or `teamsv2`, for the
   webhook it arrived at. The server sets it and overwrites a sender's own, so a route can select on
-  it — `{"teamster_source": "alertmanager"}`. Teams V2 messages are routed too: each endpoint has
-  a linked route selecting `teamsv2` and the URL's `teamster_team` and `teamster_channel`, which
-  only the URL can set. Child routes under it deliver as well as it, never instead of it.
-- An Alertmanager event also carries `teamster_receiver`: the receiver Alertmanager sent it
-  through, without the `<namespace>/<config>/` prefix the Prometheus Operator adds. The server
-  sets it, so an Alertmanager route tree can keep picking the channel — one teamster route per
-  receiver, `{"teamster_receiver": "infra"}`
-  ([ADR 0104](docs/adr/0104-the-alertmanager-receiver-is-a-label.md)).
-- A default route is used only if no other root route matches, so a root route without a selector
-  leaves it nothing to catch.
+  it, for example `{"teamster_source": "alertmanager"}`. Teams V2 messages are routed too. Each
+  endpoint has a linked route selecting `teamsv2` and the URL's `teamster_team` and
+  `teamster_channel`, which only the URL can set. Child routes under it deliver as well as it, never
+  instead of it.
+- An Alertmanager event also carries `teamster_receiver`: the receiver Alertmanager sent it through,
+  without the `<namespace>/<config>/` prefix the Prometheus Operator adds. The server sets it, so an
+  Alertmanager route tree can keep picking the channel. Use one teamster route per receiver, for
+  example `{"teamster_receiver": "infra"}` ([ADR
+  0104](docs/adr/0104-the-alertmanager-receiver-is-a-label.md)).
+- Teamster uses a default route only if no other root route matches. A root route without a selector
+  therefore leaves it nothing to catch.
 - Where no route matches and there is no default route, the message goes to the **global default
-  destination**. The first destination you create becomes the global default, and an admin can
-  make another one the default from the Destinations list. Only one destination is the default at
-  a time. It cannot be deleted while other destinations remain, so switch the default first. The
-  route list and the routing page show it as a built-in route. Its template is chosen on that row
-  in the Routes panel, or with `PUT /api/routes/global-default` and `{"template_id": "…"}`.
-  Without one, it sends the built-in default message. Deleting the chosen template goes back to
-  the built-in message.
-- Open events are tracked per channel and per person, so an event that fans out updates and
-  closes every message it sent. One target failing does not stop the others; the response is a
-  `502` and the sender's retry updates what already landed rather than duplicating it.
-- In a chat, a repeated `open` edits the message in place, and a `closed` sends a new one.
-  Teams does not re-notify on an edit, so closing in place would leave whoever is on call never
-  told that it cleared.
-- If somebody uninstalls or blocks the bot, that delivery is counted as `blocked` rather than
-  `failed` and stops being retried for that event. The next event tries again.
-- The right to post a card is claimed before the card is posted, so two deliveries of the same
-  event to the same channel produce one card rather than two. The one that loses gets a `502`, and
-  its retry edits the card the winner made. A claim left behind by a process that died is taken
-  over by the next attempt after `max(30s, 3 x graph.timeout-sec)`.
+  destination**. The first destination you create becomes the global default. An admin can make
+  another one the default from the Destinations list. Only one destination is the default at a time.
+  It cannot be deleted while other destinations remain. Switch the default first. The route list and
+  the routing page show it as a built-in route. Its template is chosen on that row in the Routes
+  panel, or with `PUT /api/routes/global-default` and `{"template_id": "…"}`. Without one, it sends
+  the built-in default message. If you delete the chosen template, it goes back to the built-in
+  message.
+- Open events are tracked per channel and per person, so an event that fans out updates and closes
+  every message it sent. One target failing does not stop the others. The response is a `502`, and
+  the sender's retry updates what already landed and does not duplicate it.
+- In a chat, a repeated `open` edits the message in place, and a `closed` sends a new one. Teams
+  does not re-notify on an edit. If the close edited in place, whoever is on call would never be
+  told that the alert cleared.
+- If somebody uninstalls or blocks the bot, Teamster counts that delivery as `blocked` and not
+  `failed`. It stops retrying for that event. The next event tries again.
+- Teamster claims the right to post a card before it posts the card. Two deliveries of the same
+  event to the same channel therefore produce one card, not two. The one that loses gets a `502`,
+  and its retry edits the card that the winner made. The next attempt takes over a claim left behind
+  by a process that died, after `max(30s, 3 x graph.timeout-sec)`.
 - A database written before templates had a title gains the columns the first time a newer build
-  migrates it; nothing needs to be deleted.
+  migrates it. Nothing needs to be deleted.
 
 ## Sample payloads
 
@@ -1182,28 +1213,29 @@ The admin UI needs a session. Configure either or both:
   needs no secret.
 - **Local credentials.** `admin.username` and `admin.password` are accepted at `/admin/login`.
 
-The claim is looked for in the ID token, then at the userinfo endpoint, then in the access token,
-and the first hit wins. Keycloak's built-in role mappers populate the **access token** and leave
-roles out of the ID token, so a realm needs no mapper changes — and if you would rather the roles
-travel in the ID token, they are used in preference. [Configuring Keycloak](docs/keycloak.md) covers
+Teamster looks for the claim in the ID token, then at the userinfo endpoint, then in the access
+token. The first hit wins. Keycloak's built-in role mappers populate the **access token** and leave
+roles out of the ID token, so a realm needs no mapper changes. If you want the roles to travel in
+the ID token instead, Teamster prefers them there. [Configuring Keycloak](docs/keycloak.md) covers
 the client, the role and the mapper.
 
-Signing in is no longer the place access is decided — the role is, and a user whose claim names none
-gets `auth.default-role` or, with none configured, nothing at all. Whether everyone in the realm can
-reach this client is therefore the provider's decision to make; leaving `auth.default-role` empty is
-the safe setting when they can. Keep the local credentials configured either way: they are the way
-back in if the provider is unreachable or the claim is wrong.
+Signing in no longer decides access. The role does. A user whose claim names none gets
+`auth.default-role` or, with none configured, nothing at all. Whether everyone in the realm can
+reach this client is therefore the provider's decision. If they can, leave `auth.default-role`
+empty, because that is the safe setting. Keep the local credentials configured either way. They are
+the way back in if the provider is unreachable or the claim is wrong.
 
-`/api` accepts either a session or those same credentials as HTTP basic auth, so existing automation
-keeps working and the admin UI's own fetches work for a session that never saw the local password.
+`/api` accepts either a session or those same credentials as HTTP basic auth. Existing automation
+therefore keeps working, and the admin UI's own fetches work for a session that never saw the local
+password.
 
 ### Delegated Teams/Channels (optional)
 
-When Keycloak brokers the OIDC login above against Microsoft Entra as an upstream identity
-provider, `auth.broker.enabled` lets the Destinations picker offer each admin their own Teams and
-channels alongside the tenant-wide list, using the Entra token Keycloak already stored for that
-login rather than a delegated Entra registration of Teamster's own — see
-[ADR 0037](docs/adr/0037-delegated-teams-via-keycloak-broker-token.md).
+Keycloak can broker the OIDC login above against Microsoft Entra as an upstream identity provider.
+In that case `auth.broker.enabled` lets the Destinations picker offer each admin their own Teams and
+channels alongside the tenant-wide list. It uses the Entra token that Keycloak already stored for
+that login, and does not need a delegated Entra registration of Teamster's own. See [ADR
+0037](docs/adr/0037-delegated-teams-via-keycloak-broker-token.md).
 
 ```yaml
 auth:
@@ -1213,18 +1245,18 @@ auth:
     token-encryption-key: "<32 random bytes, base64>"   # e.g. openssl rand -base64 32
 ```
 
-It is off by default and needs `auth.oidc-discovery-url` configured; a local login, or an OIDC login
+It is off by default and needs `auth.oidc-discovery-url` configured. A local login, or an OIDC login
 through a realm with no Entra federation, never sees the "My Teams" toggle regardless.
 `token-encryption-key` belongs to Teamster alone: it encrypts the Keycloak tokens Teamster stores in
 its own database, and Keycloak never sees it.
 
 Teamster fetches the token through Keycloak's Identity Brokering API V2 when
-`auth.oidc-client-secret` is set, and falls back to V1 when V2 fails or there is no secret, so
-Keycloak can switch from one to the other without a Teamster change
-([ADR 0092](docs/adr/0092-identity-brokering-api-v2-with-v1-fallback.md)). Setting up the Keycloak
-side for either version — Store Tokens, the client's external token capability for V2 or the
-`broker` `read-token` role for V1, the delegated Entra scopes — is covered in
-[Configuring Keycloak](docs/keycloak.md#delegated-teams-and-channels).
+`auth.oidc-client-secret` is set. It falls back to V1 when V2 fails or there is no secret. Keycloak
+can therefore switch from one to the other without a Teamster change ([ADR
+0092](docs/adr/0092-identity-brokering-api-v2-with-v1-fallback.md)). [Configuring
+Keycloak](docs/keycloak.md#delegated-teams-and-channels) describes the Keycloak side for either
+version: Store Tokens, the client's external token capability for V2 or the `broker` `read-token`
+role for V1, and the delegated Entra scopes.
 
 ## Roles
 
@@ -1238,24 +1270,24 @@ Three roles, in order: `admin`, `editor`, `viewer`.
 
 **Every role in the claim is mapped one to one, by name.** A client or realm role called `admin`,
 `editor` or `viewer` **is** that role here, and one called `auditor` arrives as `auditor`. There is
-nothing to configure in between, and a user carrying several holds all of them.
+nothing to configure in between. A user who carries several roles holds all of them.
 
 **A role only means something if a policy says so.** The rules are Cedar policies in
 [`internal/authz/policies.cedar`](internal/authz/policies.cedar), embedded in the binary. A role no
-policy mentions grants nothing — which is what makes passing every claim value through safe, and
-what you have to change to make a role of your own useful: define `auditor` in the provider, then add
-a policy for `Role::"auditor"`.
+policy mentions grants nothing. That makes it safe to pass every claim value through. To make a role
+of your own useful, change that: define `auditor` in the provider, then add a policy for
+`Role::"auditor"`.
 
-**`admin`, `editor` and `viewer` are the required minimum.** Those three are what the shipped
-policies define, what the admin UI asks about when it decides whether to show a control, and what
-`auth.default-role` may be set to. Removing or renaming them in the policy file breaks the UI;
-adding to them does not.
+**`admin`, `editor` and `viewer` are the required minimum.** The shipped policies define those
+three. The admin UI asks about them when it decides whether to show a control, and
+`auth.default-role` can be set to them. Removing or renaming them in the policy file breaks the UI.
+Adding to them does not.
 
 ### Owning and sharing records
 
 Whoever creates a template, destination, route, webhook endpoint or group **owns** it. Records that
-existed before this release are owned by the admins. Editing a record shows **Who may do what**,
-where an owner, or anyone holding `share`, gives a user, a group, a provider group or a role these
+existed before this release are owned by the admins. Editing a record shows **Who may do what**.
+There an owner, or anyone holding `share`, gives a user, a group, a provider group or a role these
 actions:
 
 | Action | Lets them |
@@ -1263,7 +1295,7 @@ actions:
 | `read` | see the record |
 | `update` | change it |
 | `delete` | delete it |
-| `attach` | point routes and webhooks at it: a destination they may route into, a template they may render with |
+| `attach` | point routes and webhooks at it: a destination they can route into, a template they can render with |
 | `share` | give others what they hold themselves |
 | `own` | everything, including passing ownership on |
 
@@ -1278,25 +1310,29 @@ curl -u admin:pw -X POST http://localhost:8080/api/sharing -d '{"principal_type"
 ```
 
 `GET /api/sharing?type=Template&id=…` lists a record's permissions, and `DELETE /api/sharing/{id}`
-revokes one. Every change is audited in its own transaction. Each permission is a Cedar policy; see
-[ADR 0075](docs/adr/0075-own-and-share-records-through-generated-policies.md).
+revokes one. Teamster audits every change in its own transaction. Each permission is a Cedar policy.
+See [ADR 0075](docs/adr/0075-own-and-share-records-through-generated-policies.md).
 
-A group's page in the admin UI shows its members, **What this group may do** — every record it
-reaches that you may read, directly or through a parent group or role, with the reason, and for
-admins its webhook and message levels — and **Who may manage this group**. A direct grant is edited
-in place there.
+A group's page in the admin UI shows three things. The first is its members. The second is **What
+this group may do**. It lists every record the group reaches that you can read, directly or through
+a parent group or role, with the reason. For admins it also lists the group's webhook and message
+levels. The third is **Who may manage this group**. You edit a direct grant in place there.
 
 ### Who may do what
 
-**/admin/access** is where records are shared across a class. Admins and anyone holding a grant,
-a record's owner included, may open it, and only they see it in the menu: pick a kind of resource
-(templates, destinations, routes, webhook endpoints, groups), tick the records, choose a user,
-group, provider group or role from the list and the actions to give, and save. Only records you
-may share are listed, and a batch is saved all or nothing. A person or provider group that has not
-signed in yet can be named in the field below the list; saving warns that the access applies once
-they do, here and on a record's own edit page. Each record's grants can be edited in place from
-the same page or from the record's own edit page
-([ADR 0088](docs/adr/0088-open-the-access-page-to-whoever-may-share.md)).
+**/admin/access** is where records are shared across a class. Admins and anyone holding a grant, a
+record's owner included, can open it, and only they see it in the menu. To share records:
+
+1. Pick a kind of resource (templates, destinations, routes, webhook endpoints, groups).
+2. Tick the records.
+3. Choose a user, group, provider group or role from the list, and the actions to give.
+4. Save.
+
+The page lists only records that you can share. Teamster saves a batch all or nothing. You can name
+a person or provider group that has not signed in yet in the field below the list. Saving warns that
+the access applies once they do, here and on a record's own edit page. You can edit each record's
+grants in place from the same page or from the record's own edit page ([ADR
+0088](docs/adr/0088-open-the-access-page-to-whoever-may-share.md)).
 
 Admins additionally see:
 
@@ -1304,15 +1340,15 @@ Admins additionally see:
 - who may send to the webhooks;
 - who may message people;
 - the Cedar policies in force, both the embedded ones and the ones generated from grants;
-- **Access check**, with two questions: **Who can ...?** takes an action and a record and lists the
-  users who may, with the policies that allow it; **What may ... do?** takes a user, group,
-  provider group or role and lists what it reaches, and why.
+- **Access check**, with two questions. **Who can ...?** takes an action and a record. It lists the
+  users who can do it, with the policies that allow it. **What may ... do?** takes a user, group,
+  provider group or role. It lists what that principal reaches, and why.
 
-**My access** in the user menu (`/admin/me`) shows anyone signed in their roles, groups, webhooks,
-whom they may message, and the records shared with them with links, and through whom.
+**My access** in the user menu (`/admin/me`) shows anyone signed in their roles, groups, webhooks
+and whom they can message. It also shows the records shared with them, with links, and through whom.
 
-Webhook permission is set per user, group, provider group or role, at one of five levels. Pick
-the principal from a searchable list; someone who has not signed in yet goes under **Someone not
+You set webhook permission per user, group, provider group or role, at one of five levels. Pick the
+principal from a searchable list. Someone who has not signed in yet goes under **Someone not
 listed**:
 
 | Level | Webhooks |
@@ -1323,11 +1359,11 @@ listed**:
 | both | both |
 | admin | both, and managing everyone's tokens |
 
-Editors and admins may use both webhooks without a level. The API is `PUT /api/access/webhooks`
-with `{"principal_type": "group", "principal_id": "…", "level": "alertmanager"}`. See
-[ADR 0076](docs/adr/0076-webhook-permissions-and-access-overviews.md).
+Editors and admins can use both webhooks without a level. The API is `PUT /api/access/webhooks` with
+`{"principal_type": "group", "principal_id": "…", "level": "alertmanager"}`. See [ADR
+0076](docs/adr/0076-webhook-permissions-and-access-overviews.md).
 
-Who may message people is set the same way. Everyone signed in may name themselves:
+You set who can message people the same way. Everyone signed in can name themselves:
 
 | Level | May name | Cedar action on `People::"*"` |
 | --- | --- | --- |
@@ -1345,30 +1381,30 @@ to the office admins who send notices to colleagues. Admins hold it already. The
 ### Groups
 
 A group at **/admin/groups** collects users, other groups, and the groups your identity provider
-names in `auth.groups-claim`. Members are picked from a searchable list; only someone who has not
-signed in yet, or a provider group nobody has brought in, is typed under **Someone not listed**.
-Editors create and change groups, and everyone can see them. Groups nest, but a group can never
-contain itself. Permissions on individual records are granted to groups as well as to users. Every
-membership change is recorded in the [audit trail](#audit-trail) in the same transaction: if it
-cannot be recorded, it does not happen. The API is `/api/groups`, `/api/groups/{id}` and
-`/api/groups/{id}/members` with `{"type": "user|group|idp_group", "id": "…"}`. Groups are not part
-of a configuration bundle. See [ADR 0074](docs/adr/0074-local-groups-and-provider-groups.md).
+names in `auth.groups-claim`. Pick members from a searchable list. You type only someone who has not
+signed in yet, or a provider group nobody has brought in, under **Someone not listed**. Editors
+create and change groups, and everyone can see them. Groups nest, but a group can never contain
+itself. Permissions on individual records are granted to groups as well as to users. Teamster
+records every membership change in the [audit trail](#audit-trail) in the same transaction. If it
+cannot record the change, the change does not happen. The API is `/api/groups`, `/api/groups/{id}`
+and `/api/groups/{id}/members` with `{"type": "user|group|idp_group", "id": "…"}`. Groups are not
+part of a configuration bundle. See [ADR 0074](docs/adr/0074-local-groups-and-provider-groups.md).
 
 ### Users
 
 Everyone who signs in is listed at **/admin/users** (admins only), with the roles and groups their
-provider sent at their last sign-in. **Disable** ends that user's sessions at once and refuses
-their next sign-in until an admin enables them again. The local login cannot be disabled, because
-it is the way back in, and nobody can disable themselves. The API is `GET /api/users?q=…`, and
-`POST` or `DELETE /api/users/disabled` with `{"subject": "…"}`. Both changes are recorded in the
+provider sent at their last sign-in. **Disable** ends that user's sessions at once. Teamster then
+refuses their next sign-in until an admin enables them again. The local login cannot be disabled,
+because it is the way back in, and nobody can disable themselves. The API is `GET /api/users?q=…`,
+and `POST` or `DELETE /api/users/disabled` with `{"subject": "…"}`. Both changes are recorded in the
 [audit trail](#audit-trail). See [ADR 0072](docs/adr/0072-remember-who-signed-in.md).
 
 ### Limiting a role to Teams and channels
 
-An admin can narrow where a role may deliver on **Channel scopes** (`/admin/permissions`): pick a role,
-then tick Teams and channels in a collapsible tree, with one toggle at the top for all of them.
-Ticking a Team grants its channels, including ones added later; ticking channels individually grants
-only those. Saving replaces what that role had, in one transaction.
+An admin can narrow where a role may deliver on **Channel scopes** (`/admin/permissions`). Pick a
+role. Then tick Teams and channels in a collapsible tree, with one toggle at the top for all of
+them. Ticking a Team grants its channels, including ones added later; ticking channels individually
+grants only those. Saving replaces what that role had, in one transaction.
 
 `/api/grants` still works for scripts, and `PUT /api/grants/role` is what the page posts. A grant
 names a role and a Team, optionally one channel of it:
@@ -1378,81 +1414,81 @@ names a role and a Team, optionally one channel of it:
 | `editor` → team `platform` | every channel of that Team |
 | `editor` → team `platform`, channel `alerts` | that channel only |
 
-**A role with no grant reaches everything.** Narrowing starts the moment a grant names that role;
-from then on it reaches what its grants name and nothing else. An installation that has never added
-a grant behaves exactly as it did before they existed.
+**A role with no grant reaches everything.** Narrowing starts the moment a grant names that role.
+From then on, the role reaches what its grants name and nothing else. An installation that has never
+added a grant behaves exactly as it did before they existed.
 
-Because roles map 1:1 from the provider, "the payments editors" is a role there and a grant here —
-no separate notion of a group. Admins are never limited. Grants apply to what a session may **see**
-as well as where it may deliver: the Team and channel pickers offer only what is granted, and a
-destination outside them is absent from the lists and the API. A write naming a channel the picker
-would not have offered is refused with a `403`, because hiding a control is a courtesy and the check
-is the control. Pointing a route at a destination outside the grants is refused the same way: a
-route is how an alert actually reaches a channel.
+Roles map 1:1 from the provider. "The payments editors" is therefore a role there and a grant here,
+with no separate notion of a group. Admins are never limited. Grants apply to what a session can
+**see** as well as where it can deliver. The Team and channel pickers offer only what is granted,
+and a destination outside them is absent from the lists and the API. Teamster refuses a write that
+names a channel the picker did not offer, with a `403`. Hiding a control is a courtesy, and the
+check is the control. Teamster refuses to point a route at a destination outside the grants in the
+same way, because a route is how an alert actually reaches a channel.
 
-`auth.default-role` is what someone gets when the claim names none of those three. Set it to
-`viewer` and everyone the provider authenticates may read the configuration; leave it empty and they
-sign in with no access and are shown a page telling them to ask an administrator for a role. Roles
-of your own ride along beside the default either way — holding `auditor` does not count as holding a
+`auth.default-role` is what someone gets when the claim names none of those three. If you set it to
+`viewer`, everyone the provider authenticates can read the configuration. If you leave it empty,
+they sign in with no access and see a page that tells them to ask an administrator for a role. Roles
+of your own ride along beside the default either way. Holding `auditor` does not count as holding a
 Teamster role. The local credentials administer, because they are the way back in when the provider
 is wrong.
 
-A role is decided at sign-in and travels with the session, so a change at the provider applies the
-next time that person signs in. The header names who is signed in and their Teamster role, so a
-missing control has a visible reason. **User info** in the menu under the name lists everything the
-provider sent: every role, including ones of your own, the granted scopes, the groups named by
-`auth.groups-claim` (default `groups`), and the token each was found in. The admin UI hides the
-controls a role may not use and says why; the server refuses the request either way. A refusal is
-a `403` naming the role and the resource.
+Teamster decides a role at sign-in, and the role travels with the session. A change at the provider
+therefore applies the next time that person signs in. The header names who is signed in and their
+Teamster role, so a missing control has a visible reason. **User info** in the menu under the name
+lists everything the provider sent: every role, including ones of your own, the granted scopes, the
+groups named by `auth.groups-claim` (default `groups`), and the token each was found in. The admin
+UI hides the controls that a role cannot use and says why. The server refuses the request either
+way. A refusal is a `403` naming the role and the resource.
 
-The rules are three policies in
-[`internal/authz/policies.cedar`](internal/authz/policies.cedar), evaluated in-process by
-[Cedar](https://www.cedarpolicy.com/) — see [ADR 0012](docs/adr/0012-role-based-authorization.md).
+The rules are three policies in [`internal/authz/policies.cedar`](internal/authz/policies.cedar),
+evaluated in-process by [Cedar](https://www.cedarpolicy.com/). See [ADR
+0012](docs/adr/0012-role-based-authorization.md).
 
 ## Routing visualization
 
-`/admin/routing` draws the path an alert takes — webhook, the routes with child routes in a column
-to the right of their parents, then the channels they deliver to — and answers "which routes
-match?": paste `key=value` labels and every route that delivers is named and explained, its paths
-stay lit and the rest fades.
+`/admin/routing` draws the path an alert takes. The path runs from the webhook through the routes,
+with child routes in a column to the right of their parents, to the channels they deliver to. The
+page also answers "which routes match?". Paste `key=value` labels. Then every route that delivers is
+named and explained, its paths stay lit and the rest fades.
 
-The graph fills the page. Links with the same parents share one track, as in a metro map, and every
-line has the colour of the webhook its alerts come from; a line that carries alerts from several
-webhooks runs as several strands side by side. Within a column, nodes are ordered so that as few
-lines cross as possible, with the global default and default routes on top; a route's priority is on
-its label. A line that skips a column runs in a row of its own there, so it never crosses a label.
-The Alertmanager and universal webhooks feed every root route, except that a route whose selector
-pins `teamster_source` is fed only by that webhook. Each Teams V2 endpoint is drawn below them with
-its own colour and a dotted line straight to its channel. That line is the fallback for an endpoint
-whose route is missing; routed messages enter through its linked route.
+The graph fills the page. Links with the same parents share one track, as in a metro map. Every line
+has the colour of the webhook its alerts come from. A line that carries alerts from several webhooks
+runs as several strands side by side. Within a column, the page orders nodes so that as few lines
+cross as possible, with the global default and default routes on top. A route's priority is on its
+label. A line that skips a column runs in a row of its own there, so it never crosses a label. The
+Alertmanager and universal webhooks feed every root route. The exception is a route whose selector
+pins `teamster_source`. Only that webhook feeds it. The page draws each Teams V2 endpoint below them
+with its own colour and a dotted line straight to its channel. That line is the fallback for an
+endpoint whose route is missing. Routed messages enter through its linked route.
 
 An icon tells what a node is: a chevron for a webhook, a double chevron for a Teams V2 endpoint, a
 fork for a route, an arrow into a bar for a channel, a person for a chat. A dashed line between two
-routes is a refinement; it ends in a bar when the child delivers *instead of* its parent. Hover a
-node or a line for what it is and does: a route's selector, priority and the template it renders
-with, marked when inherited. Click a node to draw only what leads to it and what it leads to; click
-the background, press Esc or use **Show the whole graph** to see everything again. The label probe
-and the legend float over the graph: drag them by their title, fold them, or hide them and bring
+routes is a refinement. It ends in a bar when the child delivers *instead of* its parent. Hover a
+node or a line to see what it is and does: a route's selector, priority and the template it renders
+with, marked when inherited. Click a node to draw only what leads to it and what it leads to. To see
+everything again, click the background, press Esc or use **Show the whole graph**. The label probe
+and the legend float over the graph. Drag them by their title, fold them, or hide them and bring
 them back from the buttons at the top left. The info button explains the picture.
 
 The **Templates** tab pairs templates with the routes that use them and the webhooks they are the
 default of; a template with nothing beside it is unused. A route pointing at a deleted destination
-— or a deleted person — shows up as a missing node rather than disappearing.
+or a deleted person shows up as a missing node and does not disappear.
 
 ## Backup and migration
 
-The configuration — templates, destinations, routes and permission grants — moves as one JSON
-bundle. It carries **no credentials** (webhook access tokens included — issue new ones where the
-bundle lands) and no runtime state, so it can live in a repository beside
-the rest of a deployment's configuration.
+The configuration (templates, destinations, routes and permission grants) moves as one JSON bundle.
+It carries **no credentials**, and no runtime state. Webhook access tokens are credentials too, so
+issue new ones where the bundle lands. The bundle can therefore live in a repository beside the rest
+of a deployment's configuration.
 
 Groups and record permissions are **not** carried either: they name people of one tenant. Records
 a bundle creates are owned by the admins until someone shares them.
 
 Linked people are **not** carried: a link binds one person to one conversation in one tenant, so it
-would mean nothing where the bundle lands. A bundle whose route names a person is refused on import
-rather than imported as a route that looks like it delivers there and never does — clear the route's
-person before exporting.
+would mean nothing where the bundle lands. Teamster refuses a bundle whose route names a person on
+import. Otherwise it would import a route that looks like it delivers there and never does. Clear
+the route's person before exporting.
 
 ```bash
 teamster export -o teamster.json          # reads the database directly, server or no server
@@ -1460,10 +1496,10 @@ teamster import teamster.json             # merge: upsert what the bundle carrie
 teamster import teamster.json --mode replace --dry-run
 ```
 
-`merge` leaves anything the bundle does not mention alone; `replace` makes the installation match
+`merge` leaves anything the bundle does not mention alone. `replace` makes the installation match
 the bundle. Both validate the whole bundle first and apply it in one transaction, so a bundle that
 will not apply changes nothing. `--dry-run` reports the diff by running the import and rolling it
-back, so the preview is of the real thing.
+back. The preview is therefore of the real thing.
 
 The same over HTTP, for an admin session:
 
@@ -1473,10 +1509,9 @@ curl -u admin:pw -X POST --data-binary @teamster.json   'http://localhost:8080/a
 ```
 
 Ids are preserved, so re-importing a bundle where it came from is a no-op. Team and channel ids
-belong to one tenant, though: a bundle carried to another imports cleanly and then delivers nowhere.
-The bundle therefore carries the Team and channel names beside the ids, and the HTTP import names
-the destinations this tenant cannot resolve — see
-[ADR 0013](docs/adr/0013-configuration-transfer.md).
+belong to one tenant, though. A bundle carried to another imports cleanly and then delivers nowhere.
+The bundle therefore carries the Team and channel names beside the ids. The HTTP import names the
+destinations this tenant cannot resolve. See [ADR 0013](docs/adr/0013-configuration-transfer.md).
 
 ## MCP tokens
 
@@ -1490,19 +1525,19 @@ mcp:
 ```
 
 With `mcp.enabled` on, every signed-in user, a viewer included, finds an MCP section on
-**/admin/tokens**. Name a token, choose **read only** or **read and write**, and copy it at once: it
-starts with `tmcp_`, is shown once and stored only as a digest. Names are unique per user. You see
-and revoke your own tokens; webhook admins and admins see and revoke everyone's.
+**/admin/tokens**. Name a token, choose **read only** or **read and write**, and copy it at once. It
+starts with `tmcp_`. Teamster shows it once and stores only a digest. Names are unique per user. You
+see and revoke your own tokens; webhook admins and admins see and revoke everyone's.
 
-An MCP token acts as the person who minted it, as they are now, and never further: it stops working
-when they are disabled, and **read** cannot write whatever they may do. It does not open the
-webhooks or `/api`. Minting and revoking are in the audit trail
-([ADR 0106](docs/adr/0106-mcp-tokens-answer-to-their-creator.md)).
+An MCP token acts as the person who minted it, as they are now, and never further. It stops working
+when they are disabled, and **read** cannot write whatever they can do. It does not open the
+webhooks or `/api`. Minting and revoking are in the audit trail ([ADR
+0106](docs/adr/0106-mcp-tokens-answer-to-their-creator.md)).
 
 ### Connecting an assistant
 
-Point the client at `/mcp` on the admin UI's host, with the token as a bearer credential. Where the
-webhooks have a hostname of their own (`server.webhook-url`), that host does not serve `/mcp`; the
+Point the client at `/mcp` on the admin UI's host, with the token as a bearer credential. If the
+webhooks have a hostname of their own (`server.webhook-url`), that host does not serve `/mcp`. The
 tokens page shows the right URL. For Claude Code:
 
 ```bash
@@ -1510,8 +1545,8 @@ claude mcp add --transport http teamster https://teamster.example.com/mcp \
   --header "Authorization: Bearer <token>"
 ```
 
-Every call runs through the admin API as the token's creator, so roles, grants and the audit trail
-apply as in the UI; audit events carry `via` = `mcp`. The tools:
+Every call runs through the admin API as the token's creator. Roles, grants and the audit trail
+therefore apply as in the UI. Audit events carry `via` = `mcp`. The tools:
 
 - Read: `list_templates`, `get_template`, `list_destinations`, `get_destination`, `list_routes`,
   `get_route`, `preview_template`, `match_route`, `list_teams`, `list_channels`, and
@@ -1520,33 +1555,33 @@ apply as in the UI; audit events carry `via` = `mcp`. The tools:
   `update_template`, `delete_template`, `create_destination`, `update_destination`,
   `delete_destination`, `create_route`, `update_route`, `delete_route`.
 
-`mcp.read-only: true` withdraws every write tool for the whole deployment, and the endpoint refuses
-a write even if one were called. Label values and other users' text reach the assistant, so prefer
-a **read** token unless it must change things
-([ADR 0107](docs/adr/0107-mcp-endpoint-over-the-admin-api.md)).
+`mcp.read-only: true` withdraws every write tool for the whole deployment. The endpoint also refuses
+a write if a client calls one. Label values and other users' text reach the assistant. Prefer a
+**read** token unless the assistant must change things ([ADR
+0107](docs/adr/0107-mcp-endpoint-over-the-admin-api.md)).
 
 ### Installing the Claude Code plugin
 
 This repository is a Claude Code plugin marketplace. The plugin `teamster` adds the MCP server and
-the skill `teamster-routing`, which walks an assistant through routing alerts: read the sampled
-labels, dry-run with `match_route`, pick a destination, preview the template, write the route and
-confirm ([ADR 0108](docs/adr/0108-claude-code-plugin-marketplace.md)):
+the skill `teamster-routing`. The skill walks an assistant through routing alerts. It reads the
+sampled labels, dry-runs with `match_route`, picks a destination, previews the template, writes the
+route and confirms ([ADR 0108](docs/adr/0108-claude-code-plugin-marketplace.md)):
 
 ```text
 /plugin marketplace add pflege-de-labs/teamster
 /plugin install teamster@teamster
 ```
 
-Claude Code asks for the **Teamster URL**, the admin UI's base URL without `/mcp`, and the **MCP token**
-minted at `/admin/tokens`; the token is kept in Claude Code's secure credential storage.
+Claude Code asks for the **Teamster URL**, the admin UI's base URL without `/mcp`, and the **MCP
+token** minted at `/admin/tokens`. Claude Code keeps the token in its secure credential storage.
 
 ## Audit trail
 
-Auditing is off until you configure it. With it on, every change to the configuration is
-recorded: templates, destinations, routes, webhook endpoints, access tokens, MCP tokens, grants,
-the default template and destination, linked chats, and install runs someone asked for. An event
-says who made the change, how they signed in (`session`, `basic`, `token`, `mcp` or `cli`), the
-request id, and the record before and after. Credentials are never included.
+Auditing is off until you configure it. With it on, Teamster records every change to the
+configuration: templates, destinations, routes, webhook endpoints, access tokens, MCP tokens,
+grants, the default template and destination, linked chats, and install runs someone asked for. An
+event says who made the change, how they signed in (`session`, `basic`, `token`, `mcp` or `cli`),
+the request id, and the record before and after. Events never include credentials.
 
 Admins read the trail at **/admin/audit**, or with `GET /api/audit`. Both filter by `actor`,
 `action`, `type` and `id`, and `since`/`until` filter by time (RFC 3339). Results are newest first.
@@ -1581,30 +1616,31 @@ audit:
 ```
 
 Both retention limits apply, whichever is reached first. A sink such as the file or NATS receives
-the events recorded while it is configured. Turning one on later does not send it older events from
-the database.
+the events that Teamster records while the sink is configured. If you turn one on later, Teamster
+does not send it older events from the database.
 
 With `audit.nats.url` set, each event is also published to JetStream. The subject is
-`<subject-prefix>.<resource type>.<action>`, for example `teamster.audit.Route.route.delete`, and
-the event id is the `Nats-Msg-Id`, so the stream drops a retried duplicate. Subscribe to
-`teamster.audit.>` for everything, or to `teamster.audit.*.route.>` for route changes. A NATS
-server that is down does not stop Teamster: events wait in the queue and are counted when they
-are dropped. Put a URL that carries credentials in `TEAMSTER_AUDIT_NATS_URL` rather than in the
-file. See [ADR 0071](docs/adr/0071-publish-audit-events-to-nats-jetstream.md).
-On Kubernetes, the Helm chart can declare the stream and its consumers as NACK resources; see
-[the audit stream with NACK](charts/teamster/README.md#the-audit-stream-with-nack).
+`<subject-prefix>.<resource type>.<action>`, for example `teamster.audit.Route.route.delete`. The
+event id is the `Nats-Msg-Id`, so the stream drops a retried duplicate. Subscribe to
+`teamster.audit.>` for everything, or to `teamster.audit.*.route.>` for route changes. A NATS server
+that is down does not stop Teamster. Events wait in the queue, and Teamster counts them when it
+drops them. Put a URL that carries credentials in `TEAMSTER_AUDIT_NATS_URL` and not in the file. See
+[ADR 0071](docs/adr/0071-publish-audit-events-to-nats-jetstream.md). On Kubernetes, the Helm chart
+can declare the stream and its consumers as NACK resources. See [the audit stream with
+NACK](charts/teamster/README.md#the-audit-stream-with-nack).
 
 With `audit.nats.backfill: true` the database trail is the buffer for NATS. This needs
-`audit.database`. Events are published from the trail in order, and the position is kept in the
+`audit.database`. Teamster publishes events from the trail in order and keeps the position in the
 database. If NATS is unreachable, Teamster catches up once it is back, including after a restart.
-Changes made by `teamster import` are published by the running server. Turning backfill on starts
-from the newest event: history is not sent. An outage longer than the database retention loses
-what retention pruned meanwhile, so size `retention-age` and `retention-count` for the longest
-outage you want to ride out. See [ADR 0078](docs/adr/0078-the-trail-buffers-the-nats-export.md).
+The running server publishes changes made by `teamster import`. Turning backfill on starts from the
+newest event, so Teamster does not send history. An outage longer than the database retention loses
+what retention pruned meanwhile. Size `retention-age` and `retention-count` for the longest outage
+you want to ride out. See [ADR 0078](docs/adr/0078-the-trail-buffers-the-nats-export.md).
 
-A failed audit write never fails the change. It is logged and counted in `teamster.audit.failed`,
-and events dropped from a full queue are counted in `teamster.audit.dropped`. `teamster import`
-records its changes too. See [ADR 0070](docs/adr/0070-audit-configuration-changes-at-the-store.md).
+A failed audit write never fails the change. Teamster logs it and counts it in
+`teamster.audit.failed`. It counts events dropped from a full queue in `teamster.audit.dropped`.
+`teamster import` records its changes too. See [ADR
+0070](docs/adr/0070-audit-configuration-changes-at-the-store.md).
 
 ## Logging
 
@@ -1618,17 +1654,17 @@ log:
 ```
 
 Every request gets an id, sent back as `X-Request-ID` and logged as `request_id` on every line of
-that request. A failure on Teamster's side — the store, Microsoft Graph, the Bot Framework — is
-logged with its cause. The client gets only the status and that id: a `5xx` from the API or a
-webhook is `{"error": "internal server error", "request_id": "…"}`, and a page shows "Something
-went wrong. Reference: …". Search the log for the id to find the cause. A `4xx` still says what to
-fix. Refused webhook and bot requests are logged as warnings with the reason. Debug adds every
-client error and every accepted bot activity.
+that request. Teamster logs a failure on its own side, such as the store, Microsoft Graph or the Bot
+Framework, with its cause. The client gets only the status and that id. A `5xx` from the API or a
+webhook is `{"error": "internal server error", "request_id": "…"}`, and a page shows "Something went
+wrong. Reference: …". Search the log for the id to find the cause. A `4xx` still says what to fix.
+Teamster logs refused webhook and bot requests as warnings with the reason. Debug adds every client
+error and every accepted bot activity.
 
 ## Metrics
 
-Off by default. Turn them on and the service exports what it is doing — over OTLP, to a Prometheus
-scrape, or both:
+Metrics are off by default. If you turn them on, the service exports what it is doing. It exports
+over OTLP, to a Prometheus scrape, or both:
 
 ```yaml
 metrics:
@@ -1657,18 +1693,19 @@ metrics:
 | `teamster.throttled` | calls Graph or the Bot Connector refused with `429` or `503`, by `api` |
 | `teamster.pacing.wait` | seconds a Bot Connector call waited for its turn ([Pacing](#pacing)) |
 
-`app_missing` is a channel post the Bot Connector refused, which almost always means the Teams app is
-not installed in that team. Like `blocked`, it lasts until somebody acts, so alert on it and on
+`app_missing` is a channel post that the Bot Connector refused. This almost always means the Teams
+app is not installed in that team. Like `blocked`, it lasts until somebody acts. Alert on it and on
 `teamster.destinations.without_app`.
 
-Both gauges count rows in the database when they are collected. Because the listener takes
-no credentials, the answer is cached for a second, so scraping in a loop is not querying in a loop.
+Both gauges count rows in the database when Teamster collects them. The listener takes no
+credentials, so Teamster caches the answer for a second. Scraping in a loop is therefore not
+querying in a loop.
 
-Go runtime metrics come with them, under OpenTelemetry's names (`go_memory_used_bytes`) rather than
-the `go_memstats_*` an older dashboard may expect.
+Go runtime metrics come with them. They use OpenTelemetry's names (`go_memory_used_bytes`) and not
+the `go_memstats_*` names that an older dashboard can expect.
 
 The listener is separate from the one serving the admin UI, is not authenticated, and defaults to
-loopback: the attributes name routes, templates and channels. Route it to your collector
+loopback. The attributes name routes, templates and channels. Route it to your collector
 deliberately.
 
 ### Native histograms, and the scrape that silently loses them
@@ -1680,9 +1717,9 @@ them:
 prometheus --enable-feature=native-histograms
 ```
 
-Without that flag the scrape does not fail — it degrades. A native histogram has no classic buckets,
+Without that flag the scrape does not fail. It degrades. A native histogram has no classic buckets,
 so the text exposition carries only the synthetic `+Inf` bucket, the sum and the count. Rates and
-averages keep working, every `histogram_quantile` returns `NaN`, and the dashboard renders while
+averages keep working. Every `histogram_quantile` returns `NaN`, and the dashboard renders while
 saying nothing. This alert fires exactly when that has happened:
 
 ```promql
@@ -1712,23 +1749,24 @@ CI publishes images to `ghcr.io/pflege-de-labs/teamster`:
 | `main` | the newest build of `main` |
 | `pr-<n>` | the newest build of that pull request |
 
-A release rebuilds from its tag, so the release tags share one digest of their own and the binary
-inside reports the version. A CI image is still tagged with the short commit sha, but the binary
-inside reports `git describe --tags --always --match 'v[0-9]*'`, such as `v0.10.0-3-gabc1234`: the
-last release, how many commits past it, and the commit. Use a `<short-sha>` tag to deploy an exact
-CI build.
+A release rebuilds from its tag. The release tags therefore share one digest of their own, and the
+binary inside reports the version. CI still tags an image with the short commit sha, but the binary
+inside reports `git describe --tags --always --match 'v[0-9]*'`, such as `v0.10.0-3-gabc1234`. That
+is the last release, how many commits past it, and the commit. Use a `<short-sha>` tag to deploy an
+exact CI build.
 
-Every `main` build and every release is scanned with Trivy, and the scan and the image's SBOMs are
-reported to SecObserve; pull requests are not. A failed upload is a warning, not a failed build.
-A release is tracked as its own branch there, named after the tag, so its findings stay attributed
-to that release rather than blurred into `main`'s ongoing history — see [ADR 0024](docs/adr/0024-trivy-image-scanning.md).
+Trivy scans every `main` build and every release. Teamster reports the scan and the image's SBOMs to
+SecObserve. It does not report pull requests. A failed upload is a warning, not a failed build.
+SecObserve tracks a release as its own branch, named after the tag. Its findings therefore stay
+attributed to that release and do not blur into `main`'s ongoing history. See [ADR
+0024](docs/adr/0024-trivy-image-scanning.md).
 
 ### Verifying a release
 
 Images are signed keylessly with cosign, so there is no public key to distribute. The signing
 identity is the shared release workflow in
 [pflege-de-labs/github-workflows](https://github.com/pflege-de-labs/github-workflows), and the
-certificate names teamster as the repository that ran it; check both:
+certificate names teamster as the repository that ran it. Check both:
 
 ```bash
 cosign verify \
@@ -1738,7 +1776,7 @@ cosign verify \
   ghcr.io/pflege-de-labs/teamster:1.2.3
 ```
 
-Releases up to and including 0.13.0 were signed by teamster's own workflow. Verify those with
+Teamster's own workflow signed releases up to and including 0.13.0. Verify those with
 `--certificate-identity-regexp '^https://github.com/pflege-de-labs/teamster/'` and without the
 repository flag. Builds of `main` are signed too, by `image-build.yml`.
 
@@ -1773,17 +1811,17 @@ docker run --rm -p 8080:8080 --read-only \
 ```
 
 `server.external-url` is the address people reach the admin UI at, for example
-`https://teamster.example.com`. Messages sent without a template link there, and it must be an
-absolute `http` or `https` URL.
+`https://teamster.example.com`. Messages sent without a template link there. It must be an absolute
+`http` or `https` URL.
 
-`server.webhook-url` is the address senders reach the webhooks at. The Teams V2 webhook URLs and
-the Alertmanager snippet the admin UI hands out start with it. Left empty, they use the host the
-admin UI is read on, which is wrong when the admin UI has a hostname of its own that senders cannot
-reach. It must be an absolute `http` or `https` URL.
+`server.webhook-url` is the address senders reach the webhooks at. The Teams V2 webhook URLs and the
+Alertmanager snippet that the admin UI hands out start with it. If you leave it empty, they use the
+host the admin UI is read on. That is wrong when the admin UI has a hostname of its own that senders
+cannot reach. It must be an absolute `http` or `https` URL.
 
-Connections are bounded by `server.read-timeout`, `server.write-timeout` and
-`server.idle-timeout`. If you raise `graph.timeout-sec`, raise the write timeout past it, or a
-handler waiting on Microsoft Graph is cut off first.
+`server.read-timeout`, `server.write-timeout` and `server.idle-timeout` bound connections. If you
+raise `graph.timeout-sec`, raise the write timeout past it. Otherwise Teamster cuts off a handler
+that waits on Microsoft Graph first.
 
 ### Probes
 
@@ -1792,14 +1830,14 @@ handler waiting on Microsoft Graph is cut off first.
 | `GET /healthz` | the process is running |
 | `GET /readyz` | it can serve: not shutting down, and the database answers |
 
-Both are unauthenticated, because a probe carries no credentials, and both answer `HEAD` as well as
-`GET`. Liveness deliberately ignores the database: restarting the process does not bring one back,
-it only turns an outage into a crash loop. Readiness deliberately ignores Microsoft Graph, which is
-somebody else's service — taking the instance out of rotation when Graph is unreachable would close
-the admin UI exactly when an operator wants to see why delivery is failing.
+Both are unauthenticated, because a probe carries no credentials. Both answer `HEAD` as well as
+`GET`. Liveness deliberately ignores the database. Restarting the process does not bring a database
+back. It only turns an outage into a crash loop. Readiness deliberately ignores Microsoft Graph,
+which is somebody else's service. If Graph is unreachable and readiness took the instance out of
+rotation, the admin UI would close exactly when an operator wants to see why delivery is failing.
 
-Readiness starts failing as soon as a shutdown begins, so a rolling update stops traffic arriving
-before the process stops accepting it.
+Readiness starts failing as soon as a shutdown begins. A rolling update therefore stops traffic
+arriving before the process stops accepting it.
 
 ```yaml
 livenessProbe:
@@ -1808,11 +1846,11 @@ readinessProbe:
   httpGet: { path: /readyz, port: http }
 ```
 
-`--read-only` works because `/data` is the only path the service writes; see
+`--read-only` works because `/data` is the only path the service writes. See
 [SECURITY.md](SECURITY.md) for the rest of the deployment expectations.
 
-`make image-run` does exactly that. Settings can also come from `TEAMSTER_*` variables instead of
-a mounted file, though a mounted file wins over them.
+`make image-run` does exactly that. Settings can also come from `TEAMSTER_*` variables instead of a
+mounted file. A mounted file wins over them.
 
 The image runs as uid 65532 with no shell or package manager, so there is nothing to exec into;
 diagnose through the container logs. `/data` is the only writable path, and
@@ -1832,16 +1870,16 @@ helm install teamster oci://ghcr.io/pflege-de-labs/charts/teamster \
   --set config.settings.graph.client-id=...
 ```
 
-It runs a single-replica StatefulSet with the SQLite file on its own volume, mounts the config as
-a Secret at `/etc/xdg/teamster/config.yaml` and injects the credentials as `TEAMSTER_*` variables
-from a second secret — `credentials.existingSecret` points at one the cluster manages instead.
-`ingress.enabled` and `httpRoute.enabled` publish the service through an Ingress or a Gateway API
-HTTPRoute, and `extraObjects` carries arbitrary resources alongside the release.
+The chart runs a single-replica StatefulSet with the SQLite file on its own volume. It mounts the
+config as a Secret at `/etc/xdg/teamster/config.yaml`. It injects the credentials as `TEAMSTER_*`
+variables from a second secret. `credentials.existingSecret` points at one that the cluster manages
+instead. `ingress.enabled` and `httpRoute.enabled` publish the service through an Ingress or a
+Gateway API HTTPRoute. `extraObjects` carries arbitrary resources alongside the release.
 
-There is no multi-replica mode: teamster keeps its state in SQLite, which takes a single writer.
-See the [chart README](charts/teamster/README.md) for the full set of values. Metrics there are a values
-key and an optional ServiceMonitor; the chart publishes the port and refuses a loopback address.
-For more than one replica, point it at a Postgres:
+With SQLite there is no multi-replica mode, because teamster keeps its state in SQLite, which takes
+a single writer. See the [chart README](charts/teamster/README.md) for the full set of values.
+Metrics there are a values key and an optional ServiceMonitor. The chart publishes the port and
+refuses a loopback address. For more than one replica, point it at a Postgres:
 
 ```bash
 helm upgrade teamster oci://ghcr.io/pflege-de-labs/charts/teamster \
@@ -1852,10 +1890,10 @@ helm upgrade teamster oci://ghcr.io/pflege-de-labs/charts/teamster \
   --set replicaCount=3
 ```
 
-The chart deploys no Postgres of its own — a single-pod database bundled into the release would be
-less available than the StatefulSet it replaced. It reads the secret your Postgres operator or
-cloud provider already made. See the [chart README](charts/teamster/README.md) for the full set of
-values.
+The chart deploys no Postgres of its own. A single-pod database bundled into the release would be
+less available than the StatefulSet it replaced. The chart reads the secret that your Postgres
+operator or cloud provider already made. See the [chart README](charts/teamster/README.md) for the
+full set of values.
 
 ## Development
 
@@ -1882,85 +1920,91 @@ The hooks format Go with the same settings CI checks, lint Markdown, and reject 
 that are not [Conventional Commits](https://www.conventionalcommits.org). They need
 [pre-commit](https://pre-commit.com) on your PATH.
 
-Destinations are configured by picking a Team and a channel by name once Microsoft Graph answers;
-the fields fall back to accepting ids typed by hand. Listing requires the `Team.ReadBasic.All` and
-`Channel.ReadBasic.All` application permissions with tenant admin consent — see
-[Microsoft Graph permissions](#microsoft-graph-permissions).
+You configure destinations by picking a Team and a channel by name once Microsoft Graph answers. The
+fields fall back to accepting ids typed by hand. Listing requires the `Team.ReadBasic.All` and
+`Channel.ReadBasic.All` application permissions with tenant admin consent. See [Microsoft Graph
+permissions](#microsoft-graph-permissions).
 
 The template form has a card palette and a preview. The palette inserts the elements our own
-templates use — text, facts, columns, a link action, all labels, a conditional block — at the cursor,
-and **Start from an example** replaces the card with a complete one to edit down. The preview sits in
-a column beside the editor on a wide screen and below it on a narrow one. It renders on the server
-against a sample event and the browser draws the result, as you type or on demand, so a template
-can be checked before any event arrives. The sample list shows the samples of the webhooks the
-template is ticked for: an Alertmanager alert firing, the same alert resolved and a group of
-alerts; a universal disk alert open and closed, a maintenance notice and a password reminder to one
-person; a Teams V2 build failure and a Teams V2 Adaptive Card with long facts. Every sample renders
-with the same `.Recipient`, so a template that greets its reader shows what they would read.
+templates use at the cursor. These are text, facts, columns, a link action, all labels and a
+conditional block. **Start from an example** replaces the card with a complete one to edit down. The
+preview sits in a column beside the editor on a wide screen and below it on a narrow one. It renders
+on the server against a sample event, and the browser draws the result, as you type or on demand.
+You can therefore check a template before any event arrives. The sample list shows the samples of
+the webhooks that the template is ticked for:
+
+- Alertmanager: an alert firing, the same alert resolved and a group of alerts.
+- Universal: a disk alert open and closed, a maintenance notice and a password reminder to one
+  person.
+- Teams V2: a build failure and an Adaptive Card with long facts.
+
+Every sample renders with the same `.Recipient`. A template that greets its reader therefore shows
+what they would read.
 
 The preview switches between **Rendered**, **Channel JSON** and **Chat JSON**. The two JSON views
-are the exact bodies the bot would send to the Bot Connector for a channel post and for a personal
+are the exact bodies that the bot sends to the Bot Connector for a channel post and for a personal
 chat, apart from the tenant and channel IDs, which are placeholders. They show what a channel post
-does to a template: a card takes the title and text into itself, and the title becomes the
+does to a template. A card takes the title and text into itself, and the title becomes the
 activity's `summary`.
 
-The fragments are defined in `internal/cards` and rendered by a test against a sample event and an
-empty one, so the palette cannot offer something the renderer rejects. They also show the quoting
-idiom worth copying: write `{{ toJSON .Event.Title }}` with no surrounding quotes rather than
-`"{{ .Event.Title }}"`, because `toJSON` adds the quotes and escapes what is inside them — an event
-containing a quotation mark then produces a card instead of broken JSON.
+The fragments are defined in `internal/cards`. A test renders them against a sample event and an
+empty one, so the palette cannot offer something that the renderer rejects. They also show the
+quoting idiom worth copying. Write `{{ toJSON .Event.Title }}` with no surrounding quotes, not
+`"{{ .Event.Title }}"`. `toJSON` adds the quotes and escapes what is inside them. An event
+containing a quotation mark then produces a card and not broken JSON.
+
 The renderer, and the CodeMirror modules behind the editors, are vendored in
-`internal/httpserver/web/vendor`, pinned by version and checksum in that directory's
-`manifest.json`; `make vendor` refreshes them and `make vendor-record` re-records a
-checksum after a version bump, see the README there.
+`internal/httpserver/web/vendor`. The `manifest.json` in that directory pins them by version and
+checksum. `make vendor` refreshes them, and `make vendor-record` re-records a checksum after a
+version bump. See the README there.
 
 The favicon set is generated from a logo with `scripts/make-favicons.sh` into
-`images/favicons/<logo>/`, and the binary serves copies of it under
-`internal/httpserver/web/`, because `go:embed` reads only from its own package directory.
-`make icons` refreshes those copies from `images/favicons/logo-teamster-1` — the admin UI wears logo
-1, the README header logo 2 — and a test fails when the two drift apart, which is how they came to
-be a release behind in the first place.
+`images/favicons/<logo>/`, and the binary serves copies of it under `internal/httpserver/web/`,
+because `go:embed` reads only from its own package directory. `make icons` refreshes those copies
+from `images/favicons/logo-teamster-1`. The admin UI wears logo 1, and the README header logo 2. A
+test fails when the two drift apart. That is how they came to be a release behind in the first
+place.
 
 The admin UI is rendered from [templ](https://github.com/a-h/templ) components in
-`internal/httpserver/views`, styled with Tailwind. Every generator runs through `make generate`
-and its output is committed, so building or testing the service needs none of them — only changing
+`internal/httpserver/views`, styled with Tailwind. Every generator runs through `make generate` and
+its output is committed. Building or testing the service therefore needs none of them. Only changing
 the thing they generate does. The same is true of the store: the SQL in
 `internal/store/queries/sqlite` is the source, and sqlc generates the Go that runs it. `make tools`
-fetches the pinned Tailwind and sqlc binaries; templ comes from
-`go.mod`. `air` runs the generators before each rebuild, so editing a `.templ` file reloads the
-running server.
+fetches the pinned Tailwind and sqlc binaries; templ comes from `go.mod`. `air` runs the generators
+before each rebuild, so editing a `.templ` file reloads the running server.
 
-Dependencies are kept current by Renovate, which groups Go and Actions updates and merges the
-routine ones itself once CI and branch protection allow it.
+Renovate keeps dependencies current. It groups Go and Actions updates and merges the routine ones
+itself once CI and branch protection allow it.
 
 ## Language
 
-The admin UI reads its text from catalogs rather than from the components, and ships English and
-German. A browser's `Accept-Language` picks between them; `ui.language` says what to use when it
+The admin UI reads its text from catalogs and not from the components. It ships English and German.
+A browser's `Accept-Language` picks between them. `ui.language` says what to use when the header
 names neither.
 
 The flags in the user menu, or the picker in the header of the login page, change it for whoever is
-looking. The choice is remembered in a cookie. **Browser default** (the globe) puts it back to `Accept-Language`.
+looking. A cookie remembers the choice. **Browser default** (the globe) puts it back to
+`Accept-Language`.
 
-`ui.locale-dir` points at a directory of JSON files named for their language — `de.json`,
-`pt-BR.json` — whose entries override the built-in text, entry by entry. That is how to retune
-wording, or add a language, without waiting for a release:
+`ui.locale-dir` points at a directory of JSON files named for their language, such as `de.json` or
+`pt-BR.json`. Their entries override the built-in text, entry by entry. Use this to retune wording,
+or add a language, without waiting for a release:
 
 ```json
 { "nav.routing": "Wegefindung" }
 ```
 
-A key no catalog carries renders as the key itself, which is a visible fault rather than an empty
-space. Webhook responses, API errors and log lines are deliberately not translated: they are read by
-machines, and by whoever is reading a log at three in the morning.
+A key that no catalog carries renders as the key itself. That is a visible fault and not an empty
+space. Webhook responses, API errors and log lines are deliberately not translated. Machines read
+them, and so does whoever is reading a log at three in the morning.
 
 ## Time zone
 
-Times in the admin UI carry their zone, and are in UTC unless you pick otherwise. **Browser time** in
-the user menu switches to your browser's zone, and **UTC** switches back. The choice is remembered
-in a cookie, like the language. It needs JavaScript to read the browser's zone; without it, times
-stay in UTC. API responses and logs are always in UTC
-([ADR 0067](docs/adr/0067-times-in-the-admin-ui-follow-a-chosen-zone.md)).
+Times in the admin UI carry their zone, and are in UTC unless you pick otherwise. **Browser time**
+in the user menu switches to your browser's zone, and **UTC** switches back. A cookie remembers the
+choice, like the language. It needs JavaScript to read the browser's zone. Without JavaScript, times
+stay in UTC. API responses and logs are always in UTC ([ADR
+0067](docs/adr/0067-times-in-the-admin-ui-follow-a-chosen-zone.md)).
 
 ## Documentation
 
