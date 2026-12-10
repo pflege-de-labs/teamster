@@ -145,7 +145,7 @@ claims goes there.&lt;/p&gt;
 &lt;/table&gt;
 &lt;p&gt;Leave &lt;strong&gt;Refines&lt;/strong&gt; empty, so this is a root route.&lt;/p&gt;
 &lt;h3 data-hextra-search-id="issue-a-token-for-the-sender"&gt;Issue a token for the sender&lt;span class="hx:absolute hx:-mt-20" id="issue-a-token-for-the-sender"&gt;&lt;/span&gt;
-&lt;a href="#issue-a-token-for-the-sender" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Open &lt;a href="http://localhost:8080/admin/tokens" target="_blank" rel="noopener"&gt;http://localhost:8080/admin/tokens&lt;/a&gt;. Create a token named &lt;code&gt;quick-start&lt;/code&gt; that may send to the
+&lt;a href="#issue-a-token-for-the-sender" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Open &lt;a href="http://localhost:8080/admin/tokens" target="_blank" rel="noopener"&gt;http://localhost:8080/admin/tokens&lt;/a&gt;. Create a token named &lt;code&gt;quick-start&lt;/code&gt; that can send to the
 universal webhook, and copy it. It is shown only once.&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;export&lt;/span&gt; &lt;span class="nv"&gt;TOKEN&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s1"&gt;&amp;#39;&amp;lt;token&amp;gt;&amp;#39;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0"&gt;
@@ -309,10 +309,10 @@ must be an absolute &lt;code&gt;http&lt;/code&gt; or &lt;code&gt;https&lt;/code&
 &lt;/table&gt;
 &lt;p&gt;Both are unauthenticated and answer &lt;code&gt;HEAD&lt;/code&gt; as well as &lt;code&gt;GET&lt;/code&gt;.&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;Liveness ignores the database. Restarting the process does not bring a database back; it only
+&lt;li&gt;Liveness ignores the database. Restarting the process does not bring a database back. It only
 turns an outage into a crash loop.&lt;/li&gt;
 &lt;li&gt;Readiness ignores Microsoft Graph. Taking the instance out of rotation when Graph is unreachable
-would close the admin UI exactly when you want to see why delivery fails.&lt;/li&gt;
+closes the admin UI exactly when you want to see why delivery fails.&lt;/li&gt;
 &lt;li&gt;Readiness fails as soon as a shutdown begins, so a rolling update stops sending traffic before
 the process stops accepting it.&lt;/li&gt;
 &lt;/ul&gt;
@@ -325,8 +325,8 @@ the process stops accepting it.&lt;/li&gt;
 &lt;li&gt;&lt;a href="https://pflege-de-labs.github.io/teamster/dev/docs/getting-started/kubernetes/"&gt;Install on Kubernetes&lt;/a&gt; with the Helm chart.&lt;/li&gt;
 &lt;/ul&gt;</description></item><item><title>Kubernetes</title><link>https://pflege-de-labs.github.io/teamster/dev/docs/getting-started/kubernetes/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://pflege-de-labs.github.io/teamster/dev/docs/getting-started/kubernetes/</guid><description>
 &lt;p&gt;Install Teamster into a Kubernetes cluster with the Helm chart. The chart is published as an OCI
-artifact at &lt;code&gt;oci://ghcr.io/pflege-de-labs/charts/teamster&lt;/code&gt; and versioned independently of the
-application; its &lt;code&gt;appVersion&lt;/code&gt; names the Teamster release its image defaults to.&lt;/p&gt;
+artifact at &lt;code&gt;oci://ghcr.io/pflege-de-labs/charts/teamster&lt;/code&gt;. It is versioned independently of the
+application. Its &lt;code&gt;appVersion&lt;/code&gt; names the Teamster release its image defaults to.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="before-you-start"&gt;Before you start&lt;span class="hx:absolute hx:-mt-20" id="before-you-start"&gt;&lt;/span&gt;
 &lt;a href="#before-you-start" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;You need the Graph and bot registrations described in the
 &lt;a href="https://pflege-de-labs.github.io/teamster/dev/docs/getting-started/quick-start/"&gt;quick start&lt;/a&gt;, Helm 3, and a namespace to install

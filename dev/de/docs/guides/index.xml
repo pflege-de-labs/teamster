@@ -2,7 +2,7 @@
 &lt;p&gt;Teamster liest seine Einstellungen aus YAML-Dateien, Umgebungsvariablen und Kommandozeilenflags.
 Diese Anleitung zeigt, woher jede Einstellung kommt und welche gewinnt. Alle Schlüssel mit ihrem
 Standardwert und ihrer Umgebungsvariable stehen in der
-&lt;a href="../../reference/configuration/"&gt;Konfigurationsreferenz&lt;/a&gt;; &lt;code&gt;teamster --help&lt;/code&gt; gibt dieselbe Liste aus.&lt;/p&gt;
+&lt;a href="../../reference/configuration/"&gt;Konfigurationsreferenz&lt;/a&gt;. &lt;code&gt;teamster --help&lt;/code&gt; gibt dieselbe Liste aus.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="put-the-config-file-where-teamster-finds-it"&gt;Die Konfigurationsdatei dort ablegen, wo Teamster sie findet&lt;span class="hx:absolute hx:-mt-20" id="put-the-config-file-where-teamster-finds-it"&gt;&lt;/span&gt;
 &lt;a href="#put-the-config-file-where-teamster-finds-it" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Teamster sucht diese Dateien in dieser Reihenfolge, nach der XDG Base Directory Specification:&lt;/p&gt;
 &lt;ol&gt;
@@ -51,7 +51,7 @@ data-copied-label="Kopiert!"
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;p&gt;Unbekannte Schlüssel ignoriert Teamster. Ein falsch geschriebener Pflichtschlüssel fällt beim Start
-als Validierungsfehler auf; ein falsch geschriebener optionaler Schlüssel behält stillschweigend
+als Validierungsfehler auf. Ein falsch geschriebener optionaler Schlüssel behält stillschweigend
 seinen Standardwert. Scheint eine Einstellung wirkungslos, prüfen Sie ihre Schreibweise anhand der
 &lt;a href="../../reference/configuration/"&gt;Referenz&lt;/a&gt;.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="keep-secrets-in-environment-variables"&gt;Geheimnisse in Umgebungsvariablen halten&lt;span class="hx:absolute hx:-mt-20" id="keep-secrets-in-environment-variables"&gt;&lt;/span&gt;
@@ -167,7 +167,7 @@ data-copied-label="Kopiert!"
 &lt;/div&gt;
 &lt;p&gt;Der Bot hat dieselben Stellschrauben für das Bot Framework: &lt;code&gt;bot.token-url&lt;/code&gt;, &lt;code&gt;bot.scope&lt;/code&gt; und
 &lt;code&gt;bot.metadata-url&lt;/code&gt;. Auch diese ändert eine souveräne Cloud gemeinsam. &lt;code&gt;bot.metadata-url&lt;/code&gt; muss eine
-&lt;code&gt;https&lt;/code&gt;-URL bleiben; siehe &lt;a href="../teams-bot/"&gt;Den Teams-Bot einrichten&lt;/a&gt;.&lt;/p&gt;
+&lt;code&gt;https&lt;/code&gt;-URL bleiben. Siehe &lt;a href="../teams-bot/"&gt;Den Teams-Bot einrichten&lt;/a&gt;.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="set-the-admin-ui-language"&gt;Die Sprache der Verwaltungsoberfläche festlegen&lt;span class="hx:absolute hx:-mt-20" id="set-the-admin-ui-language"&gt;&lt;/span&gt;
 &lt;a href="#set-the-admin-ui-language" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Die Verwaltungsoberfläche gibt es auf Englisch und Deutsch. Der &lt;code&gt;Accept-Language&lt;/code&gt;-Header des
 Browsers wählt zwischen beiden. &lt;code&gt;ui.language&lt;/code&gt; (&lt;code&gt;TEAMSTER_UI_LANGUAGE&lt;/code&gt;, Standard &lt;code&gt;en&lt;/code&gt;) gilt, wenn
@@ -190,8 +190,8 @@ data-copied-label="Kopiert!"
 Anmeldeseite. Die Wahl wird in einem Cookie gespeichert. &lt;strong&gt;Browsereinstellung&lt;/strong&gt; (die Weltkugel)
 kehrt zu &lt;code&gt;Accept-Language&lt;/code&gt; zurück.&lt;/p&gt;
 &lt;p&gt;Um Formulierungen zu ändern oder eine Sprache hinzuzufügen, ohne auf ein Release zu warten, richten
-Sie &lt;code&gt;ui.locale-dir&lt;/code&gt; auf ein Verzeichnis mit JSON-Dateien, die nach ihrer Sprache benannt sind, etwa
-&lt;code&gt;de.json&lt;/code&gt; oder &lt;code&gt;pt-BR.json&lt;/code&gt;. Jeder Eintrag überschreibt einen eingebauten Text:&lt;/p&gt;
+Sie &lt;code&gt;ui.locale-dir&lt;/code&gt; auf ein Verzeichnis mit JSON-Dateien. Benennen Sie jede Datei nach ihrer
+Sprache, etwa &lt;code&gt;de.json&lt;/code&gt; oder &lt;code&gt;pt-BR.json&lt;/code&gt;. Jeder Eintrag überschreibt einen eingebauten Text:&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-json" data-lang="json"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="p"&gt;{&lt;/span&gt; &lt;span class="nt"&gt;&amp;#34;nav.routing&amp;#34;&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="s2"&gt;&amp;#34;Wegefindung&amp;#34;&lt;/span&gt; &lt;span class="p"&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0"&gt;
 &lt;button
@@ -209,9 +209,9 @@ data-copied-label="Kopiert!"
 fällt also auf. Webhook-Antworten, API-Fehler und Logzeilen sind immer auf Englisch.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="show-times-in-your-own-time-zone"&gt;Zeiten in Ihrer eigenen Zeitzone anzeigen&lt;span class="hx:absolute hx:-mt-20" id="show-times-in-your-own-time-zone"&gt;&lt;/span&gt;
 &lt;a href="#show-times-in-your-own-time-zone" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Die Verwaltungsoberfläche zeigt Zeiten in UTC, mit genannter Zone. Um sie in der Zeitzone Ihres
-Browsers zu sehen, wählen Sie im Kontomenü &lt;strong&gt;Browserzeit&lt;/strong&gt;; &lt;strong&gt;UTC&lt;/strong&gt; schaltet zurück. Die Wahl wird
+Browsers zu sehen, wählen Sie im Kontomenü &lt;strong&gt;Browserzeit&lt;/strong&gt;. &lt;strong&gt;UTC&lt;/strong&gt; schaltet zurück. Die Wahl wird
 je Browser in einem Cookie gespeichert.&lt;/p&gt;
-&lt;p&gt;Die Browserzeit braucht JavaScript; ohne JavaScript bleiben die Zeiten in UTC. API-Antworten und
+&lt;p&gt;Die Browserzeit braucht JavaScript. Ohne JavaScript bleiben die Zeiten in UTC. API-Antworten und
 Logs sind immer in UTC. Eine serverseitige Einstellung dafür gibt es nicht.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="install-shell-completion"&gt;Shell-Vervollständigung installieren&lt;span class="hx:absolute hx:-mt-20" id="install-shell-completion"&gt;&lt;/span&gt;
 &lt;a href="#install-shell-completion" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Teamster erzeugt Vervollständigungsskripte für bash, zsh und fish:&lt;/p&gt;
@@ -230,7 +230,7 @@ data-copied-label="Kopiert!"
 &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;p&gt;Das Skript wird aus dem Befehlsbaum erzeugt und kennt daher jeden Befehl, jedes Flag und die Werte
+&lt;p&gt;Das Skript wird aus dem Befehlsbaum erzeugt. Es kennt daher jeden Befehl, jedes Flag und die Werte
 eines Enum-Flags: &lt;code&gt;--database-driver &amp;lt;TAB&amp;gt;&lt;/code&gt; bietet &lt;code&gt;sqlite&lt;/code&gt; und &lt;code&gt;postgres&lt;/code&gt; an. Erzeugen Sie es nach
 einem Upgrade neu, damit neue Flags dazukommen.&lt;/p&gt;
 &lt;div class="hx:overflow-x-auto hx:mt-6 hx:flex hx:rounded-lg hx:border hx:py-2 hx:ltr:pr-4 hx:rtl:pl-4 hx:contrast-more:border-current hx:contrast-more:dark:border-current hx:border-blue-200 hx:bg-blue-100 hx:text-blue-900 hx:dark:border-blue-200/30 hx:dark:bg-blue-900/30 hx:dark:text-blue-200"&gt;
@@ -279,9 +279,8 @@ hinaus erreicht und wie Sie mit weniger auskommen.&lt;/p&gt;
 Zertifikate und föderierte Anmeldeinformationen werden nicht unterstützt.&lt;/p&gt;
 &lt;p&gt;Die Bot-Registrierung hat keine Graph-Berechtigungen. Sie postet in jedes Team und schreibt jeder
 Person, sofern dort die Teams-App von Teamster installiert ist, und bearbeitet, was sie gepostet
-hat. Richten Sie sie mit &lt;a href="../teams-bot/"&gt;Den Teams-Bot einrichten&lt;/a&gt; ein. Das
-Keycloak-Broker-Token ist das eigene Token des angemeldeten Administrators; siehe
-&lt;a href="../keycloak/"&gt;Keycloak konfigurieren&lt;/a&gt;.&lt;/p&gt;
+hat. Richten Sie sie mit &lt;a href="../teams-bot/"&gt;Den Teams-Bot einrichten&lt;/a&gt; ein. Das Keycloak-Broker-Token
+ist das eigene Token des angemeldeten Administrators. Siehe &lt;a href="../keycloak/"&gt;Keycloak konfigurieren&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;Halten Sie die beiden Registrierungen getrennt. Dann lässt sich jedes Secret widerrufen und
 rotieren, ohne das andere zu berühren.
 &lt;a href="https://github.com/pflege-de-labs/teamster/blob/main/docs/adr/0066-keep-separate-graph-and-bot-registrations.md" target="_blank" rel="noopener"&gt;ADR 0066&lt;/a&gt;
@@ -351,9 +350,8 @@ Zustimmung neu, sonst behält es das alte Token bis zu einer Stunde.&lt;/div&gt;
 &lt;code&gt;userType&lt;/code&gt; weder lesen noch filtern, und Graph beantwortet die Mitgliederliste mit
 &lt;code&gt;403 Authorization_RequestDenied&lt;/code&gt;.&lt;/li&gt;
 &lt;li&gt;Erteilen Sie die tenantweiten &lt;code&gt;TeamsAppInstallation&lt;/code&gt;-Berechtigungen, nicht die &lt;code&gt;Self&lt;/code&gt;-Varianten,
-die Graph in einer Ablehnung womöglich nennt. Die &lt;code&gt;Self&lt;/code&gt;-Varianten decken nur eine Teams-App ab,
-die an die Graph-Registrierung gebunden ist, und die App von Teamster gehört zur
-Bot-Registrierung.&lt;/li&gt;
+die Graph in einer Ablehnung nennen kann. Die &lt;code&gt;Self&lt;/code&gt;-Varianten decken nur eine Teams-App ab, die
+an die Graph-Registrierung gebunden ist, und die App von Teamster gehört zur Bot-Registrierung.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h3 data-hextra-search-id="do-not-grant-posting-permissions"&gt;Keine Berechtigungen zum Posten erteilen&lt;span class="hx:absolute hx:-mt-20" id="do-not-grant-posting-permissions"&gt;&lt;/span&gt;
 &lt;a href="#do-not-grant-posting-permissions" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Graph lässt eine Anwendung keine Kanalnachrichten posten oder bearbeiten, deshalb erledigt der Bot
@@ -408,11 +406,11 @@ Chats; neue Mitglieder brauchen die Setup-Richtlinie oder eine weitere befristet
 &lt;code&gt;User.Read.All&lt;/code&gt;, &lt;code&gt;TeamsAppInstallation.ReadWriteForUser.All&lt;/code&gt; und &lt;code&gt;AppCatalog.Read.All&lt;/code&gt; werden
 dann nicht gebraucht.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Delegierte Auswahllisten&lt;/strong&gt; über den Keycloak-Broker ergänzen die Auswahllisten um die eigenen
-Teams und Kanäle jedes Administrators. Sie ersetzen die tenantweite Liste nicht; ohne
+Teams und Kanäle jedes Administrators. Sie ersetzen die tenantweite Liste nicht. Ohne
 &lt;code&gt;Team.ReadBasic.All&lt;/code&gt; oder &lt;code&gt;Channel.ReadBasic.All&lt;/code&gt; geht diese verloren.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Außerhalb von Teamster:&lt;/strong&gt; kurze Laufzeiten der Secrets, Rotation der beiden Secrets nach
-getrennten Zeitplänen und, mit Entra Workload ID, bedingter Zugriff, der einschränkt, von wo die
-Token jeder Registrierung angefordert werden dürfen.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Außerhalb von Teamster:&lt;/strong&gt; Wählen Sie kurze Laufzeiten für die Secrets und rotieren Sie die
+beiden Secrets nach getrennten Zeitplänen. Mit Entra Workload ID können Sie außerdem über
+bedingten Zugriff einschränken, von wo die Token jeder Registrierung angefordert werden dürfen.&lt;/li&gt;
 &lt;/ol&gt;
 &lt;h3 data-hextra-search-id="choose-a-profile"&gt;Ein Profil wählen&lt;span class="hx:absolute hx:-mt-20" id="choose-a-profile"&gt;&lt;/span&gt;
 &lt;a href="#choose-a-profile" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;table&gt;
@@ -442,7 +440,7 @@ Token jeder Registrierung angefordert werden dürfen.&lt;/li&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;</description></item><item><title>Den Teams-Bot einrichten</title><link>https://pflege-de-labs.github.io/teamster/dev/de/docs/guides/teams-bot/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://pflege-de-labs.github.io/teamster/dev/de/docs/guides/teams-bot/</guid><description>
 &lt;p&gt;Der Teams-Bot postet und bearbeitet jede Kanal-Karte und sendet Alarme in den eigenen Chat einer
-Person. Ohne ihn erreicht nichts Teams: Der Start protokolliert das, und jede Zustellung an einen
+Person. Ohne ihn erreicht nichts Teams. Der Start protokolliert das, und jede Zustellung an einen
 Kanal schlägt mit &lt;code&gt;502&lt;/code&gt; fehl. Diese Anleitung richtet den Bot ein, verknüpft die Chats von Personen
 und installiert den Bot für alle.&lt;/p&gt;
 &lt;p&gt;Der Bot ist eine zweite Entra-Registrierung, getrennt von der für &lt;code&gt;graph&lt;/code&gt;. Wer die eine widerruft
@@ -475,9 +473,9 @@ data-copied-label="Kopiert!"
 &lt;/div&gt;
 &lt;p&gt;Übergeben Sie das Secret als &lt;code&gt;TEAMSTER_BOT_CLIENT_SECRET&lt;/code&gt;. Mit dem Helm-Chart gehören die
 Einstellungen unter &lt;code&gt;config.settings.bot&lt;/code&gt; und das Secret in &lt;code&gt;credentials.botClientSecret&lt;/code&gt;.&lt;/p&gt;
-&lt;p&gt;Setzen Sie &lt;code&gt;bot.tenant-id&lt;/code&gt;, &lt;code&gt;bot.client-id&lt;/code&gt; und &lt;code&gt;bot.client-secret&lt;/code&gt; gemeinsam: Sind nur einige
-davon gesetzt, wird das beim Start abgelehnt. &lt;code&gt;bot.tenant-id&lt;/code&gt; darf leer bleiben, wenn
-&lt;code&gt;bot.tenant-type&lt;/code&gt; auf &lt;code&gt;multi&lt;/code&gt; steht.&lt;/p&gt;
+&lt;p&gt;Setzen Sie &lt;code&gt;bot.tenant-id&lt;/code&gt;, &lt;code&gt;bot.client-id&lt;/code&gt; und &lt;code&gt;bot.client-secret&lt;/code&gt; gemeinsam. Sind nur einige davon
+gesetzt, lehnt Teamster das beim Start ab. &lt;code&gt;bot.tenant-id&lt;/code&gt; darf leer bleiben, wenn &lt;code&gt;bot.tenant-type&lt;/code&gt;
+auf &lt;code&gt;multi&lt;/code&gt; steht.&lt;/p&gt;
 &lt;h3 data-hextra-search-id="match-the-tenant-type"&gt;Den Tenant-Typ abgleichen&lt;span class="hx:absolute hx:-mt-20" id="match-the-tenant-type"&gt;&lt;/span&gt;
 &lt;a href="#match-the-tenant-type" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;&lt;code&gt;bot.tenant-type&lt;/code&gt; muss zu den „Unterstützten Kontotypen“ der Registrierung in Entra passen:&lt;/p&gt;
 &lt;table&gt;
@@ -504,9 +502,9 @@ jede eingehende Aktivität schlägt fehl.&lt;/p&gt;
 &lt;a href="#make-botmessages-reachable-from-microsoft" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Ist der Bot eingeschaltet, registriert Teamster &lt;code&gt;POST /bot/messages&lt;/code&gt;, wohin Teams Aktivitäten
 liefert. Teams muss den Endpunkt aus dem Internet erreichen. Mit dem Helm-Chart veröffentlichen Sie
 ihn über den Ingress oder über &lt;code&gt;httpRoute.external&lt;/code&gt;, nie nur über &lt;code&gt;httpRoute.internal&lt;/code&gt;.&lt;/p&gt;
-&lt;p&gt;Der Endpunkt trägt keine Teamster-Zugangsdaten. Jede Anfrage wird gegen die Signatur von Microsoft
-geprüft, anhand des Bot-Framework-Metadatendokuments unter &lt;code&gt;bot.metadata-url&lt;/code&gt;. Lassen Sie diese
-URL bei &lt;code&gt;https&lt;/code&gt;; ist sie leer oder reines &lt;code&gt;http&lt;/code&gt;, startet Teamster nicht.&lt;/p&gt;
+&lt;p&gt;Der Endpunkt trägt keine Teamster-Zugangsdaten. Teamster prüft jede Anfrage gegen die Signatur von
+Microsoft, anhand des Bot-Framework-Metadatendokuments unter &lt;code&gt;bot.metadata-url&lt;/code&gt;. Lassen Sie diese
+URL bei &lt;code&gt;https&lt;/code&gt;. Ist sie leer oder reines &lt;code&gt;http&lt;/code&gt;, startet Teamster nicht.&lt;/p&gt;
 &lt;h3 data-hextra-search-id="package-and-install-the-teams-app"&gt;Die Teams-App paketieren und installieren&lt;span class="hx:absolute hx:-mt-20" id="package-and-install-the-teams-app"&gt;&lt;/span&gt;
 &lt;a href="#package-and-install-the-teams-app" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Bauen Sie das App-Paket aus
 &lt;a href="https://github.com/pflege-de-labs/teamster/blob/main/manifest/README.md" target="_blank" rel="noopener"&gt;&lt;code&gt;manifest/&lt;/code&gt;&lt;/a&gt;, ersetzen
@@ -514,8 +512,8 @@ Sie seine Platzhalter und laden Sie es im Teams Admin Center hoch. Danach fügt 
 oder ein Teams-Administrator die App &lt;strong&gt;jedem Team hinzu, in das eine Route postet&lt;/strong&gt;. Teamster kann
 die App nicht selbst in einem Team installieren.&lt;/p&gt;
 &lt;/div&gt;
-&lt;p&gt;Graph findet die App über ihren Bot, also über &lt;code&gt;bot.client-id&lt;/code&gt;; die eigene &lt;code&gt;id&lt;/code&gt; des Manifests
-spielt hier keine Rolle.&lt;/p&gt;
+&lt;p&gt;Graph findet die App über ihren Bot, also über &lt;code&gt;bot.client-id&lt;/code&gt;. Die eigene &lt;code&gt;id&lt;/code&gt; des Manifests spielt
+hier keine Rolle.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="check-where-the-app-is-installed"&gt;Prüfen, wo die App installiert ist&lt;span class="hx:absolute hx:-mt-20" id="check-where-the-app-is-installed"&gt;&lt;/span&gt;
 &lt;a href="#check-where-the-app-is-installed" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;strong&gt;Zustellung → Teams&lt;/strong&gt; (&lt;code&gt;/admin/teams&lt;/code&gt;) listet jedes Team mit seinen Zielen und den Routen, die sie
 verwenden.
@@ -554,20 +552,23 @@ einer Meldung fehl, die fragt, ob die App installiert ist.&lt;/p&gt;
 &lt;div class="hx:overflow-x-auto hx:mt-6 hx:flex hx:rounded-lg hx:border hx:py-2 hx:ltr:pr-4 hx:rtl:pl-4 hx:contrast-more:border-current hx:contrast-more:dark:border-current hx:border-blue-200 hx:bg-blue-100 hx:text-blue-900 hx:dark:border-blue-200/30 hx:dark:bg-blue-900/30 hx:dark:text-blue-200"&gt;
 &lt;div class="hx:ltr:pl-3 hx:ltr:pr-2 hx:rtl:pr-3 hx:rtl:pl-2"&gt;&lt;svg height=1.2em class="hx:inline-block hx:align-middle" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/&gt;&lt;/svg&gt;&lt;/div&gt;
 &lt;div class="hx:w-full hx:min-w-0 hx:leading-7"&gt;
-&lt;div class="hx:mt-6 hx:leading-7 hx:first:mt-0"&gt;Noch nicht an einem echten Tenant bestätigt: Posten in private und geteilte Kanäle, Bearbeiten
-einer Karte über ihre gespeicherte Conversation-ID und ob ein App-Upgrade die
-Installationsereignisse erneut sendet.&lt;/div&gt;
+&lt;div class="hx:mt-6 hx:leading-7 hx:first:mt-0"&gt;&lt;p&gt;Noch nicht an einem echten Tenant bestätigt:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Posten in private und geteilte Kanäle.&lt;/li&gt;
+&lt;li&gt;Bearbeiten einer Karte über ihre gespeicherte Conversation-ID.&lt;/li&gt;
+&lt;li&gt;Ob ein App-Upgrade die Installationsereignisse erneut sendet.&lt;/li&gt;
+&lt;/ul&gt;&lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;h2 data-hextra-search-id="link-a-persons-chat"&gt;Den Chat einer Person verknüpfen&lt;span class="hx:absolute hx:-mt-20" id="link-a-persons-chat"&gt;&lt;/span&gt;
 &lt;a href="#link-a-persons-chat" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Eine Route kann statt an einen Kanal in den Chat einer einzelnen Person zustellen. Diese Person
 verknüpft ihren Chat zuerst.&lt;/p&gt;
-&lt;p&gt;Ist &lt;a href="#install-the-bot-for-everyone"&gt;&lt;code&gt;bot.global-install&lt;/code&gt;&lt;/a&gt; eingeschaltet, entfällt das: Die
-Anmeldung findet Ihren Chat über Ihr Entra-Konto, und &lt;strong&gt;Meine Benachrichtigungen&lt;/strong&gt; zeigt, ob das geklappt
-hat. Hat der Bot noch keinen Chat mit Ihnen, installiert ihn &lt;strong&gt;Meinen Chat jetzt einrichten&lt;/strong&gt;
-(&lt;a href="https://github.com/pflege-de-labs/teamster/blob/main/docs/adr/0065-your-own-chat-is-found-from-your-sign-in.md" target="_blank" rel="noopener"&gt;ADR 0065&lt;/a&gt;).
-Hinter Keycloak muss die Entra-Object-ID des Benutzers bei Teamster ankommen; siehe
-&lt;a href="../keycloak/"&gt;Keycloak konfigurieren&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;Ist &lt;a href="#install-the-bot-for-everyone"&gt;&lt;code&gt;bot.global-install&lt;/code&gt;&lt;/a&gt; eingeschaltet, entfällt das. Die Anmeldung
+findet Ihren Chat über Ihr Entra-Konto, und &lt;strong&gt;Meine Benachrichtigungen&lt;/strong&gt; zeigt, ob das geklappt hat.
+Hat der Bot noch keinen Chat mit Ihnen, installiert ihn &lt;strong&gt;Meinen Chat jetzt einrichten&lt;/strong&gt; (&lt;a href="https://github.com/pflege-de-labs/teamster/blob/main/docs/adr/0065-your-own-chat-is-found-from-your-sign-in.md" target="_blank" rel="noopener"&gt;ADR
+0065&lt;/a&gt;).
+Hinter Keycloak muss die Entra-Object-ID des Benutzers bei Teamster ankommen. Siehe &lt;a href="../keycloak/"&gt;Keycloak
+konfigurieren&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;Andernfalls:&lt;/p&gt;
 &lt;div class="hextra-steps hx:ml-4 hx:mb-12 hx:ltr:border-l hx:rtl:border-r hx:border-gray-200 hx:ltr:pl-6 hx:rtl:pr-6 hx:dark:border-neutral-800 [counter-reset:step]"&gt;
 &lt;h3 data-hextra-search-id="get-a-link-code"&gt;Einen Verknüpfungscode anfordern&lt;span class="hx:absolute hx:-mt-20" id="get-a-link-code"&gt;&lt;/span&gt;
@@ -587,11 +588,12 @@ data-copied-label="Kopiert!"
 &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;p&gt;Basic Auth wird auf beiden Wegen abgelehnt, weil sie jeden Aufrufer an die gemeinsame
-Administrator-Anmeldung binden würde.&lt;/p&gt;
+&lt;p&gt;Beide Wege lehnen Basic Auth ab, weil sie jeden Aufrufer an die gemeinsame Administrator-Anmeldung
+bindet.&lt;/p&gt;
 &lt;h3 data-hextra-search-id="send-the-code-to-the-bot"&gt;Den Code an den Bot senden&lt;span class="hx:absolute hx:-mt-20" id="send-the-code-to-the-bot"&gt;&lt;/span&gt;
-&lt;a href="#send-the-code-to-the-bot" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Öffnen Sie in Teams einen Einzelchat mit dem Bot, fügen Sie die App bei Bedarf zuerst hinzu und
-senden Sie den Code. Er funktioniert auch nach einer &lt;code&gt;@&lt;/code&gt;-Erwähnung des Bots.&lt;/p&gt;
+&lt;a href="#send-the-code-to-the-bot" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Öffnen Sie in Teams einen Einzelchat mit dem Bot und senden Sie den Code. Ist die App nicht
+installiert, fügen Sie sie zuerst hinzu. Der Code funktioniert auch nach einer &lt;code&gt;@&lt;/code&gt;-Erwähnung des
+Bots.&lt;/p&gt;
 &lt;h3 data-hextra-search-id="wait-for-the-confirmation"&gt;Auf die Bestätigung warten&lt;span class="hx:absolute hx:-mt-20" id="wait-for-the-confirmation"&gt;&lt;/span&gt;
 &lt;a href="#wait-for-the-confirmation" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Der Bot bestätigt im selben Chat. Ein Code ist einmal verwendbar und läuft nach zehn Minuten ab. Auf
 einen abgelaufenen oder schon verwendeten Code antwortet der Bot, ohne zu sagen, was davon zutrifft.&lt;/p&gt;
@@ -600,13 +602,13 @@ einen abgelaufenen oder schon verwendeten Code antwortet der Bot, ohne zu sagen,
 wählen, ein Administrator den jeder Person. Eine Route stellt an einen Kanal oder an eine Person zu,
 nie an beides.&lt;/p&gt;
 &lt;/div&gt;
-&lt;p&gt;Löst jemand einen Code ein, der schon verknüpft ist, gehen seine Alarme künftig in den neuen Chat,
-und der alte Chat erfährt, dass er abgelöst wurde.&lt;/p&gt;
+&lt;p&gt;Löst jemand einen Code ein, obwohl er schon verknüpft ist, gehen seine Alarme künftig in den neuen
+Chat. Der alte Chat erfährt, dass der neue ihn abgelöst hat.&lt;/p&gt;
 &lt;p&gt;Im Chat einer Person bearbeitet ein wiederholtes Öffnen-Ereignis die schon vorhandene Nachricht,
 und ein Schließen kommt als neue Nachricht an.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Meine Benachrichtigungen&lt;/strong&gt; zeigt, ob Ihr Chat verknüpft ist, den beim Verknüpfen erfassten
 Anzeigenamen, wann die Verknüpfung entstand und wann sie zuletzt geändert wurde. Auch eine
-Aktualisierung der Service-URL ändert „zuletzt geändert“; eine Änderung dort allein beweist also
+Aktualisierung der Service-URL ändert „zuletzt geändert“. Eine Änderung dort allein beweist also
 keine Übernahme. &lt;strong&gt;Meinen Code widerrufen&lt;/strong&gt; macht jeden Code ungültig, den Sie noch haben. Jede
 Antwort dieser Seite wird mit &lt;code&gt;Cache-Control: no-store&lt;/code&gt; gesendet.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="talk-to-the-bot"&gt;Mit dem Bot sprechen&lt;span class="hx:absolute hx:-mt-20" id="talk-to-the-bot"&gt;&lt;/span&gt;
@@ -638,13 +640,12 @@ Antwort dieser Seite wird mit &lt;code&gt;Cache-Control: no-store&lt;/code&gt; g
 &lt;/tbody&gt;
 &lt;/table&gt;
 &lt;p&gt;Wählen Sie einen Befehl aus dem Menü über dem Eingabefeld oder tippen Sie ihn ein. Der Befehl muss
-die ganze Nachricht sein; &lt;code&gt;/help&lt;/code&gt; mit Schrägstrich funktioniert auch, aber das eigene &lt;code&gt;/&lt;/code&gt;-Menü von
-Teams fängt ihn womöglich vorher ab. Alles andere wird als Verknüpfungscode gelesen.&lt;/p&gt;
-&lt;p&gt;Erwähnen Sie den Bot in einem Teamkanal mit installierter App: &lt;code&gt;@Teamster help&lt;/code&gt;,
-&lt;code&gt;@Teamster status&lt;/code&gt; oder &lt;code&gt;@Teamster test&lt;/code&gt;. &lt;code&gt;status&lt;/code&gt; listet die Ziele, die diesen Kanal nennen, und
-die Routen, die an sie posten; &lt;code&gt;test&lt;/code&gt; postet einen Testalarm in den Kanal. Beide brauchen unter
-&lt;strong&gt;Ziele&lt;/strong&gt; ein Ziel für den Kanal. Die Antwort kommt im Thread Ihrer Nachricht. Gruppenchats werden
-nicht unterstützt.&lt;/p&gt;
+die ganze Nachricht sein. &lt;code&gt;/help&lt;/code&gt; mit Schrägstrich funktioniert auch, aber das eigene &lt;code&gt;/&lt;/code&gt;-Menü von
+Teams kann ihn vorher abfangen. Der Bot liest alles andere als Verknüpfungscode.&lt;/p&gt;
+&lt;p&gt;Erwähnen Sie den Bot in einem Teamkanal mit installierter App: &lt;code&gt;@Teamster help&lt;/code&gt;, &lt;code&gt;@Teamster status&lt;/code&gt;
+oder &lt;code&gt;@Teamster test&lt;/code&gt;. &lt;code&gt;status&lt;/code&gt; listet die Ziele, die diesen Kanal nennen, und die Routen, die an
+sie posten. &lt;code&gt;test&lt;/code&gt; postet einen Testalarm in den Kanal. Beide brauchen unter &lt;strong&gt;Ziele&lt;/strong&gt; ein Ziel für
+den Kanal. Die Antwort kommt im Thread Ihrer Nachricht. Gruppenchats werden nicht unterstützt.&lt;/p&gt;
 &lt;p&gt;Bekommt &lt;code&gt;test&lt;/code&gt; keine Antwort, kann der Bot nicht senden. Prüfen Sie die Zeilen &lt;code&gt;bot reply&lt;/code&gt; und
 &lt;code&gt;bot test&lt;/code&gt; im Log und ob &lt;code&gt;bot.tenant-type&lt;/code&gt; zur Registrierung passt.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="stop-alerts-to-a-chat"&gt;Alarme an einen Chat beenden&lt;span class="hx:absolute hx:-mt-20" id="stop-alerts-to-a-chat"&gt;&lt;/span&gt;
@@ -659,18 +660,19 @@ Verknüpfungscode verbindet wieder.&lt;/li&gt;
 &lt;p&gt;Jeder Weg entfernt den Empfänger und alle noch für ihn verfolgten Alarmkarten.&lt;/p&gt;
 &lt;p&gt;Ist &lt;code&gt;bot.global-install&lt;/code&gt; eingeschaltet, funktioniert nur der letzte Weg, und nur für einen
 Administrator unter &lt;strong&gt;Zustellung → Empfänger&lt;/strong&gt;. Der Bot beantwortet &lt;code&gt;unlink&lt;/code&gt; mit dem Hinweis, dass
-die IT den Chat verwaltet, &lt;strong&gt;Meine Benachrichtigungen&lt;/strong&gt; hat keine Schaltfläche &lt;strong&gt;Verknüpfung
-aufheben&lt;/strong&gt;, und eine entfernte App installiert der nächste Lauf wieder
-(&lt;a href="https://github.com/pflege-de-labs/teamster/blob/main/docs/adr/0061-no-opt-out-when-installed-for-everyone.md" target="_blank" rel="noopener"&gt;ADR 0061&lt;/a&gt;).&lt;/p&gt;
+die IT den Chat verwaltet. &lt;strong&gt;Meine Benachrichtigungen&lt;/strong&gt; hat keine Schaltfläche &lt;strong&gt;Verknüpfung
+aufheben&lt;/strong&gt;. Der nächste Lauf installiert eine entfernte App wieder (&lt;a href="https://github.com/pflege-de-labs/teamster/blob/main/docs/adr/0061-no-opt-out-when-installed-for-everyone.md" target="_blank" rel="noopener"&gt;ADR
+0061&lt;/a&gt;).&lt;/p&gt;
 &lt;h2 data-hextra-search-id="manage-recipients"&gt;Empfänger verwalten&lt;span class="hx:absolute hx:-mt-20" id="manage-recipients"&gt;&lt;/span&gt;
-&lt;a href="#manage-recipients" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;strong&gt;Zustellung → Empfänger&lt;/strong&gt; (&lt;code&gt;/admin/recipients&lt;/code&gt;) listet alle mit verknüpftem Chat: Anzeigename
-(oder Subject), wann sie verknüpft haben und welche Routen an sie zustellen. Zum Ansehen genügt
-&lt;code&gt;viewer&lt;/code&gt;; zum Aufheben einer Verknüpfung braucht es &lt;code&gt;editor&lt;/code&gt;.&lt;/p&gt;
+&lt;a href="#manage-recipients" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;strong&gt;Zustellung → Empfänger&lt;/strong&gt; (&lt;code&gt;/admin/recipients&lt;/code&gt;) listet alle mit verknüpftem Chat: Anzeigename (oder
+Subject), wann sie verknüpft haben und welche Routen an sie zustellen. Zum Ansehen genügt &lt;code&gt;viewer&lt;/code&gt;.
+Zum Aufheben einer Verknüpfung braucht es &lt;code&gt;editor&lt;/code&gt;.&lt;/p&gt;
 &lt;p&gt;Das Aufheben entfernt den Empfänger auch dann, wenn eine Route ihn noch nennt. Diese Route zeigt
 dann in &lt;code&gt;/admin/routing&lt;/code&gt; einen fehlenden Empfänger.&lt;/p&gt;
 &lt;p&gt;Ein dauerhafter Sendefehler, etwa bei einer Person, die den Bot deinstalliert oder blockiert hat,
 markiert die Zeile als &lt;strong&gt;Blockiert&lt;/strong&gt;, mit Grund und Zeitpunkt. Die Markierung dient nur der
-Information: Der nächste Alarm wird trotzdem versucht, und ein erfolgreicher Versand hebt sie auf.&lt;/p&gt;
+Information. Teamster versucht den nächsten Alarm trotzdem, und ein erfolgreicher Versand hebt die
+Markierung auf.&lt;/p&gt;
 &lt;p&gt;Dieselbe Liste und dieselbe Aktion zum Aufheben gibt es als &lt;code&gt;GET /api/recipients&lt;/code&gt; und
 &lt;code&gt;DELETE /api/recipients/{id}&lt;/code&gt;.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="install-the-bot-for-everyone"&gt;Den Bot für alle installieren&lt;span class="hx:absolute hx:-mt-20" id="install-the-bot-for-everyone"&gt;&lt;/span&gt;
@@ -683,9 +685,9 @@ ausgenommen. Die IT kann dann jede Person erreichen, ohne dass diese einen Chat 
 sich über Graph installieren.&lt;/p&gt;
 &lt;h3 data-hextra-search-id="grant-the-graph-permissions"&gt;Die Graph-Berechtigungen erteilen&lt;span class="hx:absolute hx:-mt-20" id="grant-the-graph-permissions"&gt;&lt;/span&gt;
 &lt;a href="#grant-the-graph-permissions" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;&lt;code&gt;User.Read.All&lt;/code&gt;, &lt;code&gt;TeamsAppInstallation.ReadWriteForUser.All&lt;/code&gt; und, sofern Sie &lt;code&gt;bot.catalog-app-id&lt;/code&gt;
-nicht setzen, &lt;code&gt;AppCatalog.Read.All&lt;/code&gt;. Siehe
-&lt;a href="../graph-permissions/"&gt;Microsoft-Graph-Berechtigungen erteilen&lt;/a&gt;; dort steht auch, wie Sie
-stattdessen über eine Setup-Richtlinie installieren.&lt;/p&gt;
+nicht setzen, &lt;code&gt;AppCatalog.Read.All&lt;/code&gt;. Siehe &lt;a href="../graph-permissions/"&gt;Microsoft-Graph-Berechtigungen
+erteilen&lt;/a&gt;. Dort steht auch, wie Sie stattdessen über eine Setup-Richtlinie
+installieren.&lt;/p&gt;
 &lt;h3 data-hextra-search-id="turn-it-on"&gt;Einschalten&lt;span class="hx:absolute hx:-mt-20" id="turn-it-on"&gt;&lt;/span&gt;
 &lt;a href="#turn-it-on" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-yaml" data-lang="yaml"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nt"&gt;bot&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt;
@@ -714,21 +716,21 @@ Ohne eines von beiden startet Teamster nicht.&lt;/p&gt;
 &lt;p&gt;Danach gilt:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;Ein Lauf alle &lt;code&gt;bot.reconcile-interval&lt;/code&gt; installiert für neue Mitglieder und installiert erneut für
-alle, die die App entfernt haben. &lt;code&gt;0&lt;/code&gt; läuft nur, wenn ein Administrator es anfordert; jeder andere
+alle, die die App entfernt haben. &lt;code&gt;0&lt;/code&gt; läuft nur, wenn ein Administrator es anfordert. Jeder andere
 Wert muss mindestens &lt;code&gt;5m&lt;/code&gt; sein. Es läuft immer nur ein Replikat zugleich.&lt;/li&gt;
 &lt;li&gt;Personen, die die App schon haben, etwa über eine Setup-Richtlinie, werden nur nachgeschlagen.
 Ohne &lt;code&gt;TeamsAppInstallation.ReadWriteForUser.All&lt;/code&gt; installiert Teamster nichts und findet nur diese
 Chats.&lt;/li&gt;
 &lt;li&gt;Eine Person, die gegangen ist, wird als ausgeschieden markiert, sobald die Mitgliederliste sie
 nicht mehr liefert, und 30 Tage später entfernt.&lt;/li&gt;
-&lt;li&gt;Ein Opt-out gibt es nicht; siehe &lt;a href="#stop-alerts-to-a-chat"&gt;Alarme an einen Chat beenden&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;Ein Opt-out gibt es nicht. Siehe &lt;a href="#stop-alerts-to-a-chat"&gt;Alarme an einen Chat beenden&lt;/a&gt;.&lt;/li&gt;
 &lt;li&gt;Der Bot begrüßt eine neue Installation mit &lt;code&gt;bot.welcome-message&lt;/code&gt;, wenn der Schlüssel gesetzt ist,
 und sagt sonst nichts.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;&lt;strong&gt;Personen&lt;/strong&gt; zeigt, wie viele Personen die App haben, den letzten Lauf mit seinem Fortschritt und
 fehlgeschlagene Installationen mit ihrem Grund. Ein von Hand gestarteter Lauf wiederholt sofort jede
-fehlgeschlagene Installation; starten Sie also einen, nachdem Sie eine fehlende Berechtigung
-erteilt haben.&lt;/p&gt;
+fehlgeschlagene Installation. Starten Sie also einen, nachdem Sie eine fehlende Berechtigung erteilt
+haben.&lt;/p&gt;
 &lt;p&gt;Eine Route kann jetzt an &lt;strong&gt;Jede in der Nachricht genannte Person&lt;/strong&gt; zustellen. Wer Routen bearbeiten
 darf, darf eine solche Route anlegen. Siehe
 &lt;a href="../direct-messages/"&gt;Nachrichten an einzelne Personen senden&lt;/a&gt;.&lt;/p&gt;
@@ -757,7 +759,7 @@ data-copied-label="Kopiert!"
 &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;p&gt;Das sind die Standardwerte; eine Konfiguration ohne &lt;code&gt;bot.pacing&lt;/code&gt; erhält sie. Jeder Schlüssel hat
+&lt;p&gt;Das sind die Standardwerte. Eine Konfiguration ohne &lt;code&gt;bot.pacing&lt;/code&gt; erhält sie. Jeder Schlüssel hat
 eine Variable &lt;code&gt;TEAMSTER_BOT_PACING_*&lt;/code&gt;, aufgeführt unter
 &lt;a href="../../reference/configuration/#teams-bot"&gt;Konfiguration&lt;/a&gt;. Mit dem Helm-Chart setzen Sie sie unter
 &lt;code&gt;config.settings.bot.pacing&lt;/code&gt;.&lt;/p&gt;
@@ -768,17 +770,17 @@ und &lt;code&gt;burst&lt;/code&gt; auf &lt;code&gt;10&lt;/code&gt;.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Ein &lt;code&gt;429&lt;/code&gt; hält jeden Aufruf zurück&lt;/strong&gt;, bis sein &lt;code&gt;Retry-After&lt;/code&gt; verstrichen ist, nicht nur den,
 der es erhalten hat.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Nur &lt;code&gt;429&lt;/code&gt; und &lt;code&gt;503&lt;/code&gt; werden wiederholt&lt;/strong&gt;, bis zu &lt;code&gt;retries&lt;/code&gt; Mal. Die Wartezeit folgt
-&lt;code&gt;Retry-After&lt;/code&gt;, fällt sonst auf 1, 2 und 4 Sekunden zurück und übersteigt nie &lt;code&gt;max-retry-wait&lt;/code&gt;.
-Mit &lt;code&gt;0&lt;/code&gt; schlägt ein gedrosselter Aufruf sofort fehl. Nichts anderes wird wiederholt: Nach einem
-&lt;code&gt;502&lt;/code&gt; oder &lt;code&gt;504&lt;/code&gt; ist die Nachricht womöglich schon angekommen.&lt;/li&gt;
+&lt;code&gt;Retry-After&lt;/code&gt;, fällt sonst auf 1, 2 und 4 Sekunden zurück und übersteigt nie &lt;code&gt;max-retry-wait&lt;/code&gt;. Mit
+&lt;code&gt;0&lt;/code&gt; schlägt ein gedrosselter Aufruf sofort fehl. Nichts anderes wird wiederholt, denn nach einem
+&lt;code&gt;502&lt;/code&gt; oder &lt;code&gt;504&lt;/code&gt; kann die Nachricht schon angekommen sein.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Eine Nachricht, die Personen nennt, muss weiterhin innerhalb von &lt;code&gt;server.write-timeout&lt;/code&gt; fertig
-werden.&lt;/strong&gt; Ein Versand, der länger warten müsste, schlägt als vorübergehend fehl; der Absender
-erhält ein &lt;code&gt;502&lt;/code&gt; und wiederholt.&lt;/li&gt;
+werden.&lt;/strong&gt; Ein Versand, der länger wartet, schlägt als vorübergehend fehl. Der Absender erhält ein
+&lt;code&gt;502&lt;/code&gt; und wiederholt.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;&lt;code&gt;teamster.throttled&lt;/code&gt; zählt, wie oft Microsoft abgewiesen hat, und &lt;code&gt;teamster.pacing.wait&lt;/code&gt;, wie lange
-Aufrufe auf ihre Reihe gewartet haben; siehe
-&lt;a href="../observability/#tell-throttling-from-a-stuck-run"&gt;Teamster überwachen&lt;/a&gt;. Den Entwurf beschreibt
-&lt;a href="https://github.com/pflege-de-labs/teamster/blob/main/docs/adr/0085-pace-bot-connector-calls.md" target="_blank" rel="noopener"&gt;ADR 0085&lt;/a&gt;.&lt;/p&gt;</description></item><item><title>Speicher wählen und betreiben</title><link>https://pflege-de-labs.github.io/teamster/dev/de/docs/guides/storage/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://pflege-de-labs.github.io/teamster/dev/de/docs/guides/storage/</guid><description>
+Aufrufe auf ihre Reihe gewartet haben. Siehe &lt;a href="../observability/#tell-throttling-from-a-stuck-run"&gt;Teamster
+überwachen&lt;/a&gt;. Den Entwurf beschreibt &lt;a href="https://github.com/pflege-de-labs/teamster/blob/main/docs/adr/0085-pace-bot-connector-calls.md" target="_blank" rel="noopener"&gt;ADR
+0085&lt;/a&gt;.&lt;/p&gt;</description></item><item><title>Speicher wählen und betreiben</title><link>https://pflege-de-labs.github.io/teamster/dev/de/docs/guides/storage/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://pflege-de-labs.github.io/teamster/dev/de/docs/guides/storage/</guid><description>
 &lt;p&gt;Teamster hält seine Konfiguration und den Zustand offener Alarme in einer Datenbank. Diese
 Anleitung hilft Ihnen, zwischen SQLite und Postgres zu wählen, die Datenbank zu konfigurieren,
 Schemamigrationen auszuführen und von einer zur anderen zu wechseln.&lt;/p&gt;
@@ -823,7 +825,7 @@ data-copied-label="Kopiert!"
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;p&gt;&lt;code&gt;database.path&lt;/code&gt; (&lt;code&gt;TEAMSTER_DATABASE_PATH&lt;/code&gt;) ist standardmäßig &lt;code&gt;teamster.db&lt;/code&gt; im Arbeitsverzeichnis.
-Das Container-Image setzt &lt;code&gt;TEAMSTER_DATABASE_PATH=/data/teamster.db&lt;/code&gt;; hängen Sie ein Volume unter
+Das Container-Image setzt &lt;code&gt;TEAMSTER_DATABASE_PATH=/data/teamster.db&lt;/code&gt;. Hängen Sie ein Volume unter
 &lt;code&gt;/data&lt;/code&gt; ein.&lt;/p&gt;
 &lt;p&gt;Mit dem Helm-Chart verwaltet das Chart &lt;code&gt;database.path&lt;/code&gt;, betreibt ein StatefulSet mit einem Volume
 Claim und lehnt einen &lt;code&gt;replicaCount&lt;/code&gt; über 1 ab. &lt;code&gt;persistence.enabled=false&lt;/code&gt; läuft auf einem
@@ -933,9 +935,9 @@ data-copied-label="Kopiert!"
 &lt;p&gt;Mit &lt;code&gt;postgres&lt;/code&gt; betreibt das Chart ein Deployment und rollt die Replikate mit einem Surge-Pod aus.
 Siehe die &lt;a href="../../reference/helm-values/"&gt;Referenz der Helm-Values&lt;/a&gt;.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="run-schema-migrations"&gt;Schemamigrationen ausführen&lt;span class="hx:absolute hx:-mt-20" id="run-schema-migrations"&gt;&lt;/span&gt;
-&lt;a href="#run-schema-migrations" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Das Schema ist versioniert. Standardmäßig wendet der Serverstart an, was fehlt; ein Upgrade braucht
-also keinen zusätzlichen Schritt. Unter Postgres verhindert ein Advisory Lock, dass zwei gleichzeitig
-startende Instanzen beide Migrationen anwenden.&lt;/p&gt;
+&lt;a href="#run-schema-migrations" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Das Schema ist versioniert. Standardmäßig wendet der Serverstart an, was fehlt. Ein Upgrade braucht
+also keinen zusätzlichen Schritt. Unter Postgres verhindert ein Advisory Lock, dass zwei
+gleichzeitig startende Instanzen beide Migrationen anwenden.&lt;/p&gt;
 &lt;p&gt;Um Migrationen von Hand auszuführen:&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;teamster migrate status &lt;span class="c1"&gt;# was angewendet ist und was nicht&lt;/span&gt;
@@ -978,11 +980,11 @@ macht, deren Schema zurückliegt:&lt;/p&gt;
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;Setzen Sie &lt;code&gt;verify&lt;/code&gt;, wenn eine Schemaänderung ein Schritt sein soll, den Sie beobachten: bei einer
-Installation, die &lt;code&gt;teamster migrate up&lt;/code&gt; vor dem Ausrollen der neuen Version ausführt, oder bei
-einer, deren Datenbankbenutzer das Schema nicht ändern darf. Mit dem Helm-Chart setzen Sie
-&lt;code&gt;config.settings.database.migrate=verify&lt;/code&gt; und führen den Befehl aus einem Job in &lt;code&gt;extraObjects&lt;/code&gt;
-aus; das Chart hat keinen Migrations-Hook.&lt;/p&gt;
+&lt;p&gt;Setzen Sie &lt;code&gt;verify&lt;/code&gt;, wenn Sie jede Schemaänderung als eigenen Schritt beobachten wollen. Zwei
+Beispiele sind eine Installation, die &lt;code&gt;teamster migrate up&lt;/code&gt; vor dem Ausrollen der neuen Version
+ausführt, und eine, deren Datenbankbenutzer das Schema nicht ändern darf. Mit dem Helm-Chart setzen
+Sie &lt;code&gt;config.settings.database.migrate=verify&lt;/code&gt; und führen den Befehl aus einem Job in &lt;code&gt;extraObjects&lt;/code&gt;
+aus. Das Chart hat keinen Migrations-Hook.&lt;/p&gt;
 &lt;p&gt;&lt;code&gt;teamster export&lt;/code&gt; migriert nie, gleich wie die Einstellung lautet. Stattdessen lehnt es eine
 Datenbank mit ausstehenden Migrationen ab.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="move-from-sqlite-to-postgres"&gt;Von SQLite zu Postgres wechseln&lt;span class="hx:absolute hx:-mt-20" id="move-from-sqlite-to-postgres"&gt;&lt;/span&gt;
@@ -990,9 +992,9 @@ Datenbank mit ausstehenden Migrationen ab.&lt;/p&gt;
 &lt;div class="hx:ltr:pl-3 hx:ltr:pr-2 hx:rtl:pr-3 hx:rtl:pl-2"&gt;&lt;svg height=1.2em class="hx:inline-block hx:align-middle" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/&gt;&lt;/svg&gt;&lt;/div&gt;
 &lt;div class="hx:w-full hx:min-w-0 hx:leading-7"&gt;
 &lt;div class="hx:mt-6 hx:leading-7 hx:first:mt-0"&gt;Nur die Konfiguration zieht um: Vorlagen, Ziele, Routen und Zustellberechtigungen. Sitzungen,
-Anmeldevorgänge und offene Alarme bleiben zurück. Alle melden sich erneut an, und ein Alarm, der
-während der Umstellung offen ist, bekommt eine zweite Karte in Teams; sein Schließen bearbeitet nie
-die erste. Schließen Sie vorher, was Sie können.&lt;/div&gt;
+Anmeldevorgänge und offene Alarme bleiben zurück. Alle melden sich erneut an. Ein Alarm, der während
+der Umstellung offen ist, bekommt eine zweite Karte in Teams. Sein Schließen bearbeitet nie die
+erste. Schließen Sie vorher, was Sie können.&lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;div class="hextra-steps hx:ml-4 hx:mb-12 hx:ltr:border-l hx:rtl:border-r hx:border-gray-200 hx:ltr:pl-6 hx:rtl:pr-6 hx:dark:border-neutral-800 [counter-reset:step]"&gt;
@@ -1080,12 +1082,12 @@ Datenbank.&lt;/p&gt;
 &lt;p&gt;Weil das Bundle keine Zugangsdaten enthält, können Sie es neben der übrigen Konfiguration einer
 Installation einchecken. Dort, wo das Bundle ankommt:&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;Stellen Sie neue Zugriffstoken für Webhooks aus; siehe
-&lt;a href="../webhook-tokens/"&gt;Webhook-Absender authentifizieren&lt;/a&gt;.&lt;/li&gt;
-&lt;li&gt;Datensätze, die das Bundle anlegt, gehören den Administratoren, bis jemand sie teilt; siehe
+&lt;li&gt;Stellen Sie neue Zugriffstoken für Webhooks aus. Siehe &lt;a href="../webhook-tokens/"&gt;Webhook-Absender
+authentifizieren&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;Datensätze, die das Bundle anlegt, gehören den Administratoren, bis jemand sie teilt. Siehe
 &lt;a href="../roles/"&gt;Rollen und Freigaben verwalten&lt;/a&gt;.&lt;/li&gt;
-&lt;li&gt;Personen verknüpfen ihre Chats erneut; siehe
-&lt;a href="../teams-bot/#link-a-persons-chat"&gt;Den Teams-Bot einrichten&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;Personen verknüpfen ihre Chats erneut. Siehe &lt;a href="../teams-bot/#link-a-persons-chat"&gt;Den Teams-Bot
+einrichten&lt;/a&gt;.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;div class="hx:overflow-x-auto hx:mt-6 hx:flex hx:rounded-lg hx:border hx:py-2 hx:ltr:pr-4 hx:rtl:pl-4 hx:contrast-more:border-current hx:contrast-more:dark:border-current hx:border-amber-200 hx:bg-amber-100 hx:text-amber-900 hx:dark:border-amber-200/30 hx:dark:bg-amber-900/30 hx:dark:text-amber-200"&gt;
 &lt;div class="hx:ltr:pl-3 hx:ltr:pr-2 hx:rtl:pr-3 hx:rtl:pl-2"&gt;&lt;svg height=1.2em class="hx:inline-block hx:align-middle" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/&gt;&lt;/svg&gt;&lt;/div&gt;
@@ -1109,10 +1111,10 @@ data-copied-label="Kopiert!"
 &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;p&gt;&lt;code&gt;teamster export&lt;/code&gt; liest die Datenbank direkt und funktioniert daher, ob der Server läuft oder
-nicht. Ohne &lt;code&gt;-o&lt;/code&gt; schreibt es auf stdout. Es migriert das Schema nie; eine Datenbank mit
-ausstehenden Migrationen wird abgelehnt. Der Export auf der Kommandozeile enthält nur Team- und
-Kanal-IDs, ohne ihre Namen.&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;teamster export&lt;/code&gt; liest die Datenbank direkt und funktioniert daher, ob der Server läuft oder nicht.
+Ohne &lt;code&gt;-o&lt;/code&gt; schreibt es auf stdout. Es migriert das Schema nie. Eine Datenbank mit ausstehenden
+Migrationen lehnt es ab. Der Export auf der Kommandozeile enthält nur Team- und Kanal-IDs, ohne ihre
+Namen.&lt;/p&gt;
 &lt;p&gt;Über HTTP, als Administrator:&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;curl -u admin:&amp;lt;password&amp;gt; http://localhost:8080/api/config/export &amp;gt; teamster.json&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0"&gt;
@@ -1176,9 +1178,9 @@ data-copied-label="Kopiert!"
 &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;p&gt;Beide Modi prüfen zuerst das ganze Bundle und wenden es in einer Transaktion an; ein Bundle, das
-sich nicht anwenden lässt, ändert also nichts. &lt;code&gt;--dry-run&lt;/code&gt; führt den echten Import aus und rollt
-ihn zurück, daher ist die Vorschau exakt.&lt;/p&gt;
+&lt;p&gt;Beide Modi prüfen zuerst das ganze Bundle und wenden es in einer Transaktion an. Ein Bundle, das
+sich nicht anwenden lässt, ändert also nichts. &lt;code&gt;--dry-run&lt;/code&gt; führt den echten Import aus und rollt ihn
+zurück, daher ist die Vorschau exakt.&lt;/p&gt;
 &lt;p&gt;Über HTTP, als Administrator:&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;curl -u admin:&amp;lt;password&amp;gt; -X POST --data-binary @teamster.json &lt;span class="se"&gt;\
@@ -1195,9 +1197,9 @@ data-copied-label="Kopiert!"
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;h2 data-hextra-search-id="move-to-another-tenant"&gt;In einen anderen Tenant umziehen&lt;span class="hx:absolute hx:-mt-20" id="move-to-another-tenant"&gt;&lt;/span&gt;
-&lt;a href="#move-to-another-tenant" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;IDs bleiben erhalten; ein Bundle erneut dort zu importieren, wo es herkommt, ändert also nichts.
-Team- und Kanal-IDs gehören allerdings zu einem Tenant: Ein Bundle, das in einen anderen Tenant
-gebracht wird, lässt sich sauber importieren und stellt dann nirgendwohin zu.&lt;/p&gt;
+&lt;a href="#move-to-another-tenant" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;IDs bleiben erhalten. Ein Bundle erneut dort zu importieren, wo es herkommt, ändert also nichts.
+Team- und Kanal-IDs gehören allerdings zu einem Tenant. Ein Bundle, das Sie in einen anderen Tenant
+bringen, lässt sich sauber importieren. Es stellt dann nirgendwohin zu.&lt;/p&gt;
 &lt;p&gt;Der HTTP-Import nennt die Ziele, die dieser Tenant nicht auflösen kann. Korrigieren Sie nach dem
 Import die Team- und Kanal-IDs dieser Ziele
 (&lt;a href="https://github.com/pflege-de-labs/teamster/blob/main/docs/adr/0013-configuration-transfer.md" target="_blank" rel="noopener"&gt;ADR 0013&lt;/a&gt;).&lt;/p&gt;
@@ -1484,9 +1486,10 @@ Felder hinzu:&lt;/p&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
 &lt;p&gt;Sie werden nur verwendet, wenn die zutreffende Route keine Vorlage hat. Eine Route mit Vorlage
-rendert über diese und ignoriert die drei Felder. Eine Nachricht ohne Vorlage und ohne eines der
-drei Felder geht trotzdem hinaus, mit der eingebauten Nachricht von Teamster: einem Titel aus
-&lt;code&gt;summary&lt;/code&gt; oder &lt;code&gt;alertname&lt;/code&gt;, dem Zustand und der Beschreibung sowie dem Ereignis als JSON-Block.&lt;/p&gt;
+rendert über diese und ignoriert die drei Felder. Hat eine Nachricht keine Vorlage und keines der
+drei Felder, geht sie trotzdem hinaus, mit der eingebauten Nachricht von Teamster. Diese hat einen
+Titel aus &lt;code&gt;summary&lt;/code&gt; oder &lt;code&gt;alertname&lt;/code&gt;, den Zustand und die Beschreibung sowie das Ereignis als
+JSON-Block.&lt;/p&gt;
 &lt;p&gt;Auf jede Nachricht ohne Vorlage folgt eine kleine Karte, die darauf hinweist. Setzen Sie
 &lt;code&gt;server.external-url&lt;/code&gt; (&lt;code&gt;TEAMSTER_SERVER_EXTERNAL_URL&lt;/code&gt;) auf die Adresse der
 Verwaltungsoberfläche, dann verlinkt diese Karte auf die Stelle, an der Vorlagen angelegt werden.&lt;/p&gt;
@@ -1619,9 +1622,9 @@ data-copied-label="Kopiert!"
 &lt;p&gt;Ein Feld, das Entra für jemanden nicht kennt, ist leer. Alle Felder sind in
 &lt;a href="../../reference/template-data/#recipient"&gt;Vorlagendaten&lt;/a&gt; aufgeführt.&lt;/p&gt;
 &lt;h3 data-hextra-search-id="issue-a-token-that-may-name-people"&gt;Ein Token ausstellen, das Personen nennen darf&lt;span class="hx:absolute hx:-mt-20" id="issue-a-token-that-may-name-people"&gt;&lt;/span&gt;
-&lt;a href="#issue-a-token-that-may-name-people" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Eine Nachricht, die jemanden nennt, wird mit &lt;code&gt;403&lt;/code&gt; abgewiesen, wenn ihr Token diese Personen nicht
-nennen darf. Setzen Sie unter &lt;strong&gt;/admin/tokens&lt;/strong&gt; beim Ausstellen des Tokens für den Absender
-&lt;strong&gt;Darf Empfänger nennen&lt;/strong&gt;:&lt;/p&gt;
+&lt;a href="#issue-a-token-that-may-name-people" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Teamster weist eine Nachricht, die jemanden nennt, mit &lt;code&gt;403&lt;/code&gt; ab, wenn ihr Token diese Personen nicht
+nennen darf. Setzen Sie unter &lt;strong&gt;/admin/tokens&lt;/strong&gt; beim Ausstellen des Tokens für den Absender &lt;strong&gt;Darf
+Empfänger nennen&lt;/strong&gt;:&lt;/p&gt;
 &lt;table&gt;
 &lt;thead&gt;
 &lt;tr&gt;
@@ -1654,10 +1657,10 @@ nennen darf. Setzen Sie unter &lt;strong&gt;/admin/tokens&lt;/strong&gt; beim Au
 &lt;/tbody&gt;
 &lt;/table&gt;
 &lt;p&gt;&lt;strong&gt;beliebige&lt;/strong&gt; wird nur angeboten, wenn ein Administrator Ihnen erlaubt hat, beliebige Personen
-anzuschreiben; siehe &lt;a href="../roles/#let-someone-message-people"&gt;Jemanden Personen anschreiben lassen&lt;/a&gt;.
-Ein Absender für ablaufende Passwörter braucht diese Stufe. &lt;strong&gt;nur mich&lt;/strong&gt; passt zu einem Skript,
-das seinen eigenen Autor benachrichtigt. Die Einzelheiten stehen unter
-&lt;a href="../webhook-tokens/#let-a-token-name-people"&gt;Ein Token Personen nennen lassen&lt;/a&gt;.&lt;/p&gt;
+anzuschreiben. Siehe &lt;a href="../roles/#let-someone-message-people"&gt;Jemanden Personen anschreiben lassen&lt;/a&gt;.
+Ein Absender für ablaufende Passwörter braucht diese Stufe. &lt;strong&gt;nur mich&lt;/strong&gt; passt zu einem Skript, das
+seinen eigenen Autor benachrichtigt. Die Einzelheiten stehen unter &lt;a href="../webhook-tokens/#let-a-token-name-people"&gt;Ein Token Personen nennen
+lassen&lt;/a&gt;.&lt;/p&gt;
 &lt;h3 data-hextra-search-id="name-the-people-in-the-message"&gt;Die Personen in der Nachricht nennen&lt;span class="hx:absolute hx:-mt-20" id="name-the-people-in-the-message"&gt;&lt;/span&gt;
 &lt;a href="#name-the-people-in-the-message" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Am &lt;a href="../universal-webhook/"&gt;universellen Webhook&lt;/a&gt; führen Sie sie im Feld &lt;code&gt;recipients&lt;/code&gt; auf oberster
 Ebene auf: UPNs, E-Mail-Adressen oder Entra-Objekt-IDs.&lt;/p&gt;
@@ -1835,8 +1838,8 @@ ausgeschiedene Personen werden mit &lt;code&gt;ineligible&lt;/code&gt; beantwort
 &lt;li&gt;&lt;strong&gt;Eine Adresse, die zwei Personen teilen.&lt;/strong&gt; Eine E-Mail-Adresse oder ein Alias, den mehr als ein
 Benutzer trägt, nennt niemanden eindeutig. Sie wird mit &lt;code&gt;ambiguous-address&lt;/code&gt; beantwortet: Nennen
 Sie die Person stattdessen über UPN oder Objekt-ID.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;nur mich.&lt;/strong&gt; Ein auf seinen Ersteller beschränktes Token darf jede der drei Formen verwenden,
-solange die Adresse auf die eigene Objekt-ID des Erstellers aufgelöst wird.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;nur mich.&lt;/strong&gt; Ein auf seinen Ersteller beschränktes Token darf jede der drei Formen verwenden. Die
+Adresse muss auf die eigene Objekt-ID des Erstellers aufgelöst werden.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h2 data-hextra-search-id="know-what-each-person-sees"&gt;Wissen, was jede Person sieht&lt;span class="hx:absolute hx:-mt-20" id="know-what-each-person-sees"&gt;&lt;/span&gt;
 &lt;a href="#know-what-each-person-sees" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Die Nachricht jeder Person nennt nur sie. So erfährt niemand, wer sie sonst noch erhalten hat:&lt;/p&gt;
@@ -1918,9 +1921,9 @@ data-copied-label="Kopiert!"
 &lt;/div&gt;
 &lt;p&gt;Die Verteilung einer Anfrage muss innerhalb von &lt;code&gt;server.write-timeout&lt;/code&gt; abgeschlossen sein. Erhöhen
 Sie diesen Wert, wenn Sie die Grenzen erhöhen. Jeder Versand wartet außerdem, bis die Taktung des
-Bots ihn an die Reihe lässt, und ein gedrosselter wartet sein &lt;code&gt;Retry-After&lt;/code&gt; ab. Ein Versand, der
-über die Frist hinaus warten müsste, schlägt fehl; der Absender erhält ein &lt;code&gt;502&lt;/code&gt; und wiederholt.
-Siehe &lt;a href="../teams-bot/#pace-the-calls-to-teams"&gt;Aufrufe an Teams takten&lt;/a&gt;.&lt;/p&gt;
+Bots ihn an die Reihe lässt, und ein gedrosselter wartet sein &lt;code&gt;Retry-After&lt;/code&gt; ab. Ein Versand schlägt
+fehl, wenn seine Wartezeit die Frist überschreitet. Der Absender erhält dann ein &lt;code&gt;502&lt;/code&gt; und
+wiederholt. Siehe &lt;a href="../teams-bot/#pace-the-calls-to-teams"&gt;Aufrufe an Teams takten&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;Den Entwurf beschreibt
 &lt;a href="https://github.com/pflege-de-labs/teamster/blob/main/docs/adr/0063-a-message-names-its-recipients.md" target="_blank" rel="noopener"&gt;ADR 0063&lt;/a&gt;.&lt;/p&gt;</description></item><item><title>Eine Nachricht an alle senden</title><link>https://pflege-de-labs.github.io/teamster/dev/de/docs/guides/broadcasts/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://pflege-de-labs.github.io/teamster/dev/de/docs/guides/broadcasts/</guid><description>
 &lt;p&gt;Senden Sie eine Nachricht an alle, die der Bot erreichen kann, jeweils in ihren eigenen Teams-Chat,
@@ -1932,16 +1935,16 @@ Unternehmen.&lt;/p&gt;
 das &lt;code&gt;bot.global-install&lt;/code&gt; pflegt, und&lt;/li&gt;
 &lt;li&gt;jede Person, die ihren Chat verknüpft hat und nicht in diesem Verzeichnis steht,&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;jeweils einmal. Ohne &lt;code&gt;bot.global-install&lt;/code&gt; sind das nur die Personen, die einen Chat verknüpft
-haben. Personen, die den Bot blockiert haben, werden trotzdem angeschrieben; schlägt das fehl,
-zählen sie als nicht erreichbar.&lt;/p&gt;
+&lt;p&gt;jeweils einmal. Ohne &lt;code&gt;bot.global-install&lt;/code&gt; sind das nur die Personen, die einen Chat verknüpft haben.
+Teamster schreibt Personen, die den Bot blockiert haben, trotzdem an. Schlägt das fehl, zählen sie
+als nicht erreichbar.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="send-a-broadcast"&gt;Eine Rundsendung senden&lt;span class="hx:absolute hx:-mt-20" id="send-a-broadcast"&gt;&lt;/span&gt;
 &lt;a href="#send-a-broadcast" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class="hextra-steps hx:ml-4 hx:mb-12 hx:ltr:border-l hx:rtl:border-r hx:border-gray-200 hx:ltr:pl-6 hx:rtl:pr-6 hx:dark:border-neutral-800 [counter-reset:step]"&gt;
 &lt;h3 data-hextra-search-id="get-the-level-everyone"&gt;Die Stufe für Rundsendungen erhalten&lt;span class="hx:absolute hx:-mt-20" id="get-the-level-everyone"&gt;&lt;/span&gt;
-&lt;a href="#get-the-level-everyone" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Eine Rundsendung erfordert die Nachrichtenstufe &lt;strong&gt;beliebige, und Rundsendung an alle&lt;/strong&gt;
-(&lt;code&gt;everyone&lt;/code&gt;), die das Nennen beliebiger Personen einschließt. Administratoren haben sie. Ein
-Administrator erteilt sie anderen auf &lt;strong&gt;/admin/access&lt;/strong&gt; unter &lt;strong&gt;Wer Personen anschreiben darf&lt;/strong&gt;;
-siehe &lt;a href="../roles/#let-someone-message-people"&gt;Jemanden Personen anschreiben lassen&lt;/a&gt;.&lt;/p&gt;
+&lt;a href="#get-the-level-everyone" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Eine Rundsendung erfordert die Nachrichtenstufe &lt;strong&gt;beliebige, und Rundsendung an alle&lt;/strong&gt; (&lt;code&gt;everyone&lt;/code&gt;),
+die das Nennen beliebiger Personen einschließt. Administratoren haben sie. Ein Administrator erteilt
+sie anderen auf &lt;strong&gt;/admin/access&lt;/strong&gt; unter &lt;strong&gt;Wer Personen anschreiben darf&lt;/strong&gt;. Siehe &lt;a href="../roles/#let-someone-message-people"&gt;Jemanden Personen
+anschreiben lassen&lt;/a&gt;.&lt;/p&gt;
 &lt;h3 data-hextra-search-id="issue-a-token-that-may-broadcast"&gt;Ein Token ausstellen, das Rundsendungen senden darf&lt;span class="hx:absolute hx:-mt-20" id="issue-a-token-that-may-broadcast"&gt;&lt;/span&gt;
 &lt;a href="#issue-a-token-that-may-broadcast" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Stellen Sie unter &lt;strong&gt;/admin/tokens&lt;/strong&gt; ein Token für den universellen Webhook aus und setzen Sie
 &lt;strong&gt;Darf Empfänger nennen&lt;/strong&gt; auf &lt;strong&gt;beliebige, und Rundsendung&lt;/strong&gt;. In der API ist das
@@ -1963,11 +1966,11 @@ data-copied-label="Kopiert!"
 &lt;p&gt;Wie jedes Token sendet es Rundsendungen nur, solange sein Ersteller die Stufe noch hat. Siehe
 &lt;a href="../webhook-tokens/#let-a-token-name-people"&gt;Ein Token Personen nennen lassen&lt;/a&gt;.&lt;/p&gt;
 &lt;h3 data-hextra-search-id="create-a-route-that-addresses-people"&gt;Eine Route anlegen, die Personen adressiert&lt;span class="hx:absolute hx:-mt-20" id="create-a-route-that-addresses-people"&gt;&lt;/span&gt;
-&lt;a href="#create-a-route-that-addresses-people" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Legen Sie eine Route an, die die Nachricht selektiert, etwa mit &lt;code&gt;{&amp;quot;kind&amp;quot;: &amp;quot;office-notice&amp;quot;}&lt;/code&gt;, oder
-bearbeiten Sie eine solche, und setzen Sie &lt;strong&gt;Liefert an&lt;/strong&gt; auf
-&lt;strong&gt;Jede in der Nachricht genannte Person&lt;/strong&gt;. Jede Person erhält ihre eigene, für sie gerenderte Kopie;
-die Vorlage kann also &lt;code&gt;.Recipient&lt;/code&gt; verwenden. Für eine Person im Verzeichnis enthält es ihr ganzes
-Entra-Profil, für jemanden, der nur einen Chat verknüpft hat, nur &lt;code&gt;ID&lt;/code&gt; und &lt;code&gt;DisplayName&lt;/code&gt;. Siehe
+&lt;a href="#create-a-route-that-addresses-people" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Legen Sie eine Route an, die die Nachricht selektiert, etwa mit &lt;code&gt;{&amp;quot;kind&amp;quot;: &amp;quot;office-notice&amp;quot;}&lt;/code&gt;. Oder
+bearbeiten Sie eine solche Route. Setzen Sie &lt;strong&gt;Liefert an&lt;/strong&gt; auf &lt;strong&gt;Jede in der Nachricht genannte
+Person&lt;/strong&gt;. Jede Person erhält ihre eigene, für sie gerenderte Kopie. Die Vorlage kann also
+&lt;code&gt;.Recipient&lt;/code&gt; verwenden. Für eine Person im Verzeichnis enthält es ihr ganzes Entra-Profil, für
+jemanden, der nur einen Chat verknüpft hat, nur &lt;code&gt;ID&lt;/code&gt; und &lt;code&gt;DisplayName&lt;/code&gt;. Siehe
 &lt;a href="../../reference/template-data/#recipient"&gt;Vorlagendaten&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;Eine Rundsendung wird geroutet wie jede Nachricht. Kanäle und verknüpfte Chats, die sie trifft,
 erhalten sie noch während der Anfrage. Nur die Routen, die an
@@ -2050,11 +2053,10 @@ Rundsendungen werden 30 Tage aufbewahrt.&lt;/p&gt;
 &lt;a href="#know-what-to-expect" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
 &lt;li&gt;Jedes Replikat mit Bot sucht nach wartenden Rundsendungen und sendet jeweils eine, 25 Personen
 pro Schritt, &lt;code&gt;webhook.fanout-concurrency&lt;/code&gt; gleichzeitig.&lt;/li&gt;
-&lt;li&gt;Fällt ein Replikat aus, übernimmt ein anderes die Rundsendung innerhalb von etwa zwei Minuten,
-ab dem letzten Schritt, den es festgehalten hat. Bis zu 25 Personen erhalten sie dann womöglich
-zweimal.&lt;/li&gt;
-&lt;li&gt;Jeder Versand wird zusammen mit den übrigen Aufrufen des Bots getaktet, eine große Rundsendung
-braucht also ihre Zeit; siehe &lt;a href="../teams-bot/#pace-the-calls-to-teams"&gt;Aufrufe an Teams takten&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;Fällt ein Replikat aus, übernimmt ein anderes die Rundsendung innerhalb von etwa zwei Minuten, ab
+dem letzten Schritt, den es festgehalten hat. Bis zu 25 Personen können sie dann zweimal erhalten.&lt;/li&gt;
+&lt;li&gt;Jeder Versand wird zusammen mit den übrigen Aufrufen des Bots getaktet. Eine große Rundsendung
+braucht also ihre Zeit. Siehe &lt;a href="../teams-bot/#pace-the-calls-to-teams"&gt;Aufrufe an Teams takten&lt;/a&gt;.&lt;/li&gt;
 &lt;li&gt;Einen Versand, den Teams drosselt (&lt;code&gt;429&lt;/code&gt;) oder für den es nicht verfügbar ist (&lt;code&gt;503&lt;/code&gt;), wiederholt
 Teamster nach seinem &lt;code&gt;Retry-After&lt;/code&gt;. Jeder andere fehlgeschlagene Versand wird gezählt, nicht
 wiederholt. Ebenso einer, der eine Minute nach Beginn seines Schritts von 25 noch wartet.&lt;/li&gt;
@@ -2087,7 +2089,7 @@ kann es daher nicht erneut anzeigen. Legen Sie es im Secret-Speicher des Absende
 &lt;a href="#configure-the-sender" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Siehe &lt;a href="../alertmanager/"&gt;Alarme aus Alertmanager senden&lt;/a&gt; oder
 &lt;a href="../universal-webhook/"&gt;Ereignisse über den universellen Webhook senden&lt;/a&gt;.&lt;/p&gt;
 &lt;/div&gt;
-&lt;p&gt;MCP-Token für KI-Assistenten sind eine eigene Art, die Sie auf derselben Seite erstellen; siehe
+&lt;p&gt;MCP-Token für KI-Assistenten sind eine eigene Art, die Sie auf derselben Seite erstellen. Siehe
 &lt;a href="../mcp/"&gt;Einen KI-Assistenten über MCP anbinden&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;Sie sehen und widerrufen die Tokens, die Sie erstellt haben. Webhook-Administratoren und
 Administratoren sehen und widerrufen die aller Personen. Die Seite zeigt auf die Stunde genau, wann
@@ -2117,20 +2119,21 @@ data-copied-label="Kopiert!"
 &lt;/div&gt;
 &lt;p&gt;&lt;code&gt;scope&lt;/code&gt; nimmt &lt;code&gt;alertmanager&lt;/code&gt;, &lt;code&gt;universal&lt;/code&gt; oder beides.&lt;/p&gt;
 &lt;h3 data-hextra-search-id="a-token-answers-to-its-creator"&gt;Ein Token hängt an seinem Ersteller&lt;span class="hx:absolute hx:-mt-20" id="a-token-answers-to-its-creator"&gt;&lt;/span&gt;
-&lt;a href="#a-token-answers-to-its-creator" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Jede Verwendung prüft zweierlei: Der Bereich des Tokens muss den Webhook nennen, und sein Ersteller
-muss ihn mit den Rollen und Gruppen seiner letzten Anmeldung noch verwenden dürfen. Wird der
-Ersteller deaktiviert, aus einer Gruppe entfernt oder verliert er seine Webhook-Stufe, sind seine
-Tokens ab der nächsten Anfrage widerrufen. Stellen Sie Tokens als jemand aus, dessen Zugriff länger
-besteht als der Absender, sonst hört der Absender auf zu funktionieren, wenn diese Person geht.
-Siehe &lt;a href="../../concepts/ownership/"&gt;Eigentum und Teilen&lt;/a&gt; und
-&lt;a href="https://github.com/pflege-de-labs/teamster/blob/main/docs/adr/0077-scoped-tokens-answer-to-their-creator.md" target="_blank" rel="noopener"&gt;ADR 0077&lt;/a&gt;.&lt;/p&gt;
+&lt;a href="#a-token-answers-to-its-creator" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Jede Verwendung prüft zweierlei. Der Bereich des Tokens muss den Webhook nennen. Sein Ersteller muss
+ihn mit den Rollen und Gruppen seiner letzten Anmeldung noch verwenden dürfen. Wird der Ersteller
+deaktiviert, aus einer Gruppe entfernt oder verliert er seine Webhook-Stufe, sind seine Tokens ab
+der nächsten Anfrage widerrufen. Stellen Sie Tokens als jemand aus, dessen Zugriff länger besteht
+als der Absender, sonst hört der Absender auf zu funktionieren, wenn diese Person geht. Siehe
+&lt;a href="../../concepts/ownership/"&gt;Eigentum und Teilen&lt;/a&gt; und &lt;a href="https://github.com/pflege-de-labs/teamster/blob/main/docs/adr/0077-scoped-tokens-answer-to-their-creator.md" target="_blank" rel="noopener"&gt;ADR
+0077&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;Tokens, die vor Release 0.11.0 ausgestellt wurden, haben keinen Bereich: Sie erreichen beide
 Webhooks, gleich wer sie erstellt hat. Stellen Sie neue aus, um sie zu binden.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="let-a-token-name-people"&gt;Ein Token Personen nennen lassen&lt;span class="hx:absolute hx:-mt-20" id="let-a-token-name-people"&gt;&lt;/span&gt;
-&lt;a href="#let-a-token-name-people" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Eine Nachricht, die Personen nennt, in &lt;code&gt;recipients&lt;/code&gt; am universellen Webhook oder im Label
-&lt;code&gt;teamster_recipient&lt;/code&gt; an einem der beiden Webhooks, braucht ein Token, das sie nennen darf. Siehe
-&lt;a href="../direct-messages/"&gt;Nachrichten an einzelne Personen senden&lt;/a&gt;. Wählen Sie die Nachrichtenstufe
-des Tokens beim Ausstellen unter &lt;strong&gt;Darf Empfänger nennen&lt;/strong&gt;, oder als &lt;code&gt;messages&lt;/code&gt; in der API:&lt;/p&gt;
+&lt;a href="#let-a-token-name-people" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Eine Nachricht, die Personen nennt, braucht ein Token, das sie nennen darf. Eine Nachricht nennt
+Personen in &lt;code&gt;recipients&lt;/code&gt; am universellen Webhook oder im Label &lt;code&gt;teamster_recipient&lt;/code&gt; an einem der
+beiden Webhooks. Siehe &lt;a href="../direct-messages/"&gt;Nachrichten an einzelne Personen senden&lt;/a&gt;. Wählen Sie
+die Nachrichtenstufe des Tokens beim Ausstellen unter &lt;strong&gt;Darf Empfänger nennen&lt;/strong&gt;, oder als &lt;code&gt;messages&lt;/code&gt;
+in der API:&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;curl -u &amp;lt;admin-user&amp;gt;:&amp;lt;admin-password&amp;gt; -X POST http://localhost:8080/api/tokens &lt;span class="se"&gt;\
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; -d &lt;span class="s1"&gt;&amp;#39;{&amp;#34;name&amp;#34;: &amp;#34;password-expiry&amp;#34;, &amp;#34;scope&amp;#34;: [&amp;#34;universal&amp;#34;], &amp;#34;messages&amp;#34;: &amp;#34;anyone&amp;#34;}&amp;#39;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0"&gt;
@@ -2186,8 +2189,8 @@ Ihren Chat.&lt;/li&gt;
 haben und erteilen; siehe
 &lt;a href="../roles/#let-someone-message-people"&gt;Jemanden Personen anschreiben lassen&lt;/a&gt;.
 &lt;strong&gt;beliebige, und Rundsendung&lt;/strong&gt; erfordert die Stufe &lt;strong&gt;beliebige, und Rundsendung an alle&lt;/strong&gt;.&lt;/li&gt;
-&lt;li&gt;Die Stufe eines Tokens ist nie höher als die seines Erstellers. Wer mehr verlangt, wird
-abgewiesen, von der API mit &lt;code&gt;403&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Die Stufe eines Tokens ist nie höher als die seines Erstellers. Die API weist eine Anfrage für
+mehr mit &lt;code&gt;403&lt;/code&gt; ab.&lt;/li&gt;
 &lt;li&gt;Jede Verwendung prüft die Stufe des Erstellers, wie sie gerade ist. Ein &lt;strong&gt;beliebige&lt;/strong&gt;-Token,
 dessen Ersteller diese Berechtigung verloren hat, nennt von da an nur noch seinen Ersteller.&lt;/li&gt;
 &lt;li&gt;Tokens von vor Release 0.11.0 und &lt;code&gt;webhook.token&lt;/code&gt; sind an keinen Ersteller gebunden, dessen
@@ -2195,10 +2198,10 @@ Stufe sich prüfen ließe, und können daher niemanden nennen. Stellen Sie für 
 ein Token mit Nachrichtenstufe aus.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;Das &lt;code&gt;403&lt;/code&gt; kommt, bevor irgendetwas zugestellt wird. Ein abgewiesener Alertmanager-Stapel stellt
-keinen seiner Alarme zu, auch nicht die, die niemanden nennen. Eine Nachricht, die Personen nennt,
-wird auch dann geprüft, wenn die Route, die sie trifft, an einen Kanal zustellt. Den Entwurf
-beschreibt
-&lt;a href="https://github.com/pflege-de-labs/teamster/blob/main/docs/adr/0082-naming-people-takes-permission.md" target="_blank" rel="noopener"&gt;ADR 0082&lt;/a&gt;.&lt;/p&gt;
+keinen seiner Alarme zu, auch nicht die, die niemanden nennen. Teamster prüft eine Nachricht, die
+Personen nennt, auch dann, wenn die Route, die sie trifft, an einen Kanal zustellt. Den Entwurf
+beschreibt &lt;a href="https://github.com/pflege-de-labs/teamster/blob/main/docs/adr/0082-naming-people-takes-permission.md" target="_blank" rel="noopener"&gt;ADR
+0082&lt;/a&gt;.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="use-a-deployment-wide-token"&gt;Ein Token für die gesamte Installation verwenden&lt;span class="hx:absolute hx:-mt-20" id="use-a-deployment-wide-token"&gt;&lt;/span&gt;
 &lt;a href="#use-a-deployment-wide-token" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;code&gt;webhook.token&lt;/code&gt; ist ein einzelnes Token aus der Konfiguration, das zusätzlich zu den ausgestellten
 akzeptiert wird. Verwenden Sie es, wenn ein Absender deklarativ eingerichtet werden muss, bevor sich
@@ -2245,35 +2248,37 @@ ignoriert. Entfernen Sie den Schlüssel aus der Datei.&lt;/li&gt;
 &lt;li&gt;Es gibt überhaupt ein Token. Ist &lt;code&gt;webhook.token&lt;/code&gt; nicht gesetzt und keines ausgestellt, wird
 jeder Absender abgewiesen, und Teamster protokolliert das beim Start.&lt;/li&gt;
 &lt;/ol&gt;
-&lt;p&gt;&lt;strong&gt;&lt;code&gt;403&lt;/code&gt; mit einem JSON-Body&lt;/strong&gt; &lt;code&gt;{&amp;quot;error&amp;quot;: &amp;quot;the token's scope, or its creator, does not allow this webhook&amp;quot;}&lt;/code&gt; bedeutet, dass ein Token mit Bereich für einen Webhook verwendet wurde, den sein Bereich
-nicht nennt, oder dass sein Ersteller ihn nicht mehr verwenden darf. Die Logzeile &lt;code&gt;webhook refused&lt;/code&gt;
-nennt das Token und seinen Ersteller. Die Abweisung wird mit dem Zustand &lt;code&gt;forbidden&lt;/code&gt; gezählt.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;&lt;code&gt;403&lt;/code&gt; mit einem JSON-Body&lt;/strong&gt;
+&lt;code&gt;{&amp;quot;error&amp;quot;: &amp;quot;the token's scope, or its creator, does not allow this webhook&amp;quot;}&lt;/code&gt; bedeutet, dass jemand
+ein Token mit Bereich für einen Webhook verwendet hat, den sein Bereich nicht nennt, oder dass sein
+Ersteller ihn nicht mehr verwenden darf. Die Logzeile &lt;code&gt;webhook refused&lt;/code&gt; nennt das Token und seinen
+Ersteller. Die Abweisung wird mit dem Zustand &lt;code&gt;forbidden&lt;/code&gt; gezählt.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;&lt;code&gt;403&lt;/code&gt;&lt;/strong&gt; mit &lt;code&gt;{&amp;quot;error&amp;quot;: &amp;quot;this token may not name recipients: …&amp;quot;}&lt;/code&gt; bedeutet, dass die Nachricht
-Personen nennt und ihr Token das nicht darf: Es hat keine Nachrichtenstufe, es ist &lt;code&gt;webhook.token&lt;/code&gt;
+Personen nennt und ihr Token das nicht darf. Es hat keine Nachrichtenstufe, es ist &lt;code&gt;webhook.token&lt;/code&gt;
 oder stammt von vor 0.11.0, oder sein Ersteller darf keine Personen mehr anschreiben.
-&lt;code&gt;{&amp;quot;error&amp;quot;: &amp;quot;this token may only name its creator as a recipient&amp;quot;}&lt;/code&gt; bedeutet, dass ein
-&lt;strong&gt;nur mich&lt;/strong&gt;-Token jemand anderen genannt hat oder Teamster die Objekt-ID seines Erstellers noch
-nicht kennt. &lt;code&gt;{&amp;quot;error&amp;quot;: &amp;quot;this token may not broadcast: it needs the message level everyone&amp;quot;}&lt;/code&gt;
-bedeutet eine Rundsendung von einem Token unterhalb von &lt;strong&gt;beliebige, und Rundsendung&lt;/strong&gt; oder von
-einem, dessen Ersteller die Stufe &lt;strong&gt;beliebige, und Rundsendung an alle&lt;/strong&gt; nicht mehr hat. Alle
-werden wie die Abweisung wegen des Bereichs protokolliert und gezählt. Siehe
-&lt;a href="#let-a-token-name-people"&gt;Ein Token Personen nennen lassen&lt;/a&gt;.&lt;/p&gt;
+&lt;code&gt;{&amp;quot;error&amp;quot;: &amp;quot;this token may only name its creator as a recipient&amp;quot;}&lt;/code&gt; bedeutet, dass ein &lt;strong&gt;nur
+mich&lt;/strong&gt;-Token jemand anderen genannt hat oder Teamster die Objekt-ID seines Erstellers noch nicht
+kennt. &lt;code&gt;{&amp;quot;error&amp;quot;: &amp;quot;this token may not broadcast: it needs the message level everyone&amp;quot;}&lt;/code&gt; bedeutet
+eine Rundsendung von einem Token unterhalb von &lt;strong&gt;beliebige, und Rundsendung&lt;/strong&gt;. Das gilt auch für ein
+Token, dessen Ersteller die Stufe &lt;strong&gt;beliebige, und Rundsendung an alle&lt;/strong&gt; nicht mehr hat. Alle werden
+wie die Abweisung wegen des Bereichs protokolliert und gezählt. Siehe &lt;a href="#let-a-token-name-people"&gt;Ein Token Personen nennen
+lassen&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;&lt;code&gt;403 RBAC: access denied&lt;/code&gt;&lt;/strong&gt; ist nicht die Antwort von Teamster. Das ist der Wortlaut von Envoy:
 Ein Service Mesh, etwa eine Istio-&lt;code&gt;AuthorizationPolicy&lt;/code&gt;, oder ein Gateway hat die Anfrage
 abgewiesen, bevor sie den Pod erreicht hat. Erlauben Sie dort dem Workload des Absenders den
 Zugriff auf den Pfad des Webhooks.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;&lt;code&gt;503&lt;/code&gt;&lt;/strong&gt; bedeutet, dass Teamster das Token nicht prüfen konnte, weil die Datenbank nicht
-geantwortet hat. Der Absender sollte es erneut versuchen, wie bei jeder &lt;code&gt;5xx&lt;/code&gt;-Antwort.&lt;/p&gt;
+geantwortet hat. Der Absender versucht es erneut, wie bei jeder &lt;code&gt;5xx&lt;/code&gt;-Antwort.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="what-the-tokens-protect"&gt;Was die Tokens schützen&lt;span class="hx:absolute hx:-mt-20" id="what-the-tokens-protect"&gt;&lt;/span&gt;
 &lt;a href="#what-the-tokens-protect" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Die Webhook-Endpunkte sind allein durch ihre Tokens geschützt. Wer eines besitzt, kann mehr als
 einen falschen Alarm absetzen.&lt;/p&gt;
-&lt;p&gt;Labels und Annotations werden in Vorlagen eingesetzt, und das Ergebnis landet in einem Kanal oder
-im Chat einer Person. Die Bereinigung entfernt Skripte, Bilder und jedes Attribut außer dem &lt;code&gt;href&lt;/code&gt;
+&lt;p&gt;Labels und Annotations werden in Vorlagen eingesetzt, und das Ergebnis landet in einem Kanal oder im
+Chat einer Person. Die Bereinigung entfernt Skripte, Bilder und jedes Attribut außer dem &lt;code&gt;href&lt;/code&gt;
 eines Links, und sie behält ein &lt;code&gt;href&lt;/code&gt; nur für &lt;code&gt;http&lt;/code&gt;, &lt;code&gt;https&lt;/code&gt; und &lt;code&gt;mailto&lt;/code&gt;. Links selbst entfernt
 sie nicht. Eine Annotation wie &lt;code&gt;[Open the runbook](https://evil.example/login)&lt;/code&gt; wird zu einem Link,
-dessen Text das eine sagt und dessen Ziel ein anderes ist, zugestellt von einem Dienst, dem Ihre
-Leute vertrauen, um drei Uhr morgens. Links bleiben erhalten, weil Vorlagen auf Runbooks und
-Dashboards verlinken. Die Kontrolle ist deshalb das Token:&lt;/p&gt;
+dessen Text das eine sagt und dessen Ziel ein anderes ist. Ein Dienst, dem Ihre Leute vertrauen,
+stellt ihn um drei Uhr morgens zu. Links bleiben erhalten, weil Vorlagen auf Runbooks und Dashboards
+verlinken. Die Kontrolle ist deshalb das Token:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;
 &lt;p&gt;&lt;strong&gt;Behandeln Sie ein Token wie ein Passwort.&lt;/strong&gt; Widerrufen Sie ausgestellte Tokens unter
@@ -2323,19 +2328,19 @@ Berechtigungsnachweis, wie zuvor auch.&lt;/p&gt;
 &lt;a href="#create-the-destination" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Der Kanal, in den der Absender postet, muss in Teamster als Ziel existieren. Legen Sie ihn unter
 &lt;strong&gt;Konfiguration → Ziele&lt;/strong&gt; mit &lt;strong&gt;Neues Ziel&lt;/strong&gt; an, falls nicht.&lt;/p&gt;
 &lt;h3 data-hextra-search-id="create-the-endpoint"&gt;Den Endpunkt anlegen&lt;span class="hx:absolute hx:-mt-20" id="create-the-endpoint"&gt;&lt;/span&gt;
-&lt;a href="#create-the-endpoint" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Klicken Sie unter &lt;strong&gt;Konfiguration → Webhooks&lt;/strong&gt; auf &lt;strong&gt;Neuer Webhook&lt;/strong&gt;, wählen Sie das Ziel und geben
-Sie der URL zwei lesbare Segmente für das Team und den Kanal. Segmente bestehen aus
-Kleinbuchstaben, Ziffern und Bindestrichen, sind bis zu 64 Zeichen lang und beginnen und enden mit
-einem Buchstaben oder einer Ziffer.&lt;/p&gt;
+&lt;a href="#create-the-endpoint" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Klicken Sie unter &lt;strong&gt;Konfiguration → Webhooks&lt;/strong&gt; auf &lt;strong&gt;Neuer Webhook&lt;/strong&gt;. Wählen Sie das Ziel. Geben Sie
+der URL zwei lesbare Segmente für das Team und den Kanal. Segmente bestehen aus Kleinbuchstaben,
+Ziffern und Bindestrichen, sind bis zu 64 Zeichen lang und beginnen und enden mit einem Buchstaben
+oder einer Ziffer.&lt;/p&gt;
 &lt;p&gt;Nach dem Speichern öffnet sich die Seite des Webhooks, mit der vollständigen URL samt Token in einem
 Banner. Sie wird nur einmal angezeigt. Teamster speichert vom Token nur einen Digest und kann es
-nicht erneut anzeigen; kopieren Sie es also jetzt. Beim Neuladen zeigt die Seite den Webhook ohne
+nicht erneut anzeigen. Kopieren Sie es also jetzt. Beim Neuladen zeigt die Seite den Webhook ohne
 Token und legt keinen zweiten an.&lt;/p&gt;
 &lt;p&gt;Die URL beginnt mit &lt;code&gt;server.webhook-url&lt;/code&gt;, wenn es gesetzt ist, sonst mit Schema und Host, unter
 denen Sie die Verwaltungsoberfläche aufrufen. Liegt die Verwaltungsoberfläche auf einem eigenen
-Hostnamen, setzen Sie &lt;code&gt;server.webhook-url&lt;/code&gt; auf die Adresse, die Absender erreichen; sonst nennt die
+Hostnamen, setzen Sie &lt;code&gt;server.webhook-url&lt;/code&gt; auf die Adresse, die Absender erreichen. Sonst nennt die
 URL einen Host, den sie nicht erreichen. Eine bereits ausgegebene URL mit falschem Host korrigieren
-Sie im Absender; das Token bleibt gleich.&lt;/p&gt;
+Sie im Absender. Das Token bleibt gleich.&lt;/p&gt;
 &lt;h3 data-hextra-search-id="point-the-sender-at-it"&gt;Den Absender darauf ausrichten&lt;span class="hx:absolute hx:-mt-20" id="point-the-sender-at-it"&gt;&lt;/span&gt;
 &lt;a href="#point-the-sender-at-it" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Ersetzen Sie in der Konfiguration des Absenders die alte Workflows-URL durch die neue, zum Beispiel
 &lt;code&gt;https://teamster.example/teamsv2/platform/alerts/&amp;lt;token&amp;gt;&lt;/code&gt;. Halten Sie sie so geheim wie die alte.&lt;/p&gt;
@@ -2362,15 +2367,15 @@ Token&lt;/strong&gt;. Das ersetzt das Token, und die alte URL funktioniert sofor
 neue URL einmal an, wie beim Anlegen.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="change-share-or-delete-an-endpoint"&gt;Einen Endpunkt ändern, freigeben oder löschen&lt;span class="hx:absolute hx:-mt-20" id="change-share-or-delete-an-endpoint"&gt;&lt;/span&gt;
 &lt;a href="#change-share-or-delete-an-endpoint" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Öffnen Sie den Endpunkt in der Liste unter &lt;strong&gt;Konfiguration → Webhooks&lt;/strong&gt;. Seine Seite zeigt den
-URL-Pfad ohne Token, das Ziel und die Vorlage, jeweils mit Link auf ihre Seite, und einen Link auf
-die Route, die Teamster für ihn führt.&lt;/p&gt;
+URL-Pfad ohne Token, das Ziel und die Vorlage, jeweils mit Link auf ihre Seite. Sie verlinkt auch
+auf die Route, die Teamster für ihn führt.&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;Bearbeiten&lt;/strong&gt; verwandelt die Seite an Ort und Stelle in das Formular. Ändern Sie die Segmente,
-ändert sich der URL-Pfad; das Token bleibt. Schlägt das Speichern fehl, behält das Formular Ihre
+ändert sich der URL-Pfad. Das Token bleibt. Schlägt das Speichern fehl, behält das Formular Ihre
 Eingaben.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Löschen&lt;/strong&gt; entfernt den Endpunkt.&lt;/li&gt;
-&lt;li&gt;Die Seite zeigt auch, mit wem der Endpunkt geteilt ist, und lässt Sie das ändern; siehe
-&lt;a href="../../concepts/ownership/"&gt;Rollen und Eigentum&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;Die Seite zeigt auch, mit wem der Endpunkt geteilt ist, und lässt Sie das ändern. Siehe &lt;a href="../../concepts/ownership/"&gt;Rollen
+und Eigentum&lt;/a&gt;.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h2 data-hextra-search-id="what-the-sender-may-post"&gt;Was der Absender posten darf&lt;span class="hx:absolute hx:-mt-20" id="what-the-sender-may-post"&gt;&lt;/span&gt;
 &lt;a href="#what-the-sender-may-post" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Teamster erkennt die Form am Body:&lt;/p&gt;
@@ -2438,7 +2443,7 @@ verloren:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;Andere Aktionen als &lt;code&gt;OpenUri&lt;/code&gt; (&lt;code&gt;HttpPOST&lt;/code&gt;, &lt;code&gt;ActionCard&lt;/code&gt;, &lt;code&gt;InvokeAddInCommand&lt;/code&gt;) entfallen. Jede
 davon setzt voraus, dass der Connector den Absender zurückruft.&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;themeColor&lt;/code&gt; wird nach Farbton zu einem der Container-Stile von Adaptive Cards: Rot wird
+&lt;li&gt;&lt;code&gt;themeColor&lt;/code&gt; wird nach Farbton zu einem der Container-Stile von Adaptive Cards. Rot wird
 &lt;code&gt;attention&lt;/code&gt;, Orange und Gelb &lt;code&gt;warning&lt;/code&gt;, Grün &lt;code&gt;good&lt;/code&gt;, Blau und Lila &lt;code&gt;accent&lt;/code&gt;, Grau zu keinem Stil.&lt;/li&gt;
 &lt;/ul&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;p&gt;Die Beispiele
@@ -2451,7 +2456,7 @@ liegen im Repository.&lt;/p&gt;
 &lt;a href="#shape-the-message-with-a-template" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Standardmäßig werden die Nutzdaten so gepostet, wie sie ankommen, gefolgt von einer kleinen Karte,
 die darauf hinweist, dass keine Vorlage festgelegt ist. Um die Nachricht zu gestalten, wählen Sie
 beim Anlegen oder Bearbeiten des Endpunkts eine &lt;strong&gt;Vorlage&lt;/strong&gt;. Angeboten werden nur Vorlagen, die
-Nutzdaten des Teams-V2-Webhooks verarbeiten; siehe &lt;a href="../templates/"&gt;Vorlagen schreiben&lt;/a&gt;.&lt;/p&gt;
+Nutzdaten des Teams-V2-Webhooks verarbeiten. Siehe &lt;a href="../templates/"&gt;Vorlagen schreiben&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;In einer solchen Vorlage gilt:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;code&gt;.Event.Title&lt;/code&gt;, &lt;code&gt;.Event.Text&lt;/code&gt; und &lt;code&gt;.Event.Card&lt;/code&gt; enthalten die geparste Nachricht. &lt;code&gt;.Event.Text&lt;/code&gt;
@@ -2490,13 +2495,13 @@ zerlegen und denselben Inhalt anders anordnen. Zwei vorgefertigte Vorlagen tun d
 Vorlage beginnen&lt;/strong&gt; eine der beiden. Prüfen Sie sie in der Vorschau mit dem Beispiel &lt;strong&gt;Karte des
 Teams-V2-Webhooks mit langen Fakten&lt;/strong&gt;.&lt;/p&gt;
 &lt;h3 data-hextra-search-id="die-vorlage-verwenden"&gt;Die Vorlage verwenden&lt;span class="hx:absolute hx:-mt-20" id="die-vorlage-verwenden"&gt;&lt;/span&gt;
-&lt;a href="#die-vorlage-verwenden" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Wählen Sie die Vorlage im Formular des Endpunkts. Um alle Endpunkte ohne eigene Vorlage zu
-korrigieren, wählen Sie sie stattdessen unter &lt;strong&gt;Standardvorlage je Webhook&lt;/strong&gt; als Vorlage für Teams
-V2; siehe &lt;a href="../templates/#set-the-default-template-per-webhook"&gt;Vorlagen schreiben&lt;/a&gt;.&lt;/p&gt;
+&lt;a href="#die-vorlage-verwenden" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Wählen Sie die Vorlage im Formular des Endpunkts. Oder wählen Sie sie unter &lt;strong&gt;Standardvorlage je
+Webhook&lt;/strong&gt; als Vorlage für Teams V2. Das korrigiert alle Endpunkte ohne eigene Vorlage. Siehe
+&lt;a href="../templates/#set-the-default-template-per-webhook"&gt;Vorlagen schreiben&lt;/a&gt;.&lt;/p&gt;
 &lt;/div&gt;
 &lt;p&gt;Die vorgefertigten Vorlagen werden nicht von selbst gespeichert: Der Teams-V2-Standard einer neuen
 Installation reicht die Karte weiterhin unverändert durch. Nur Texte, Fakten und
-&lt;code&gt;Action.OpenUrl&lt;/code&gt;-Links der Karte bleiben erhalten; siehe
+&lt;code&gt;Action.OpenUrl&lt;/code&gt;-Links der Karte bleiben erhalten. Siehe
 &lt;a href="../../reference/template-data/#cardparts"&gt;&lt;code&gt;cardParts&lt;/code&gt;&lt;/a&gt;.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="send-the-messages-to-more-channels"&gt;Die Nachrichten an weitere Kanäle senden&lt;span class="hx:absolute hx:-mt-20" id="send-the-messages-to-more-channels"&gt;&lt;/span&gt;
 &lt;a href="#send-the-messages-to-more-channels" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Jeder Endpunkt hat eine Route, die seine Nachrichten an das eigene Ziel des Endpunkts sendet.
@@ -2513,10 +2518,10 @@ darauf.&lt;/p&gt;
 &lt;a href="#add-a-route" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Legen Sie eine Route mit einem Selektor aus den drei Labels an, oder mit &lt;code&gt;teamster_source=teamsv2&lt;/code&gt;
 und einem der beiden anderen, um mehrere Endpunkte zu erfassen. Wählen Sie Ziel und Vorlage. Beide
 Routen stellen die Nachricht nun zu.&lt;/p&gt;
-&lt;p&gt;Für eine zusätzliche Bedingung machen Sie die Route zur untergeordneten Route der Endpunkt-Route
-und nehmen ein eigenes Label in den Selektor auf, oder lassen den Selektor leer, um alles zu
-erhalten, was die Endpunkt-Route erhält. Eine untergeordnete Route gilt zusätzlich zur
-übergeordneten; sie kann nicht verdrängend sein.&lt;/p&gt;
+&lt;p&gt;Für eine zusätzliche Bedingung machen Sie die Route zur untergeordneten Route der Endpunkt-Route und
+nehmen ein eigenes Label in den Selektor auf. Um alles zu erhalten, was die Endpunkt-Route erhält,
+lassen Sie den Selektor leer. Eine untergeordnete Route gilt zusätzlich zur übergeordneten. Sie kann
+nicht verdrängend sein.&lt;/p&gt;
 &lt;/div&gt;
 &lt;div class="hx:overflow-x-auto hx:mt-6 hx:flex hx:rounded-lg hx:border hx:py-2 hx:ltr:pr-4 hx:rtl:pl-4 hx:contrast-more:border-current hx:contrast-more:dark:border-current hx:border-blue-200 hx:bg-blue-100 hx:text-blue-900 hx:dark:border-blue-200/30 hx:dark:bg-blue-900/30 hx:dark:text-blue-200"&gt;
 &lt;div class="hx:ltr:pl-3 hx:ltr:pr-2 hx:rtl:pr-3 hx:rtl:pl-2"&gt;&lt;svg height=1.2em class="hx:inline-block hx:align-middle" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/&gt;&lt;/svg&gt;&lt;/div&gt;
@@ -2524,11 +2529,11 @@ erhalten, was die Endpunkt-Route erhält. Eine untergeordnete Route gilt zusätz
 &lt;div class="hx:mt-6 hx:leading-7 hx:first:mt-0"&gt;Eine untergeordnete Route der Endpunkt-Route stellt immer zusätzlich zu ihr zu, sodass der eigene
 Kanal des Endpunkts seine Nachrichten weiterhin erhält. Bei der Route ist das Häkchen
 &lt;strong&gt;Untergeordnete Routen stellen zusätzlich zu dieser Route zu, nie an ihrer Stelle&lt;/strong&gt; gesetzt und
-gesperrt, und das Speichern einer verdrängenden untergeordneten Route darunter wird abgewiesen.
-Eine verdrängende untergeordnete Route, die schon vorher bestand, stellt jetzt zusätzlich zur Route
-zu; erneutes Speichern wird abgewiesen, bis Sie
-„verdrängend“ abwählen. Der Endpunkt lässt sich nicht löschen, solange er untergeordnete Routen
-hat. Siehe &lt;a href="https://pflege-de-labs.github.io/teamster/dev/de/docs/concepts/routing/" target="_blank" rel="noopener"&gt;Routing&lt;/a&gt;.&lt;/div&gt;
+gesperrt. Teamster weist das Speichern einer verdrängenden untergeordneten Route darunter ab. Eine
+verdrängende untergeordnete Route, die schon vorher bestand, stellt jetzt zusätzlich zur Route zu.
+Teamster weist erneutes Speichern ab, bis Sie „verdrängend“ abwählen. Der Endpunkt lässt sich nicht
+löschen, solange er untergeordnete Routen hat. Siehe
+&lt;a href="https://pflege-de-labs.github.io/teamster/dev/de/docs/concepts/routing/" target="_blank" rel="noopener"&gt;Routing&lt;/a&gt;.&lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;p&gt;Schlägt eine Zustellung fehl, lautet die Antwort &lt;code&gt;502&lt;/code&gt;, und ein Absender, der es erneut versucht,
@@ -2573,11 +2578,11 @@ nie aktualisiert oder geschlossen. Dafür gibt es den &lt;a href="../universal-w
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;</description></item><item><title>Vorlagen schreiben</title><link>https://pflege-de-labs.github.io/teamster/dev/de/docs/guides/templates/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://pflege-de-labs.github.io/teamster/dev/de/docs/guides/templates/</guid><description>
-&lt;p&gt;Schreiben Sie eine Vorlage, die aus einem Ereignis eine Teams-Nachricht macht, legen Sie fest,
-welche Webhooks sie verarbeitet, und bestimmen Sie die Standardvorlage, auf die jeder Webhook
+&lt;p&gt;Schreiben Sie eine Vorlage, die aus einem Ereignis eine Teams-Nachricht macht. Legen Sie fest,
+welche Webhooks sie verarbeitet. Bestimmen Sie die Standardvorlage, auf die jeder Webhook
 zurückfällt.&lt;/p&gt;
 &lt;p&gt;Vorlagen finden Sie unter &lt;strong&gt;Konfiguration → Vorlagen&lt;/strong&gt; (&lt;code&gt;/admin/templates&lt;/code&gt;). Die Seite listet jede
-Vorlage; öffnen Sie eine, sehen Sie ihre Seite mit Zusammenfassung, Quelltext, &lt;strong&gt;Verwendet von&lt;/strong&gt;
+Vorlage. Öffnen Sie eine, sehen Sie ihre Seite mit Zusammenfassung, Quelltext, &lt;strong&gt;Verwendet von&lt;/strong&gt;
 (den Routen, Webhooks und Standards, die sie nutzen) und der gerenderten Vorschau. Jedes Feld, das
 eine Vorlage lesen kann, führt &lt;a href="../../reference/template-data/"&gt;Vorlagendaten&lt;/a&gt; auf.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="write-a-template"&gt;Eine Vorlage schreiben&lt;span class="hx:absolute hx:-mt-20" id="write-a-template"&gt;&lt;/span&gt;
@@ -2586,8 +2591,8 @@ eine Vorlage lesen kann, führt &lt;a href="../../reference/template-data/"&gt;V
 &lt;a href="#start-from-a-preset" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Klicken Sie auf &lt;strong&gt;Neue Vorlage&lt;/strong&gt; und wählen Sie eine unter &lt;strong&gt;Mit einer Vorlage beginnen&lt;/strong&gt;. Das füllt
 Name, Titel, Text, Karte und Webhooks in einem Schritt und geht schneller, als leer zu beginnen.&lt;/p&gt;
 &lt;p&gt;Zwei weitere vorgefertigte Vorlagen für Teams-V2-Nutzdaten werden hier angeboten, aber nie als
-Standard gespeichert. Sie ordnen die Karte eines Absenders anders an; siehe
-&lt;a href="../teams-v2-webhook/#fix-a-card-that-teams-renders-badly"&gt;Eine Karte korrigieren, die Teams schlecht darstellt&lt;/a&gt;.&lt;/p&gt;
+Standard gespeichert. Sie ordnen die Karte eines Absenders anders an. Siehe &lt;a href="../teams-v2-webhook/#fix-a-card-that-teams-renders-badly"&gt;Eine Karte korrigieren,
+die Teams schlecht darstellt&lt;/a&gt;.&lt;/p&gt;
 &lt;h3 data-hextra-search-id="fill-in-the-parts"&gt;Die Teile ausfüllen&lt;span class="hx:absolute hx:-mt-20" id="fill-in-the-parts"&gt;&lt;/span&gt;
 &lt;a href="#fill-in-the-parts" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Eine Vorlage hat drei optionale Teile und braucht mindestens einen davon:&lt;/p&gt;
 &lt;table&gt;
@@ -2617,9 +2622,9 @@ Standard gespeichert. Sie ordnen die Karte eines Absenders anders an; siehe
 &lt;/tbody&gt;
 &lt;/table&gt;
 &lt;p&gt;Schreiben Sie einen Titel, wenn die Nachricht nur aus einer Karte besteht. Sonst zeigt der Feed sie
-als &lt;code&gt;Card&lt;/code&gt; an. Ohne Titel greift Teamster auf die Annotation oder das Attribut &lt;code&gt;summary&lt;/code&gt; zurück,
-bei einer Alertmanager-Gruppe auf die gemeinsame Annotation &lt;code&gt;summary&lt;/code&gt;, dann auf &lt;code&gt;alertname&lt;/code&gt;, dann
-auf &lt;code&gt;Update&lt;/code&gt;. Ein Kanalbeitrag mit Karte zeigt den Titel außerdem oben auf der Karte.&lt;/p&gt;
+als &lt;code&gt;Card&lt;/code&gt; an. Ohne Titel greift Teamster auf die Annotation oder das Attribut &lt;code&gt;summary&lt;/code&gt; zurück. Bei
+einer Alertmanager-Gruppe nutzt es die gemeinsame Annotation &lt;code&gt;summary&lt;/code&gt;, dann &lt;code&gt;alertname&lt;/code&gt;, dann
+&lt;code&gt;Update&lt;/code&gt;. Ein Kanalbeitrag mit Karte zeigt den Titel außerdem oben auf der Karte.&lt;/p&gt;
 &lt;p&gt;Ein minimaler Nachrichtentext für eine Alertmanager-Gruppe mit einem Alarm:&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;pre&gt;&lt;code&gt;**{{ .Event.Alertmanager.Annotations.summary }}** is {{ .Event.State }}
@@ -2642,20 +2647,20 @@ an, für die die Vorlage geschrieben ist, oder lassen Sie alles frei für jeden 
 &lt;li&gt;Ein Teams-V2-Endpunkt bietet nur Vorlagen an, die Nutzdaten des Teams-V2-Webhooks verarbeiten.&lt;/li&gt;
 &lt;li&gt;Eine Route, deren Selektor &lt;code&gt;teamster_source&lt;/code&gt; festlegt, bietet nur Vorlagen für diesen Webhook
 an.&lt;/li&gt;
-&lt;li&gt;Ein Ereignis, das eine Vorlage erreicht, die nicht für seinen Webhook geschrieben ist, erhält
-stattdessen die Standardvorlage seines Webhooks oder, wenn es keine gibt, die eingebaute
-Nachricht. Dabei wird eine Warnung protokolliert.&lt;/li&gt;
+&lt;li&gt;Wenn ein Ereignis eine Vorlage erreicht, die nicht für seinen Webhook geschrieben ist, erhält es
+stattdessen die Standardvorlage seines Webhooks. Gibt es keine, erhält es die eingebaute
+Nachricht. Teamster protokolliert dabei eine Warnung.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h3 data-hextra-search-id="preview-it"&gt;Die Vorschau ansehen&lt;span class="hx:absolute hx:-mt-20" id="preview-it"&gt;&lt;/span&gt;
 &lt;a href="#preview-it" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Die Seite einer Vorlage zeigt die gerenderte Vorschau gegen ein Beispielereignis. Mit &lt;strong&gt;Bearbeiten&lt;/strong&gt;
 ändern Sie die Vorlage: Die Seite wechselt ohne Neuladen in den Editor, mit den vorgefertigten
-Vorlagen, der Kartenpalette und einer Live-Vorschau. &lt;strong&gt;Abbrechen&lt;/strong&gt; führt zurück zur Seite; ein
-fehlgeschlagenes Speichern behält, was Sie getippt haben. &lt;strong&gt;Löschen&lt;/strong&gt; steht auf der Seite der
+Vorlagen, der Kartenpalette und einer Live-Vorschau. &lt;strong&gt;Abbrechen&lt;/strong&gt; führt zurück zur Seite. Wenn das
+Speichern fehlschlägt, behält der Editor, was Sie getippt haben. &lt;strong&gt;Löschen&lt;/strong&gt; steht auf der Seite der
 Vorlage.&lt;/p&gt;
-&lt;p&gt;Die Vorschau rendert die Vorlage gegen Beispielnutzdaten für jeden Webhook und kann das JSON
-zeigen, das der Bot für einen Kanalbeitrag und für einen Chat senden würde. Jedes Beispiel wird für
+&lt;p&gt;Die Vorschau rendert die Vorlage gegen Beispielnutzdaten für jeden Webhook. Sie kann das JSON
+zeigen, das der Bot für einen Kanalbeitrag und für einen Chat sendet. Jedes Beispiel wird für
 dieselbe Beispielperson gerendert, sodass eine Vorlage, die ihre Leserin oder ihren Leser anspricht,
-zeigt, was diese lesen würden.&lt;/p&gt;
+zeigt, was diese sehen.&lt;/p&gt;
 &lt;p&gt;Die Beispielliste bietet nur die Beispiele der Webhooks an, für die die Vorlage angehakt ist, und
 alle, wenn keiner angehakt ist. Wählen Sie eine vorgefertigte Vorlage, wird ihr Webhook angehakt und
 auf eines seiner Beispiele gewechselt. Die Beispiele sind:&lt;/p&gt;
@@ -2664,8 +2669,8 @@ auf eines seiner Beispiele gewechselt. Die Beispiele sind:&lt;/p&gt;
 &lt;strong&gt;Alertmanager: mehrere Alarme in einer Benachrichtigung&lt;/strong&gt;.&lt;/li&gt;
 &lt;li&gt;Universal: &lt;strong&gt;Universal: Festplatte fast voll, offen&lt;/strong&gt;, &lt;strong&gt;Universal: Festplatte fast voll,
 geschlossen&lt;/strong&gt;, &lt;strong&gt;Universal: Wartungshinweis (einmalig)&lt;/strong&gt; und &lt;strong&gt;Universal: Passworterinnerung an
-eine Person&lt;/strong&gt;, eine einmalige Nachricht an eine Empfängerin oder einen Empfänger mit den
-Attributen &lt;code&gt;expires_at&lt;/code&gt; und &lt;code&gt;reset_url&lt;/code&gt;.&lt;/li&gt;
+eine Person&lt;/strong&gt;. Das letzte Beispiel ist eine einmalige Nachricht an eine Empfängerin oder einen
+Empfänger mit den Attributen &lt;code&gt;expires_at&lt;/code&gt; und &lt;code&gt;reset_url&lt;/code&gt;.&lt;/li&gt;
 &lt;li&gt;Teams V2: &lt;strong&gt;Teams V2: Build fehlgeschlagen&lt;/strong&gt; und &lt;strong&gt;Teams V2: Karte mit langen Fakten&lt;/strong&gt;.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h3 data-hextra-search-id="attach-it"&gt;Die Vorlage zuweisen&lt;span class="hx:absolute hx:-mt-20" id="attach-it"&gt;&lt;/span&gt;
@@ -2719,8 +2724,8 @@ data-copied-label="Kopiert!"
 &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;p&gt;Verwenden Sie &lt;code&gt;default&lt;/code&gt; für einen Schlüssel, den ein Ereignis womöglich nicht setzt, und &lt;code&gt;toJSON&lt;/code&gt;,
-um eine Struktur in eine Karte einzubetten. Um einen Wert zu zerlegen – Zeilen trennen, ein Muster
+&lt;p&gt;Verwenden Sie &lt;code&gt;default&lt;/code&gt; für einen Schlüssel, den ein Ereignis nicht immer setzt, und &lt;code&gt;toJSON&lt;/code&gt;, um
+eine Struktur in eine Karte einzubetten. Um einen Wert zu zerlegen – Zeilen trennen, ein Muster
 finden, ein Präfix entfernen –, nutzen Sie die
 &lt;a href="../../reference/template-data/#functions"&gt;sprig-Funktionen&lt;/a&gt;.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="list-the-alerts-of-a-group"&gt;Die Alarme einer Gruppe auflisten&lt;span class="hx:absolute hx:-mt-20" id="list-the-alerts-of-a-group"&gt;&lt;/span&gt;
@@ -2755,12 +2760,12 @@ größeren Gruppe genauso auf und nennt ihre Anzahl im Titel.&lt;/p&gt;
 &lt;div class="hx:overflow-x-auto hx:mt-6 hx:flex hx:rounded-lg hx:border hx:py-2 hx:ltr:pr-4 hx:rtl:pl-4 hx:contrast-more:border-current hx:contrast-more:dark:border-current hx:border-amber-200 hx:bg-amber-100 hx:text-amber-900 hx:dark:border-amber-200/30 hx:dark:bg-amber-900/30 hx:dark:text-amber-200"&gt;
 &lt;div class="hx:ltr:pl-3 hx:ltr:pr-2 hx:rtl:pr-3 hx:rtl:pl-2"&gt;&lt;svg height=1.2em class="hx:inline-block hx:align-middle" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/&gt;&lt;/svg&gt;&lt;/div&gt;
 &lt;div class="hx:w-full hx:min-w-0 hx:leading-7"&gt;
-&lt;div class="hx:mt-6 hx:leading-7 hx:first:mt-0"&gt;Eine vorgefertigte Vorlage wird nur in einer neuen Installation angelegt. Eine Installation, die
-mit 0.11.0 oder früher eingerichtet wurde, behält ihre alte Vorlage &lt;strong&gt;Alertmanager (default)&lt;/strong&gt;.
-Sie zeigt eine Gruppe ohne ihre Alarme und mit dem gemeinsamen &lt;code&gt;alertname&lt;/code&gt; als Titel. Um sie zu
+&lt;div class="hx:mt-6 hx:leading-7 hx:first:mt-0"&gt;Eine vorgefertigte Vorlage wird nur in einer neuen Installation angelegt. Eine Installation, die mit
+0.11.0 oder früher eingerichtet wurde, behält ihre alte Vorlage &lt;strong&gt;Alertmanager (default)&lt;/strong&gt;. Sie
+zeigt eine Gruppe ohne ihre Alarme und mit dem gemeinsamen &lt;code&gt;alertname&lt;/code&gt; als Titel. Um sie zu
 aktualisieren, öffnen Sie die Vorlage, wählen unter &lt;strong&gt;Mit einer Vorlage beginnen&lt;/strong&gt; den Eintrag
-&lt;strong&gt;Alertmanager-Alarm&lt;/strong&gt;, bestätigen und speichern. Dabei werden Titel, Text und Karte ersetzt;
-sichern Sie eigene Änderungen also vorher.&lt;/div&gt;
+&lt;strong&gt;Alertmanager-Alarm&lt;/strong&gt;, bestätigen und speichern. Dabei werden Titel, Text und Karte ersetzt.
+Sichern Sie eigene Änderungen also vorher.&lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;h2 data-hextra-search-id="know-what-the-text-may-contain"&gt;Wissen, was der Text enthalten darf&lt;span class="hx:absolute hx:-mt-20" id="know-what-the-text-may-contain"&gt;&lt;/span&gt;
@@ -2829,12 +2834,12 @@ dieser noch keinen hat:&lt;/p&gt;
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;Es sind gewöhnliche Vorlagen. Bearbeiten Sie sie nach Belieben; eine gelöschte wird nicht neu
-angelegt.&lt;/p&gt;
+&lt;p&gt;Es sind gewöhnliche Vorlagen. Bearbeiten Sie sie nach Belieben. Teamster legt eine gelöschte nicht
+neu an.&lt;/p&gt;
 &lt;p&gt;Eine Vorlage, die eine Route oder ein Teams-V2-Webhook noch verwendet, lässt sich nicht löschen.
 Teamster nennt stattdessen die Routen und Webhooks, damit Sie dort zuerst eine andere Vorlage
-wählen; die, die Sie nicht lesen dürfen, werden nur gezählt. &lt;code&gt;DELETE /api/templates/{id}&lt;/code&gt; antwortet
-mit &lt;code&gt;409 Conflict&lt;/code&gt; und derselben Meldung.&lt;/p&gt;
+wählen. Die Einträge, die Sie nicht lesen dürfen, zählt es nur. &lt;code&gt;DELETE /api/templates/{id}&lt;/code&gt;
+antwortet mit &lt;code&gt;409 Conflict&lt;/code&gt; und derselben Meldung.&lt;/p&gt;
 &lt;p&gt;Die globale Standardroute hat eine eigene Vorlage. Sie wird in ihrer Zeile im Bereich &lt;strong&gt;Routen&lt;/strong&gt;
 gewählt oder mit &lt;code&gt;PUT /api/routes/global-default&lt;/code&gt; und &lt;code&gt;{&amp;quot;template_id&amp;quot;: &amp;quot;…&amp;quot;}&lt;/code&gt;. Ohne Vorlage sendet
 sie die eingebaute Nachricht.&lt;/p&gt;
@@ -2943,15 +2948,15 @@ data-copied-label="Kopiert!"
 &lt;/tbody&gt;
 &lt;/table&gt;
 &lt;h2 data-hextra-search-id="migrate-templates-from-before-090"&gt;Vorlagen aus der Zeit vor 0.9.0 umstellen&lt;span class="hx:absolute hx:-mt-20" id="migrate-templates-from-before-090"&gt;&lt;/span&gt;
-&lt;a href="#migrate-templates-from-before-090" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Vorlagen, die auf die alten &lt;code&gt;.Alert&lt;/code&gt;-Daten geschrieben waren, hat die Migration umgeschrieben, die
-Ereignisse eingeführt hat: Aus &lt;code&gt;.Alert.Status&lt;/code&gt; wurde &lt;code&gt;.Event.State&lt;/code&gt;, aus &lt;code&gt;.Alert.Fingerprint&lt;/code&gt;
-&lt;code&gt;.Event.Key&lt;/code&gt;, und &lt;code&gt;.Alert.Annotations&lt;/code&gt; samt verwandter Felder zog nach &lt;code&gt;.Event.Alertmanager&lt;/code&gt; um,
-bei einer Vorlage, die nur den universellen Webhook verarbeitet, nach &lt;code&gt;.Event.Universal&lt;/code&gt;. Vorlagen,
-die Sie außerhalb von Teamster aufbewahren, brauchen dieselbe Änderung. Siehe
-&lt;a href="https://github.com/pflege-de-labs/teamster/blob/main/docs/adr/0056-events-not-alerts.md" target="_blank" rel="noopener"&gt;ADR 0056&lt;/a&gt;.&lt;/p&gt;</description></item><item><title>Anmeldung an der Verwaltungsoberfläche einrichten</title><link>https://pflege-de-labs.github.io/teamster/dev/de/docs/guides/signing-in/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://pflege-de-labs.github.io/teamster/dev/de/docs/guides/signing-in/</guid><description>
-&lt;p&gt;Lassen Sie Personen sich über Ihren OpenID-Connect-Anbieter an &lt;strong&gt;/admin&lt;/strong&gt; anmelden, behalten Sie
-die lokale Anmeldung als Weg zurück hinein, und lassen Sie Administratoren auf Wunsch aus ihren
-eigenen Teams und Kanälen wählen.&lt;/p&gt;
+&lt;a href="#migrate-templates-from-before-090" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Die Migration, die Ereignisse eingeführt hat, hat Vorlagen umgeschrieben, die auf die alten
+&lt;code&gt;.Alert&lt;/code&gt;-Daten geschrieben waren. Aus &lt;code&gt;.Alert.Status&lt;/code&gt; wurde &lt;code&gt;.Event.State&lt;/code&gt;, aus &lt;code&gt;.Alert.Fingerprint&lt;/code&gt;
+wurde &lt;code&gt;.Event.Key&lt;/code&gt;. &lt;code&gt;.Alert.Annotations&lt;/code&gt; und verwandte Felder zogen nach &lt;code&gt;.Event.Alertmanager&lt;/code&gt; um.
+Bei einer Vorlage, die nur den universellen Webhook verarbeitet, zogen sie nach &lt;code&gt;.Event.Universal&lt;/code&gt;
+um. Vorlagen, die Sie außerhalb von Teamster aufbewahren, brauchen dieselbe Änderung. Siehe &lt;a href="https://github.com/pflege-de-labs/teamster/blob/main/docs/adr/0056-events-not-alerts.md" target="_blank" rel="noopener"&gt;ADR
+0056&lt;/a&gt;.&lt;/p&gt;</description></item><item><title>Anmeldung an der Verwaltungsoberfläche einrichten</title><link>https://pflege-de-labs.github.io/teamster/dev/de/docs/guides/signing-in/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://pflege-de-labs.github.io/teamster/dev/de/docs/guides/signing-in/</guid><description>
+&lt;p&gt;Lassen Sie Personen sich über Ihren OpenID-Connect-Anbieter an &lt;strong&gt;/admin&lt;/strong&gt; anmelden. Behalten Sie die
+lokale Anmeldung als Weg zurück hinein. Lassen Sie Administratoren auf Wunsch aus ihren eigenen
+Teams und Kanälen wählen.&lt;/p&gt;
 &lt;p&gt;Die Verwaltungsoberfläche braucht eine Sitzung. Es gibt zwei Wege zu einer Sitzung:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;Die lokale Anmeldung.&lt;/strong&gt; &lt;code&gt;admin.username&lt;/code&gt; und &lt;code&gt;admin.password&lt;/code&gt; werden unter &lt;strong&gt;/admin/login&lt;/strong&gt;
@@ -3061,8 +3066,8 @@ data-copied-label="Kopiert!"
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;Teamster startet nicht, wenn die Redirect-URL nicht absolut ist: Ein bloßer Pfad ginge wörtlich an
-den Anbieter und würde dort abgelehnt.&lt;/p&gt;
+&lt;p&gt;Teamster startet nicht, wenn die Redirect-URL nicht absolut ist, weil ein bloßer Pfad wörtlich an
+den Anbieter geht und dort abgelehnt wird.&lt;/p&gt;
 &lt;h3 data-hextra-search-id="name-the-roles-claim"&gt;Rollen-Claim benennen&lt;span class="hx:absolute hx:-mt-20" id="name-the-roles-claim"&gt;&lt;/span&gt;
 &lt;a href="#name-the-roles-claim" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;&lt;code&gt;auth.claim&lt;/code&gt; ist ein Pfad mit Punkten. Für Keycloak ist das meist &lt;code&gt;realm_access.roles&lt;/code&gt; für eine
 Realm-Rolle oder &lt;code&gt;resource_access.&amp;lt;client&amp;gt;.roles&lt;/code&gt; für eine Client-Rolle.&lt;/p&gt;
@@ -3082,14 +3087,14 @@ erreichen kann.&lt;/li&gt;
 &lt;h3 data-hextra-search-id="sign-in"&gt;Anmelden&lt;span class="hx:absolute hx:-mt-20" id="sign-in"&gt;&lt;/span&gt;
 &lt;a href="#sign-in" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Öffnen Sie &lt;strong&gt;/admin&lt;/strong&gt; und wählen Sie &lt;strong&gt;Mit dem Identitätsanbieter anmelden&lt;/strong&gt;. Die Kopfzeile nennt,
 wer angemeldet ist und mit welcher Teamster-Rolle. &lt;strong&gt;Benutzerinfo&lt;/strong&gt; im Menü unter dem Namen zeigt
-alles, was der Anbieter gesendet hat: jede Rolle, die gewährten Scopes, die Gruppen und das Token,
-in dem jede Angabe gefunden wurde.&lt;/p&gt;
+alles, was der Anbieter gesendet hat. Es zeigt jede Rolle, die gewährten Scopes, die Gruppen und das
+Token, in dem jede Angabe gefunden wurde.&lt;/p&gt;
 &lt;/div&gt;
 &lt;p&gt;Die Rolle wird bei der Anmeldung festgelegt und reist mit der Sitzung. Eine Änderung beim Anbieter
 gilt, sobald sich die Person das nächste Mal anmeldet oder die Sitzung nach &lt;code&gt;auth.session-ttl&lt;/code&gt;
 abläuft.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;/admin/logout&lt;/strong&gt; beendet nur die Teamster-Sitzung. Die Sitzung beim Anbieter bleibt bestehen,
-daher fragt eine erneute Anmeldung womöglich nicht nach einem Passwort.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;/admin/logout&lt;/strong&gt; beendet nur die Teamster-Sitzung. Die Sitzung beim Anbieter bleibt bestehen, daher
+fragt eine erneute Anmeldung nicht immer nach einem Passwort.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="let-admins-pick-their-own-teams-and-channels"&gt;Eigene Teams und Kanäle zur Auswahl anbieten&lt;span class="hx:absolute hx:-mt-20" id="let-admins-pick-their-own-teams-and-channels"&gt;&lt;/span&gt;
 &lt;a href="#let-admins-pick-their-own-teams-and-channels" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Standardmäßig listet die Auswahl unter &lt;strong&gt;Ziele&lt;/strong&gt; Teams und Kanäle mit Teamsters eigenen
 Anwendungsberechtigungen auf. Wenn Keycloak die Anmeldung an Microsoft Entra weiterreicht, kann
@@ -3139,19 +3144,19 @@ data-copied-label="Kopiert!"
 die Keycloak-Tokens, die Teamster in seiner Datenbank speichert, und Keycloak bekommt ihn nie zu
 sehen. Geben Sie jeder Replica denselben Schlüssel, und bewahren Sie ihn so dauerhaft auf wie jedes
 andere Secret. Geht er verloren, sind die gespeicherten Tokens unlesbar, und die Auswahl fällt auf
-die mandantenweite Liste zurück; Anmeldungen und Zustellungen sind nicht betroffen.&lt;/p&gt;
+die mandantenweite Liste zurück. Anmeldungen und Zustellungen sind nicht betroffen.&lt;/p&gt;
 &lt;p&gt;Eine lokale Anmeldung oder eine OIDC-Anmeldung über einen Realm ohne Entra-Föderation sieht den
 Umschalter nie.&lt;/p&gt;
 &lt;p&gt;Keycloak braucht Store Tokens, Stored Tokens Readable, die Rolle &lt;code&gt;read-token&lt;/code&gt; des Clients &lt;code&gt;broker&lt;/code&gt;
 und die delegierten Graph-Scopes. Ab Keycloak 26.6 kann Teamster stattdessen die Identity Brokering
 API V2 nutzen: Setzen Sie &lt;code&gt;auth.oidc-client-secret&lt;/code&gt; und erlauben Sie dem Client, externe Tokens
-abzurufen. Teamster versucht zuerst V2 und fällt auf V1 zurück; ohne das Secret nutzt es nur V1.
-Siehe
-&lt;a href="../keycloak/#let-admins-pick-their-own-teams-and-channels"&gt;Keycloak einrichten: eigene Teams und Kanäle&lt;/a&gt;
-und &lt;a href="https://github.com/pflege-de-labs/teamster/blob/main/docs/adr/0037-delegated-teams-via-keycloak-broker-token.md" target="_blank" rel="noopener"&gt;ADR 0037&lt;/a&gt;.&lt;/p&gt;</description></item><item><title>Keycloak für die Anmeldung an der Verwaltung einrichten</title><link>https://pflege-de-labs.github.io/teamster/dev/de/docs/guides/keycloak/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://pflege-de-labs.github.io/teamster/dev/de/docs/guides/keycloak/</guid><description>
-&lt;p&gt;Richten Sie einen Keycloak-Client ein, damit sich Personen mit ihrem Realm-Konto an Teamster
-anmelden, ihre Rolle aus einer Keycloak-Rolle erhalten und auf Wunsch aus ihren eigenen Teams und
-Kanälen wählen können.&lt;/p&gt;
+abzurufen. Teamster versucht zuerst V2 und fällt auf V1 zurück. Ohne das Secret nutzt es nur V1.
+Siehe &lt;a href="../keycloak/#let-admins-pick-their-own-teams-and-channels"&gt;Keycloak einrichten: eigene Teams und
+Kanäle&lt;/a&gt; und &lt;a href="https://github.com/pflege-de-labs/teamster/blob/main/docs/adr/0037-delegated-teams-via-keycloak-broker-token.md" target="_blank" rel="noopener"&gt;ADR
+0037&lt;/a&gt;.&lt;/p&gt;</description></item><item><title>Keycloak für die Anmeldung an der Verwaltung einrichten</title><link>https://pflege-de-labs.github.io/teamster/dev/de/docs/guides/keycloak/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://pflege-de-labs.github.io/teamster/dev/de/docs/guides/keycloak/</guid><description>
+&lt;p&gt;Richten Sie einen Keycloak-Client ein. Personen melden sich dann mit ihrem Realm-Konto an Teamster
+an und erhalten ihre Rolle aus einer Keycloak-Rolle. Auf Wunsch können sie aus ihren eigenen Teams
+und Kanälen wählen.&lt;/p&gt;
 &lt;p&gt;Dies ist die Anmeldung für &lt;strong&gt;Personen&lt;/strong&gt;. Die Entra-Zugangsdaten unter &lt;code&gt;graph.*&lt;/code&gt; sind eine
 Maschinen-Anmeldung zum Posten von Karten und haben damit nichts zu tun. Was auf Seiten von
 Teamster einzustellen ist, beschreibt
@@ -3194,10 +3199,10 @@ Teamster einzustellen ist, beschreibt
 Einzige, was den Ablauf an Teamster bindet. Ein vertraulicher Client funktioniert ebenfalls: Setzen
 Sie dann &lt;code&gt;auth.oidc-client-secret&lt;/code&gt;.&lt;/p&gt;
 &lt;h3 data-hextra-search-id="create-the-roles"&gt;Rollen anlegen&lt;span class="hx:absolute hx:-mt-20" id="create-the-roles"&gt;&lt;/span&gt;
-&lt;a href="#create-the-roles" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Legen Sie Rollen mit genau den Namen &lt;code&gt;admin&lt;/code&gt;, &lt;code&gt;editor&lt;/code&gt; und &lt;code&gt;viewer&lt;/code&gt; an, als Realm-Rollen oder als
-Client-Rollen am Client &lt;code&gt;teamster&lt;/code&gt;, und weisen Sie sie Ihren Betreibern zu. Rollen mit anderen
-Namen erreichen Teamster ebenfalls, gewähren aber nichts, bis eine Cedar-Richtlinie sie nennt;
-siehe &lt;a href="../roles/"&gt;Rollen und Zugriff verwalten&lt;/a&gt;.&lt;/p&gt;
+&lt;a href="#create-the-roles" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Legen Sie Rollen mit genau den Namen &lt;code&gt;admin&lt;/code&gt;, &lt;code&gt;editor&lt;/code&gt; und &lt;code&gt;viewer&lt;/code&gt; an. Das können Realm-Rollen oder
+Client-Rollen am Client &lt;code&gt;teamster&lt;/code&gt; sein. Weisen Sie sie Ihren Betreibern zu. Rollen mit anderen
+Namen erreichen Teamster ebenfalls, gewähren aber nichts, bis eine Cedar-Richtlinie sie nennt. Siehe
+&lt;a href="../roles/"&gt;Rollen und Zugriff verwalten&lt;/a&gt;.&lt;/p&gt;
 &lt;h3 data-hextra-search-id="point-teamster-at-the-realm"&gt;Teamster auf den Realm zeigen lassen&lt;span class="hx:absolute hx:-mt-20" id="point-teamster-at-the-realm"&gt;&lt;/span&gt;
 &lt;a href="#point-teamster-at-the-realm" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-yaml" data-lang="yaml"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nt"&gt;auth&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt;
@@ -3247,7 +3252,7 @@ häufigste Weg, alle auszusperren, und dann bleibt nur die lokale Anmeldung als 
 &lt;h3 data-hextra-search-id="sign-in-and-check"&gt;Anmelden und prüfen&lt;span class="hx:absolute hx:-mt-20" id="sign-in-and-check"&gt;&lt;/span&gt;
 &lt;a href="#sign-in-and-check" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Melden Sie sich unter &lt;strong&gt;/admin&lt;/strong&gt; an. &lt;strong&gt;Benutzerinfo&lt;/strong&gt; im Menü unter Ihrem Namen listet jede Rolle,
 die das Token trug. Die eigenen Realm-Rollen von Keycloak wie &lt;code&gt;offline_access&lt;/code&gt; und
-&lt;code&gt;default-roles-&amp;lt;realm&amp;gt;&lt;/code&gt; erscheinen dort ebenfalls; keine Richtlinie erwähnt sie, daher gewähren sie
+&lt;code&gt;default-roles-&amp;lt;realm&amp;gt;&lt;/code&gt; erscheinen dort ebenfalls. Keine Richtlinie erwähnt sie, daher gewähren sie
 nichts.&lt;/p&gt;
 &lt;/div&gt;
 &lt;p&gt;Mapper müssen Sie nicht ändern. Die eingebauten Rollen-Mapper von Keycloak legen die Rollen ins
@@ -3269,8 +3274,8 @@ Clients des Realms teilen.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="show-groups"&gt;Gruppen anzeigen&lt;span class="hx:absolute hx:-mt-20" id="show-groups"&gt;&lt;/span&gt;
 &lt;a href="#show-groups" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Fügen Sie dem eigenen Scope des Clients einen Mapper &lt;strong&gt;Group Membership&lt;/strong&gt; mit dem Token-Claim-Namen
 &lt;code&gt;groups&lt;/code&gt; hinzu, oder setzen Sie &lt;code&gt;auth.groups-claim&lt;/code&gt; auf den gewählten Namen. Lokale Gruppen können
-dann diese Anbietergruppen nennen; siehe
-&lt;a href="../roles/#collect-people-in-groups"&gt;Rollen und Zugriff verwalten&lt;/a&gt;.&lt;/p&gt;
+dann diese Anbietergruppen nennen. Siehe &lt;a href="../roles/#collect-people-in-groups"&gt;Rollen und Zugriff
+verwalten&lt;/a&gt;.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="find-each-users-own-teams-chat"&gt;Den eigenen Teams-Chat jedes Benutzers finden&lt;span class="hx:absolute hx:-mt-20" id="find-each-users-own-teams-chat"&gt;&lt;/span&gt;
 &lt;a href="#find-each-users-own-teams-chat" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Mit eingeschaltetem &lt;code&gt;bot.global-install&lt;/code&gt; verbindet Teamster einen angemeldeten Benutzer über seine
 Entra-Objekt-ID mit seinem eigenen Teams-Chat. Die ID kommt aus dem Claim &lt;code&gt;auth.object-id-claim&lt;/code&gt;
@@ -3333,11 +3338,15 @@ die eigenen Teams des Administrators und deren Kanäle.&lt;/p&gt;
 &lt;h3 data-hextra-search-id="grant-read-token"&gt;&lt;code&gt;read-token&lt;/code&gt; gewähren&lt;span class="hx:absolute hx:-mt-20" id="grant-read-token"&gt;&lt;/span&gt;
 &lt;a href="#grant-read-token" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Um das gespeicherte Token zu lesen, braucht das Keycloak-Konto des Administrators die Rolle
 &lt;code&gt;read-token&lt;/code&gt; des Clients &lt;code&gt;broker&lt;/code&gt;. Stored Tokens Readable gewährt sie nur Benutzern, die sich danach
-zum ersten Mal über die Verknüpfung anmelden. Bestehenden Benutzern weisen Sie sie unter
-&lt;strong&gt;Users → user → Role mapping&lt;/strong&gt; zu (nach Client &lt;code&gt;broker&lt;/code&gt; filtern), über eine Gruppe oder mit einem
-Hardcoded-Role-Mapper an der Verknüpfung (siehe &lt;a href="#as-code"&gt;Als Code&lt;/a&gt;).&lt;/p&gt;
+zum ersten Mal über die Verknüpfung anmelden. Bestehenden Benutzern weisen Sie die Rolle auf einem
+von drei Wegen zu:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Unter &lt;strong&gt;Users → user → Role mapping&lt;/strong&gt; (nach Client &lt;code&gt;broker&lt;/code&gt; filtern).&lt;/li&gt;
+&lt;li&gt;Über eine Gruppe.&lt;/li&gt;
+&lt;li&gt;Mit einem Hardcoded-Role-Mapper an der Verknüpfung (siehe &lt;a href="#as-code"&gt;Als Code&lt;/a&gt;).&lt;/li&gt;
+&lt;/ul&gt;
 &lt;p&gt;Ist am Client &lt;code&gt;teamster&lt;/code&gt; &lt;em&gt;Full Scope Allowed&lt;/em&gt; ausgeschaltet, fügen Sie die Rolle auch seinem eigenen
-Scope hinzu, sonst fehlt sie im Token.&lt;/p&gt;
+Scope hinzu. Sonst fehlt sie im Token.&lt;/p&gt;
 &lt;h3 data-hextra-search-id="grant-the-delegated-permissions-in-entra"&gt;Delegierte Berechtigungen in Entra erteilen&lt;span class="hx:absolute hx:-mt-20" id="grant-the-delegated-permissions-in-entra"&gt;&lt;/span&gt;
 &lt;a href="#grant-the-delegated-permissions-in-entra" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Die Entra-App-Registrierung hinter der Keycloak-Verknüpfung braucht die &lt;strong&gt;delegierten&lt;/strong&gt;
 Graph-Berechtigungen &lt;code&gt;Team.ReadBasic.All&lt;/code&gt; und &lt;code&gt;Channel.ReadBasic.All&lt;/code&gt; mit Administratorzustimmung.
@@ -3367,7 +3376,7 @@ data-copied-label="Kopiert!"
 gespeichert wurde, fehlen die Scopes oder die Rolle.&lt;/p&gt;
 &lt;/div&gt;
 &lt;p&gt;Um einen Benutzer zu prüfen, öffnen Sie &lt;strong&gt;Clients → &lt;code&gt;teamster&lt;/code&gt; → Client scopes → Evaluate&lt;/strong&gt;, wählen
-den Benutzer und sehen sich das erzeugte Access-Token an. Es sollte
+den Benutzer und sehen sich das erzeugte Access-Token an. Es muss
 &lt;code&gt;&amp;quot;resource_access&amp;quot;: {&amp;quot;broker&amp;quot;: {&amp;quot;roles&amp;quot;: [&amp;quot;read-token&amp;quot;]}}&lt;/code&gt; enthalten.&lt;/p&gt;
 &lt;p&gt;Fehlt die Rolle, protokolliert Teamster
 &lt;code&gt;broker token request failed: {&amp;quot;errorMessage&amp;quot;:&amp;quot;Client [teamster] not authorized to retrieve tokens from identity provider [microsoft].&amp;quot;}&lt;/code&gt;, und die Auswahl zeigt nichts.&lt;/p&gt;
@@ -3375,8 +3384,8 @@ den Benutzer und sehen sich das erzeugte Access-Token an. Es sollte
 neuer kann stattdessen &lt;a href="#identity-brokering-api-v2"&gt;V2&lt;/a&gt; anbieten; Teamster versucht zuerst V2 und fällt
 auf V1 zurück.&lt;/p&gt;
 &lt;h3 data-hextra-search-id="identity-brokering-api-v2"&gt;Identity Brokering API V2&lt;span class="hx:absolute hx:-mt-20" id="identity-brokering-api-v2"&gt;&lt;/span&gt;
-&lt;a href="#identity-brokering-api-v2" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Keycloak 26.6 hat V2 als Preview eingeführt, 26.7 unterstützt sie. Sie ist standardmäßig aus;
-starten Sie Keycloak mit:&lt;/p&gt;
+&lt;a href="#identity-brokering-api-v2" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Keycloak 26.6 hat V2 als Preview eingeführt, 26.7 unterstützt sie. Sie ist standardmäßig aus.
+Starten Sie Keycloak mit:&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;--features=identity-brokering-api:v2&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0"&gt;
 &lt;button
@@ -3425,14 +3434,14 @@ Tokens Readable und die Mapper, die die Rolle vergeben, sind daher nicht nötig.
 &lt;/tbody&gt;
 &lt;/table&gt;
 &lt;p&gt;Ein öffentlicher Client kann V2 nicht aufrufen. Geben Sie Teamster das Secret des Clients als
-&lt;code&gt;auth.oidc-client-secret&lt;/code&gt; (&lt;code&gt;TEAMSTER_AUTH_OIDC_CLIENT_SECRET&lt;/code&gt;); ohne es versucht Teamster nur V1.
+&lt;code&gt;auth.oidc-client-secret&lt;/code&gt; (&lt;code&gt;TEAMSTER_AUTH_OIDC_CLIENT_SECRET&lt;/code&gt;). Ohne es versucht Teamster nur V1.
 Weitere Teamster-Einstellungen ändern sich nicht.&lt;/p&gt;
 &lt;p&gt;Teamster sendet die V2-Anfrage mit den Zugangsdaten des Clients an &lt;code&gt;{issuer}/broker/{alias}/token&lt;/code&gt;.
 Antwortet Keycloak darauf mit einem Fehler, versucht Teamster es mit V1 erneut. Ist Keycloak nicht
 erreichbar, gibt es keinen weiteren Versuch. Schlagen beide fehl, enthält das Protokoll beide
-Antworten, z. B. &lt;code&gt;identity brokering API v2: broker token request failed: {&amp;quot;error&amp;quot;:&amp;quot;invalid_client&amp;quot;, &amp;quot;error_description&amp;quot;:&amp;quot;Client not allowed to retrieve token for the provider&amp;quot;}; v1: …&lt;/code&gt;.&lt;/p&gt;
+Antworten, zum Beispiel &lt;code&gt;identity brokering API v2: broker token request failed: {&amp;quot;error&amp;quot;:&amp;quot;invalid_client&amp;quot;, &amp;quot;error_description&amp;quot;:&amp;quot;Client not allowed to retrieve token for the provider&amp;quot;}; v1: …&lt;/code&gt;.&lt;/p&gt;
 &lt;p&gt;Als Code besteht die Berechtigung aus zwei Client-Attributen, &lt;code&gt;external.token.enabled&lt;/code&gt; und
-&lt;code&gt;external.token.idp&lt;/code&gt;; mehrere Aliase trennen Sie mit &lt;code&gt;##&lt;/code&gt;. Mit Terraform, am
+&lt;code&gt;external.token.idp&lt;/code&gt;. Mehrere Aliase trennen Sie mit &lt;code&gt;##&lt;/code&gt;. Mit Terraform, am
 &lt;code&gt;keycloak_openid_client&lt;/code&gt; aus &lt;a href="#as-code"&gt;Als Code&lt;/a&gt;:&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-hcl" data-lang="hcl"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="k"&gt;resource&lt;/span&gt; &lt;span class="s2"&gt;&amp;#34;keycloak_openid_client&amp;#34; &amp;#34;teamster&amp;#34;&lt;/span&gt; {&lt;span class="c1"&gt;
@@ -3475,11 +3484,11 @@ data-copied-label="Kopiert!"
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;h3 data-hextra-search-id="as-code"&gt;Als Code&lt;span class="hx:absolute hx:-mt-20" id="as-code"&gt;&lt;/span&gt;
-&lt;a href="#as-code" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Diese Ressourcen richten die Entra-Verknüpfung mit Store Tokens, Stored Tokens Readable und den
-Graph-Scopes ein, gewähren &lt;code&gt;read-token&lt;/code&gt; bei jeder Anmeldung über die Verknüpfung und behalten den
-Scope &lt;code&gt;roles&lt;/code&gt; am Client, der &lt;code&gt;resource_access.broker.roles&lt;/code&gt; ins Access-Token bringt. Ersetzen Sie
-&lt;code&gt;my-realm&lt;/code&gt;, den Mandanten und die Zugangsdaten. Der Alias &lt;code&gt;microsoft&lt;/code&gt; muss zu
-&lt;code&gt;auth.broker.idp-alias&lt;/code&gt; passen.&lt;/p&gt;
+&lt;a href="#as-code" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Diese Ressourcen tun drei Dinge. Sie richten die Entra-Verknüpfung mit Store Tokens, Stored Tokens
+Readable und den Graph-Scopes ein. Sie gewähren &lt;code&gt;read-token&lt;/code&gt; bei jeder Anmeldung über die
+Verknüpfung. Sie behalten den Scope &lt;code&gt;roles&lt;/code&gt; am Client, der &lt;code&gt;resource_access.broker.roles&lt;/code&gt; ins
+Access-Token bringt. Ersetzen Sie &lt;code&gt;my-realm&lt;/code&gt;, den Mandanten und die Zugangsdaten. Der Alias
+&lt;code&gt;microsoft&lt;/code&gt; muss zu &lt;code&gt;auth.broker.idp-alias&lt;/code&gt; passen.&lt;/p&gt;
 &lt;p&gt;Sie verwenden den generischen OpenID-Connect-Anbieter, weil der Microsoft-Anbieter von Keycloak nur
 wenige Identitätsanbieter-Mapper unterstützt.&lt;/p&gt;
 &lt;div class="hx:overflow-x-auto hx:mt-6 hx:flex hx:rounded-lg hx:border hx:py-2 hx:ltr:pr-4 hx:rtl:pl-4 hx:contrast-more:border-current hx:contrast-more:dark:border-current hx:border-amber-200 hx:bg-amber-100 hx:text-amber-900 hx:dark:border-amber-200/30 hx:dark:bg-amber-900/30 hx:dark:text-amber-200"&gt;
@@ -3737,18 +3746,18 @@ data-copied-label="Kopiert!"
 &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
-&lt;p&gt;Mit eingeschaltetem &lt;em&gt;Full Scope Allowed&lt;/em&gt; erreicht jede Rolle des Benutzers das Token: Setzen Sie es
+&lt;p&gt;Mit eingeschaltetem &lt;em&gt;Full Scope Allowed&lt;/em&gt; erreicht jede Rolle des Benutzers das Token. Setzen Sie es
 auf &lt;code&gt;true&lt;/code&gt; und lassen Sie die Ressource für den Rollen-Mapper weg.&lt;/p&gt;
-&lt;p&gt;Um &lt;code&gt;read-token&lt;/code&gt; über eine Gruppe statt über den Hardcoded-Role-Mapper zu gewähren, legen Sie eine
-Gruppe an, die die Rolle hält (nicht abschließend), und an der Verknüpfung einen
-Hardcoded-Group-Mapper mit &lt;code&gt;syncMode&lt;/code&gt; &lt;code&gt;FORCE&lt;/code&gt;. Die
-&lt;a href="https://github.com/pflege-de-labs/teamster/blob/main/docs/keycloak.md#granting-read-token-through-a-group" target="_blank" rel="noopener"&gt;Keycloak-Notizen im Repository&lt;/a&gt;
+&lt;p&gt;Um &lt;code&gt;read-token&lt;/code&gt; über eine Gruppe statt über den Hardcoded-Role-Mapper zu gewähren, legen Sie zwei
+Dinge an. Das eine ist eine Gruppe, die die Rolle hält (nicht abschließend). Das andere ist ein
+Hardcoded-Group-Mapper an der Verknüpfung mit &lt;code&gt;syncMode&lt;/code&gt; &lt;code&gt;FORCE&lt;/code&gt;. Die &lt;a href="https://github.com/pflege-de-labs/teamster/blob/main/docs/keycloak.md#granting-read-token-through-a-group" target="_blank" rel="noopener"&gt;Keycloak-Notizen im
+Repository&lt;/a&gt;
 enthalten beide Varianten.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="troubleshoot-a-refused-login"&gt;Abgelehnte Anmeldung untersuchen&lt;span class="hx:absolute hx:-mt-20" id="troubleshoot-a-refused-login"&gt;&lt;/span&gt;
-&lt;a href="#troubleshoot-a-refused-login" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Eine abgelehnte Anmeldung nennt den Claim, wo Teamster gesucht hat und welche Werte es gefunden
-hat. Um ein Token direkt zu sehen, prüfen Sie es in der Kontokonsole des Realms, oder schalten Sie
-das Event-Logging von Keycloak ein und lesen Sie die Ereignisse &lt;code&gt;CODE_TO_TOKEN&lt;/code&gt;.&lt;/p&gt;</description></item><item><title>Rollen und Zugriff verwalten</title><link>https://pflege-de-labs.github.io/teamster/dev/de/docs/guides/roles/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://pflege-de-labs.github.io/teamster/dev/de/docs/guides/roles/</guid><description>
-&lt;p&gt;Geben Sie Personen eine Rolle, fassen Sie sie in Gruppen zusammen, lassen Sie sie die Webhooks
+&lt;a href="#troubleshoot-a-refused-login" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Eine abgelehnte Anmeldung nennt den Claim, wo Teamster gesucht hat und welche Werte es gefunden hat.
+Um ein Token direkt zu sehen, prüfen Sie es in der Kontokonsole des Realms. Oder schalten Sie das
+Event-Logging von Keycloak ein und lesen Sie die Ereignisse &lt;code&gt;CODE_TO_TOKEN&lt;/code&gt;.&lt;/p&gt;</description></item><item><title>Rollen und Zugriff verwalten</title><link>https://pflege-de-labs.github.io/teamster/dev/de/docs/guides/roles/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://pflege-de-labs.github.io/teamster/dev/de/docs/guides/roles/</guid><description>
+&lt;p&gt;Geben Sie Personen eine Rolle und fassen Sie sie in Gruppen zusammen. Lassen Sie sie die Webhooks
 verwenden, teilen Sie einzelne Datensätze mit ihnen, und beschränken Sie eine Rolle auf bestimmte
 Teams und Kanäle.&lt;/p&gt;
 &lt;p&gt;Wie Rollen, Eigentümer und Cedar-Richtlinien zusammenspielen, erklärt
@@ -3780,7 +3789,7 @@ Anmeldung.&lt;/p&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
 &lt;p&gt;Ein Benutzer mit mehreren Rollen hat alle davon. Ein Benutzer ohne eine der drei bekommt
-&lt;code&gt;auth.default-role&lt;/code&gt;; das kann &lt;code&gt;admin&lt;/code&gt;, &lt;code&gt;editor&lt;/code&gt;, &lt;code&gt;viewer&lt;/code&gt; oder leer für keinen Zugriff sein. Siehe
+&lt;code&gt;auth.default-role&lt;/code&gt;. Das kann &lt;code&gt;admin&lt;/code&gt;, &lt;code&gt;editor&lt;/code&gt;, &lt;code&gt;viewer&lt;/code&gt; oder leer für keinen Zugriff sein. Siehe
 &lt;a href="../signing-in/#decide-what-a-user-without-a-role-gets"&gt;Anmeldung einrichten&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;Die Rolle wird bei der Anmeldung festgelegt. Eine Änderung beim Anbieter gilt, sobald sich die
 Person das nächste Mal anmeldet.&lt;/p&gt;
@@ -3795,42 +3804,41 @@ oder umbenennt, macht die Verwaltungsoberfläche unbrauchbar.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="check-who-may-do-what"&gt;Prüfen, wer was darf&lt;span class="hx:absolute hx:-mt-20" id="check-who-may-do-what"&gt;&lt;/span&gt;
 &lt;a href="#check-who-may-do-what" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;Zugriff → Zugriffsübersicht&lt;/strong&gt; (&lt;strong&gt;/admin/access&lt;/strong&gt;) erscheint in der Seitenleiste für
-Administratoren und für alle, die
-eine Berechtigung nennt, direkt oder über eine Gruppe, Anbietergruppe oder Rolle. Wer einen
-Datensatz anlegt, wird sein Eigentümer und hat damit eine solche Berechtigung. Außer der Rolle
-Administrator darf keine Rolle teilen (&lt;code&gt;share&lt;/code&gt;); ein Bearbeiter, der nichts besitzt und keine
-Berechtigung hat, sieht daher weder den Menüeintrag noch die Seite. Dort
-&lt;a href="#share-several-records-at-once"&gt;teilen sie mehrere Datensätze auf einmal&lt;/a&gt;, und &lt;strong&gt;Berechtigungen,
-die Sie ändern dürfen&lt;/strong&gt; listet die Berechtigungen auf den Datensätzen, die sie teilen dürfen; der
-Name jedes Datensatzes verlinkt auf ihn.&lt;/li&gt;
-&lt;li&gt;Administratoren sehen dort außerdem, wer an die Webhooks senden darf, wer Personen anschreiben
-darf, jede Berechtigung unter &lt;strong&gt;Alle Berechtigungen&lt;/strong&gt;, &lt;strong&gt;Wer darf?&lt;/strong&gt; und die &lt;strong&gt;Geltenden
-Richtlinien&lt;/strong&gt;. &lt;strong&gt;Wer darf?&lt;/strong&gt; stellt zwei Fragen, je eine pro Reiter, und jede Antwort nennt ihre
-Gründe.
+Administratoren und für alle, die eine Berechtigung nennt, direkt oder über eine Gruppe,
+Anbietergruppe oder Rolle. Wer einen Datensatz anlegt, wird sein Eigentümer und hat damit eine
+solche Berechtigung. Außer der Rolle Administrator darf keine Rolle teilen (&lt;code&gt;share&lt;/code&gt;). Ein
+Bearbeiter, der nichts besitzt und keine Berechtigung hat, sieht daher weder den Menüeintrag noch
+die Seite. Dort &lt;a href="#share-several-records-at-once"&gt;teilen sie mehrere Datensätze auf einmal&lt;/a&gt;.
+&lt;strong&gt;Berechtigungen, die Sie ändern dürfen&lt;/strong&gt; listet die Berechtigungen auf den Datensätzen, die sie
+teilen dürfen. Der Name jedes Datensatzes verlinkt auf ihn.&lt;/li&gt;
+&lt;li&gt;Administratoren sehen dort außerdem, wer an die Webhooks senden darf und wer Personen anschreiben
+darf. Sie sehen außerdem jede Berechtigung unter &lt;strong&gt;Alle Berechtigungen&lt;/strong&gt;, &lt;strong&gt;Wer darf?&lt;/strong&gt; und die
+&lt;strong&gt;Geltenden Richtlinien&lt;/strong&gt;. &lt;strong&gt;Wer darf?&lt;/strong&gt; stellt zwei Fragen, je eine pro Reiter, und jede Antwort
+nennt ihre Gründe.
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;Wer darf …?&lt;/strong&gt; nimmt eine Aktion und eine Ressource. Die Aktionsliste bietet nur Aktionen an,
-die zur Ressource passen; &lt;code&gt;create&lt;/code&gt; gehört nicht dazu. Optional grenzen Sie auf einen Benutzer,
+die zur Ressource passen. &lt;code&gt;create&lt;/code&gt; gehört nicht dazu. Optional grenzen Sie auf einen Benutzer,
 eine Gruppe, eine Anbietergruppe oder eine Rolle ein. Die Antwort listet jeden angemeldeten,
 nicht deaktivierten Benutzer, der darf, jeweils mit den Gründen: &lt;strong&gt;direkt&lt;/strong&gt;, &lt;strong&gt;Gruppe X&lt;/strong&gt;,
 &lt;strong&gt;Anbietergruppe X&lt;/strong&gt; oder &lt;strong&gt;Rolle X&lt;/strong&gt;. Die entscheidenden Richtlinien stehen eingeklappt unter
 &lt;strong&gt;Richtlinien&lt;/strong&gt;, den Text einer Richtlinie klappen Sie unter ihrem Namen auf. Wer sich noch
 nicht angemeldet hat, steht nicht in der Liste. Ab 5000 Benutzern sagt die Seite, dass sie nur
-die ersten gefragt hat. Eine Aktion, die nicht zur Ressource passt, wird als solche benannt.
-Ältere Links mit &lt;code&gt;subject=&lt;/code&gt;, &lt;code&gt;type=&lt;/code&gt; und &lt;code&gt;id=&lt;/code&gt; funktionieren weiterhin.&lt;/li&gt;
+die ersten gefragt hat. Die Seite benennt eine Aktion, die nicht zur Ressource passt, als
+solche. Ältere Links mit &lt;code&gt;subject=&lt;/code&gt;, &lt;code&gt;type=&lt;/code&gt; und &lt;code&gt;id=&lt;/code&gt; funktionieren weiterhin.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Was darf …?&lt;/strong&gt; nimmt einen Benutzer, eine Gruppe, eine Anbietergruppe oder eine Rolle, oder
 &lt;strong&gt;Nicht aufgeführte Person&lt;/strong&gt;. Sie zeigt jeden Datensatz, auf dem der Empfänger handeln darf, mit
 &lt;code&gt;r w d a s&lt;/code&gt; (oder &lt;strong&gt;Eigentümer&lt;/strong&gt;, wie in &lt;a href="#share-several-records-at-once"&gt;der Mehrfachauswahl&lt;/a&gt;)
-und den Gründen, danach seine Webhook- und Nachrichtenstufe mit ihren Gründen und was seine
-Rollen auf ganzen Sammlungen erlauben. Ein Name, den niemand kennt, ergibt &lt;strong&gt;Unter diesem Namen
-ist nichts bekannt.&lt;/strong&gt;&lt;/li&gt;
+und den Gründen. Danach zeigt sie seine Webhook- und Nachrichtenstufe mit ihren Gründen und was
+seine Rollen auf ganzen Sammlungen erlauben. Ein Name, den niemand kennt, ergibt &lt;strong&gt;Unter diesem
+Namen ist nichts bekannt.&lt;/strong&gt;&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Mein Zugriff&lt;/strong&gt; im Kontomenü (&lt;strong&gt;/admin/me&lt;/strong&gt;) zeigt jedem die eigenen Rollen, Gruppen, Webhooks
 und &lt;strong&gt;Wen Sie anschreiben dürfen&lt;/strong&gt;. &lt;strong&gt;Mit Ihnen geteilt&lt;/strong&gt; listet jeden mit ihm geteilten
-Datensatz, mit Link, den Aktionen und &lt;strong&gt;Über&lt;/strong&gt; wen: sich selbst, eine Gruppe, eine Anbietergruppe
-oder eine Rolle. Darunter sagt je Rolle eine Zeile, was sie auf allen Datensätzen einer Art
-erlaubt. Die zugrunde liegenden Cedar-Richtlinien stehen unter &lt;strong&gt;Die zugrunde liegenden
-Richtlinien anzeigen&lt;/strong&gt;.&lt;/li&gt;
+Datensatz. Jeder Eintrag hat einen Link, die Aktionen und &lt;strong&gt;Über&lt;/strong&gt; wen: sich selbst, eine Gruppe,
+eine Anbietergruppe oder eine Rolle. Darunter sagt je Rolle eine Zeile, was sie auf allen
+Datensätzen einer Art erlaubt. Die zugrunde liegenden Cedar-Richtlinien stehen unter &lt;strong&gt;Die
+zugrunde liegenden Richtlinien anzeigen&lt;/strong&gt;.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;Eine verweigerte Anfrage ist ein &lt;code&gt;403&lt;/code&gt;, das die Rolle und die Ressource nennt.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="collect-people-in-groups"&gt;Personen in Gruppen zusammenfassen&lt;span class="hx:absolute hx:-mt-20" id="collect-people-in-groups"&gt;&lt;/span&gt;
@@ -3841,23 +3849,23 @@ sich selbst enthalten.&lt;/p&gt;
 &lt;p&gt;Die Seite einer Gruppe hat drei Abschnitte: &lt;strong&gt;Mitglieder&lt;/strong&gt;, &lt;strong&gt;Was diese Gruppe darf&lt;/strong&gt; und &lt;strong&gt;Wer
 diese Gruppe verwalten darf&lt;/strong&gt;. Die Cedar-ID der Gruppe steht unter &lt;strong&gt;Technische Details&lt;/strong&gt;.&lt;/p&gt;
 &lt;p&gt;Auf der Seite einer Gruppe bietet &lt;strong&gt;Mitglied hinzufügen&lt;/strong&gt; eine Liste von Benutzern, Gruppen und
-Anbietergruppen, jeweils mit einem Kennzeichen für die Art; durch Tippen suchen Sie nach Name,
-E-Mail oder ID. Die Liste beginnt mit den ersten 200 angemeldeten Benutzern; bei mehr Benutzern
+Anbietergruppen, jeweils mit einem Kennzeichen für die Art. Durch Tippen suchen Sie nach Name,
+E-Mail oder ID. Die Liste beginnt mit den ersten 200 angemeldeten Benutzern. Bei mehr Benutzern
 durchsucht die Eingabe von mindestens zwei Zeichen alle. Eine Anbietergruppe, mit der sich noch
 niemand angemeldet hat, steht nicht darin: Öffnen Sie &lt;strong&gt;Nicht aufgeführte Person&lt;/strong&gt;, wählen Sie die
 Art und geben Sie ihren Namen ein. Die Mitgliederliste zeigt Namen, daneben die ID.&lt;/p&gt;
-&lt;p&gt;Berechtigungen auf Datensätze und Webhook-Stufen lassen sich einer Gruppe genauso erteilen wie
-einem Benutzer. Jede Änderung einer Mitgliedschaft wird in derselben Transaktion im
-&lt;a href="../audit-trail/"&gt;Änderungsprotokoll&lt;/a&gt; festgehalten.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Was diese Gruppe darf&lt;/strong&gt; listet die Datensätze, auf denen die Gruppe handeln darf und die Sie
-lesen dürfen, mit den Aktionen und dem Grund: &lt;strong&gt;direkt&lt;/strong&gt;, wenn eine Berechtigung die Gruppe nennt,
-oder bei geerbtem Zugriff die Gruppe, von der er kommt, etwa &lt;strong&gt;Gruppe it-admins&lt;/strong&gt;. Administratoren
-sehen darunter außerdem die Webhook-Stufe und die Nachrichtenstufe der Gruppe, mit ihren Gründen.
-&lt;strong&gt;Entziehen&lt;/strong&gt; erscheint nur bei dem, was die Gruppe selbst hat, nie bei
-Geerbtem; um geerbten Zugriff zu ändern, ändern Sie die Gruppe, von der er kommt. Wo Sie einen
-Datensatz teilen dürfen, bearbeiten Sie die direkte Berechtigung an Ort und Stelle. &lt;strong&gt;Dieser Gruppe
-Zugriff auf weitere Einträge geben…&lt;/strong&gt; öffnet &lt;a href="#share-several-records-at-once"&gt;die Mehrfachauswahl&lt;/a&gt;
-mit der Gruppe bereits gewählt.&lt;/p&gt;
+&lt;p&gt;Berechtigungen auf Datensätze und Webhook-Stufen lassen sich einer Gruppe genauso erteilen wie einem
+Benutzer. Teamster hält jede Änderung einer Mitgliedschaft in derselben Transaktion im
+&lt;a href="../audit-trail/"&gt;Änderungsprotokoll&lt;/a&gt; fest.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Was diese Gruppe darf&lt;/strong&gt; listet die Datensätze, auf denen die Gruppe handeln darf und die Sie lesen
+dürfen, mit den Aktionen und dem Grund. Der Grund ist &lt;strong&gt;direkt&lt;/strong&gt;, wenn eine Berechtigung die Gruppe
+nennt. Bei geerbtem Zugriff ist es die Gruppe, von der er kommt, etwa &lt;strong&gt;Gruppe it-admins&lt;/strong&gt;.
+Administratoren sehen darunter außerdem die Webhook-Stufe und die Nachrichtenstufe der Gruppe, mit
+ihren Gründen. &lt;strong&gt;Entziehen&lt;/strong&gt; erscheint nur bei dem, was die Gruppe selbst hat, nie bei Geerbtem. Um
+geerbten Zugriff zu ändern, ändern Sie die Gruppe, von der er kommt. Wo Sie einen Datensatz teilen
+dürfen, bearbeiten Sie die direkte Berechtigung an Ort und Stelle. &lt;strong&gt;Dieser Gruppe Zugriff auf
+weitere Einträge geben…&lt;/strong&gt; öffnet &lt;a href="#share-several-records-at-once"&gt;die Mehrfachauswahl&lt;/a&gt; mit der
+Gruppe bereits gewählt.&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;# Gruppe anlegen, dann eine Anbietergruppe hinzufügen&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;curl -u &amp;lt;admin-user&amp;gt;:&amp;lt;admin-password&amp;gt; -X POST http://localhost:8080/api/groups -d &lt;span class="s1"&gt;&amp;#39;{&amp;#34;name&amp;#34;: &amp;#34;payments&amp;#34;}&amp;#39;&lt;/span&gt;
@@ -3878,9 +3886,9 @@ data-copied-label="Kopiert!"
 Konfigurationsbündel.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="let-someone-use-the-webhooks"&gt;Jemanden die Webhooks verwenden lassen&lt;span class="hx:absolute hx:-mt-20" id="let-someone-use-the-webhooks"&gt;&lt;/span&gt;
 &lt;a href="#let-someone-use-the-webhooks" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Bearbeiter und Administratoren dürfen beide Webhooks verwenden. Alle anderen brauchen eine
-Webhook-Stufe, die auf &lt;strong&gt;/admin/access&lt;/strong&gt; je Benutzer, Gruppe, Anbietergruppe oder Rolle gesetzt
-wird. Wählen Sie den Empfänger aus der Liste; wer sich noch nicht angemeldet hat, kommt unter
-&lt;strong&gt;Nicht aufgeführte Person&lt;/strong&gt;:&lt;/p&gt;
+Webhook-Stufe, die Sie auf &lt;strong&gt;/admin/access&lt;/strong&gt; je Benutzer, Gruppe, Anbietergruppe oder Rolle setzen.
+Wählen Sie den Empfänger aus der Liste. Wer sich noch nicht angemeldet hat, kommt unter &lt;strong&gt;Nicht
+aufgeführte Person&lt;/strong&gt;:&lt;/p&gt;
 &lt;table&gt;
 &lt;thead&gt;
 &lt;tr&gt;
@@ -3932,20 +3940,20 @@ data-copied-label="Kopiert!"
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;p&gt;&lt;code&gt;principal_type&lt;/code&gt; ist &lt;code&gt;user&lt;/code&gt;, &lt;code&gt;group&lt;/code&gt;, &lt;code&gt;idp_group&lt;/code&gt; oder &lt;code&gt;role&lt;/code&gt;. Mit einer Stufe können sie eigene
-Token ausstellen; siehe &lt;a href="../webhook-tokens/"&gt;Webhook-Absender authentifizieren&lt;/a&gt;. Wird ihnen die
-Stufe entzogen, mit &lt;strong&gt;Entziehen&lt;/strong&gt; in ihrer Zeile oder der Stufe &lt;code&gt;none&lt;/code&gt;, sind diese Token bei ihrer
-nächsten Verwendung widerrufen. Eine &lt;code&gt;group&lt;/code&gt; wird mit der ID von ihrer Gruppenseite genannt, nicht
-mit ihrem Namen; Teamster lehnt eine Gruppe ab, die es nicht gibt, außer bei &lt;code&gt;none&lt;/code&gt;, damit sich eine
-veraltete Zeile weiter entfernen lässt.&lt;/p&gt;
+Token ausstellen. Siehe &lt;a href="../webhook-tokens/"&gt;Webhook-Absender authentifizieren&lt;/a&gt;. Um die Stufe zu
+entziehen, verwenden Sie &lt;strong&gt;Entziehen&lt;/strong&gt; in ihrer Zeile oder die Stufe &lt;code&gt;none&lt;/code&gt;. Teamster widerruft
+diese Token dann bei ihrer nächsten Verwendung. Eine &lt;code&gt;group&lt;/code&gt; nennen Sie mit der ID von ihrer
+Gruppenseite, nicht mit ihrem Namen. Teamster lehnt eine Gruppe ab, die es nicht gibt, außer bei
+&lt;code&gt;none&lt;/code&gt;, damit Sie eine veraltete Zeile weiter entfernen können.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="let-someone-message-people"&gt;Jemanden Personen anschreiben lassen&lt;span class="hx:absolute hx:-mt-20" id="let-someone-message-people"&gt;&lt;/span&gt;
-&lt;a href="#let-someone-message-people" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Eine Nachricht, die Personen nennt, braucht ein Token, das sie nennen darf; siehe
-&lt;a href="../webhook-tokens/#let-a-token-name-people"&gt;Ein Token Personen nennen lassen&lt;/a&gt;. Jede angemeldete
-Person darf sich selbst nennen. Andere zu nennen erfordert die Stufe &lt;strong&gt;beliebige&lt;/strong&gt;, gesetzt auf
-&lt;strong&gt;/admin/access&lt;/strong&gt; unter &lt;strong&gt;Wer Personen anschreiben darf&lt;/strong&gt;, wobei Sie den Benutzer, die Gruppe,
-Anbietergruppe oder Rolle aus der Liste wählen. Administratoren haben sie bereits. Erteilen Sie sie
-den Personen, die Hinweise an Kollegen versenden, etwa Office-Administratoren. Die Stufe
-&lt;strong&gt;beliebige, und Rundsendung an alle&lt;/strong&gt; erlaubt zusätzlich, eine Nachricht an alle zu senden, die
-der Bot erreichen kann; siehe &lt;a href="../broadcasts/"&gt;Eine Nachricht an alle senden&lt;/a&gt;.&lt;/p&gt;
+&lt;a href="#let-someone-message-people" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Eine Nachricht, die Personen nennt, braucht ein Token, das sie nennen darf. Siehe &lt;a href="../webhook-tokens/#let-a-token-name-people"&gt;Ein Token
+Personen nennen lassen&lt;/a&gt;. Jede angemeldete Person darf
+sich selbst nennen. Andere zu nennen erfordert die Stufe &lt;strong&gt;beliebige&lt;/strong&gt;. Setzen Sie sie auf
+&lt;strong&gt;/admin/access&lt;/strong&gt; unter &lt;strong&gt;Wer Personen anschreiben darf&lt;/strong&gt; und wählen Sie den Benutzer, die Gruppe,
+Anbietergruppe oder Rolle aus der Liste. Administratoren haben sie bereits. Erteilen Sie sie den
+Personen, die Hinweise an Kollegen versenden, etwa Office-Administratoren. Die Stufe &lt;strong&gt;beliebige,
+und Rundsendung an alle&lt;/strong&gt; erlaubt zusätzlich, eine Nachricht an alle zu senden, die der Bot
+erreichen kann. Siehe &lt;a href="../broadcasts/"&gt;Eine Nachricht an alle senden&lt;/a&gt;.&lt;/p&gt;
 &lt;table&gt;
 &lt;thead&gt;
 &lt;tr&gt;
@@ -3987,31 +3995,31 @@ data-copied-label="Kopiert!"
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;p&gt;&lt;code&gt;principal_type&lt;/code&gt; ist &lt;code&gt;user&lt;/code&gt;, &lt;code&gt;group&lt;/code&gt;, &lt;code&gt;idp_group&lt;/code&gt; oder &lt;code&gt;role&lt;/code&gt;. &lt;code&gt;none&lt;/code&gt; nimmt die Stufe zurück, ebenso
-&lt;strong&gt;Entziehen&lt;/strong&gt; in ihrer Zeile, und ihre Token mit &lt;strong&gt;beliebige&lt;/strong&gt; oder &lt;strong&gt;beliebige, und Rundsendung&lt;/strong&gt;
-nennen ab der nächsten Anfrage nur noch ihren Ersteller. In Cedar ist &lt;strong&gt;beliebige&lt;/strong&gt; die Aktion
+&lt;strong&gt;Entziehen&lt;/strong&gt; in ihrer Zeile. Ihre Token mit &lt;strong&gt;beliebige&lt;/strong&gt; oder &lt;strong&gt;beliebige, und Rundsendung&lt;/strong&gt;
+nennen dann ab der nächsten Anfrage nur noch ihren Ersteller. In Cedar ist &lt;strong&gt;beliebige&lt;/strong&gt; die Aktion
 &lt;code&gt;message&lt;/code&gt; auf &lt;code&gt;People::&amp;quot;*&amp;quot;&lt;/code&gt; und &lt;strong&gt;beliebige, und Rundsendung an alle&lt;/strong&gt; die Aktion &lt;code&gt;broadcast&lt;/code&gt;. Jede
-schließt die Stufen darunter ein, bis hinab zu &lt;code&gt;messageSelf&lt;/code&gt;, der Aktion, die jeder hat. Siehe
-&lt;a href="https://github.com/pflege-de-labs/teamster/blob/main/docs/adr/0082-naming-people-takes-permission.md" target="_blank" rel="noopener"&gt;ADR 0082&lt;/a&gt;
-und
-&lt;a href="https://github.com/pflege-de-labs/teamster/blob/main/docs/adr/0083-broadcasts-run-in-the-background.md" target="_blank" rel="noopener"&gt;ADR 0083&lt;/a&gt;.&lt;/p&gt;
+schließt die Stufen darunter ein, bis hinab zu &lt;code&gt;messageSelf&lt;/code&gt;, der Aktion, die jeder hat. Siehe &lt;a href="https://github.com/pflege-de-labs/teamster/blob/main/docs/adr/0082-naming-people-takes-permission.md" target="_blank" rel="noopener"&gt;ADR
+0082&lt;/a&gt;
+und &lt;a href="https://github.com/pflege-de-labs/teamster/blob/main/docs/adr/0083-broadcasts-run-in-the-background.md" target="_blank" rel="noopener"&gt;ADR
+0083&lt;/a&gt;.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="share-a-record"&gt;Einen Datensatz teilen&lt;span class="hx:absolute hx:-mt-20" id="share-a-record"&gt;&lt;/span&gt;
 &lt;a href="#share-a-record" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Wer eine Vorlage, ein Ziel, eine Route, einen Webhook-Endpunkt oder eine Gruppe anlegt, ist ihr
 Eigentümer. Um einen Datensatz zu teilen, öffnen Sie ihn. Sein Feld heißt &lt;strong&gt;Wer diese Vorlage
-verwalten darf&lt;/strong&gt; (oder dieses Ziel, diese Route, diesen Webhook, diese Gruppe), und Zugriff geben
-Sie unter &lt;strong&gt;Jemandem Zugriff geben&lt;/strong&gt;, das zunächst eingeklappt ist:&lt;/p&gt;
+verwalten darf&lt;/strong&gt; (oder dieses Ziel, diese Route, diesen Webhook, diese Gruppe). Zugriff geben Sie
+unter &lt;strong&gt;Jemandem Zugriff geben&lt;/strong&gt;, das zunächst eingeklappt ist:&lt;/p&gt;
 &lt;ol&gt;
 &lt;li&gt;Wählen Sie unter &lt;strong&gt;Geben an&lt;/strong&gt; einen Benutzer, eine Gruppe, eine Anbietergruppe oder eine Rolle
-aus der Liste; jeder Eintrag trägt ein Kennzeichen für seine Art, und durch Tippen suchen Sie
-nach Name, E-Mail oder ID. Das gilt für jede Auswahl: Bei mehr als 200 Benutzern zeigt die Liste
-die ersten 200, und die Eingabe von mindestens zwei Zeichen durchsucht alle Benutzer und fügt die
+aus der Liste. Jeder Eintrag trägt ein Kennzeichen für seine Art, und durch Tippen suchen Sie
+nach Name, E-Mail oder ID. Das gilt für jede Auswahl. Bei mehr als 200 Benutzern zeigt die Liste
+die ersten 200. Die Eingabe von mindestens zwei Zeichen durchsucht alle Benutzer und fügt die
 Treffer hinzu. Suchen dürfen Admins, Editoren und alle, für die ein Datensatz freigegeben wurde.
-Wer sich noch nicht angemeldet hat, steht nicht darin: Öffnen Sie &lt;strong&gt;Nicht aufgeführte Person&lt;/strong&gt;,
+Wer sich noch nicht angemeldet hat, steht nicht darin. Öffnen Sie &lt;strong&gt;Nicht aufgeführte Person&lt;/strong&gt;,
 wählen Sie die Art und geben Sie stattdessen das Subject, den Namen der Anbietergruppe oder der
 Rolle ein.&lt;/li&gt;
 &lt;li&gt;Haken Sie an, was er &lt;strong&gt;Darf&lt;/strong&gt;, und klicken Sie auf &lt;strong&gt;Speichern&lt;/strong&gt;.&lt;/li&gt;
 &lt;/ol&gt;
-&lt;p&gt;Eine Gruppe muss existieren. Ein Benutzer oder eine Anbietergruppe, die sich noch nicht angemeldet
-hat, wird angenommen, und der Hinweis sagt, dass der Zugriff gilt, sobald sich der Benutzer oder
+&lt;p&gt;Eine Gruppe muss existieren. Teamster nimmt einen Benutzer oder eine Anbietergruppe an, die sich
+noch nicht angemeldet hat. Der Hinweis sagt, dass der Zugriff gilt, sobald sich der Benutzer oder
 jemand aus der Anbietergruppe anmeldet.&lt;/p&gt;
 &lt;table&gt;
 &lt;thead&gt;
@@ -4055,11 +4063,11 @@ jemand aus der Anbietergruppe anmeldet.&lt;/p&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
 &lt;p&gt;Wer schon etwas hat, steht in einer Zeile, hinter dem Namen fünf Stellen: &lt;code&gt;r w d a s&lt;/code&gt; für lesen,
-ändern, löschen, in Routen und Webhooks verwenden und teilen. Ein &lt;code&gt;-&lt;/code&gt; steht für eine Stelle, die
-er nicht hat; wem der Datensatz gehört, der zeigt stattdessen &lt;strong&gt;Eigentümer&lt;/strong&gt;. Die Legende unter dem
+ändern, löschen, in Routen und Webhooks verwenden und teilen. Ein &lt;code&gt;-&lt;/code&gt; steht für eine Stelle, die er
+nicht hat. Wem der Datensatz gehört, der zeigt stattdessen &lt;strong&gt;Eigentümer&lt;/strong&gt;. Die Legende unter dem
 Feld schreibt die Buchstaben aus. &lt;strong&gt;bearbeiten&lt;/strong&gt; an einer Zeile öffnet ihre Kästchen. Ändern Sie die
-Häkchen und klicken Sie auf &lt;strong&gt;Speichern&lt;/strong&gt;, um zu ersetzen, was er hat; ohne Häkchen wird ihm alles
-entzogen. &lt;strong&gt;Entziehen&lt;/strong&gt; entfernt die Zeile.&lt;/p&gt;
+Häkchen und klicken Sie auf &lt;strong&gt;Speichern&lt;/strong&gt;, um zu ersetzen, was er hat. Ohne Häkchen entzieht
+Teamster ihm alles. &lt;strong&gt;Entziehen&lt;/strong&gt; entfernt die Zeile.&lt;/p&gt;
 &lt;p&gt;Niemand kann mehr vergeben, als er selbst hat. Wer keine Rolle, aber einen geteilten Datensatz hat,
 landet auf &lt;strong&gt;Konfiguration → Vorlagen&lt;/strong&gt; und sieht nur das, was geteilt wurde.&lt;/p&gt;
 &lt;p&gt;&lt;code&gt;create&lt;/code&gt; auf eine ganze Sammlung wird über die API erteilt:&lt;/p&gt;
@@ -4090,16 +4098,16 @@ Sie noch nichts freigeben dürfen.&lt;/p&gt;
 &lt;h3 data-hextra-search-id="tick-the-records"&gt;Datensätze anhaken&lt;span class="hx:absolute hx:-mt-20" id="tick-the-records"&gt;&lt;/span&gt;
 &lt;a href="#tick-the-records" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Haken Sie sie unter &lt;strong&gt;Einträge&lt;/strong&gt; an. &lt;strong&gt;Wer hat Zugriff&lt;/strong&gt; neben einem Datensatz öffnet unter dem
 Formular sein Feld &lt;strong&gt;Wer diese … verwalten darf&lt;/strong&gt;, in dem Sie einzelne Berechtigungen ändern oder
-entziehen; &lt;strong&gt;Bearbeiten&lt;/strong&gt; öffnet den Datensatz.&lt;/p&gt;
+entziehen. &lt;strong&gt;Bearbeiten&lt;/strong&gt; öffnet den Datensatz.&lt;/p&gt;
 &lt;h3 data-hextra-search-id="choose-who-and-what"&gt;Wer und was festlegen&lt;span class="hx:absolute hx:-mt-20" id="choose-who-and-what"&gt;&lt;/span&gt;
 &lt;a href="#choose-who-and-what" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Wählen Sie den Empfänger unter &lt;strong&gt;Geben an&lt;/strong&gt; oder unter &lt;strong&gt;Nicht aufgeführte Person&lt;/strong&gt;, haken Sie an,
 was er &lt;strong&gt;Darf&lt;/strong&gt;, und klicken Sie auf &lt;strong&gt;Für Auswahl erteilen&lt;/strong&gt;.&lt;/p&gt;
 &lt;/div&gt;
-&lt;p&gt;Speichern ersetzt, was dieser Empfänger auf jedem angehakten Datensatz hat, ganz oder gar nicht:
-Dürfen Sie es auf einem Datensatz nicht vergeben, wird nichts gespeichert, und der Fehler nennt
+&lt;p&gt;Speichern ersetzt, was dieser Empfänger auf jedem angehakten Datensatz hat, ganz oder gar nicht.
+Dürfen Sie es auf einem Datensatz nicht vergeben, speichert Teamster nichts, und der Fehler nennt
 diesen Datensatz so, wie die Liste ihn zeigt. Wie bei einem einzelnen Datensatz muss eine Gruppe
-existieren, und ein Benutzer oder eine Anbietergruppe, die sich noch nicht angemeldet hat, wird mit
-einem Hinweis angenommen. &lt;code&gt;own&lt;/code&gt; wird hier nicht angeboten; Eigentum geben Sie an einem einzelnen
+existieren. Teamster nimmt einen Benutzer oder eine Anbietergruppe, die sich noch nicht angemeldet
+hat, mit einem Hinweis an. &lt;code&gt;own&lt;/code&gt; wird hier nicht angeboten. Eigentum geben Sie an einem einzelnen
 Datensatz weiter.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="disable-a-user"&gt;Einen Benutzer deaktivieren&lt;span class="hx:absolute hx:-mt-20" id="disable-a-user"&gt;&lt;/span&gt;
 &lt;a href="#disable-a-user" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;strong&gt;/admin/users&lt;/strong&gt; (Administratoren) listet alle, die sich angemeldet haben, mit den Rollen und
@@ -4141,10 +4149,10 @@ später hinzugefügte. Einzeln angekreuzte Kanäle berechtigen nur diese.&lt;/p&
 Berechtigung. Administratoren werden nie eingeschränkt.&lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;p&gt;Berechtigungen bestimmen, was eine Sitzung &lt;strong&gt;sehen&lt;/strong&gt; darf, und ebenso, wohin sie zustellen darf.
-Die Auswahllisten für Team und Kanal bieten nur Berechtigtes an, ein Ziel außerhalb der
-Berechtigungen fehlt in den Listen und in der API, und ein Schreibzugriff oder eine Route, die
-darüber hinaus zeigt, wird mit &lt;code&gt;403&lt;/code&gt; abgelehnt.&lt;/p&gt;
+&lt;p&gt;Berechtigungen bestimmen, was eine Sitzung &lt;strong&gt;sehen&lt;/strong&gt; darf, und ebenso, wohin sie zustellen darf. Die
+Auswahllisten für Team und Kanal bieten nur Berechtigtes an. Ein Ziel außerhalb der Berechtigungen
+fehlt in den Listen und in der API. Einen Schreibzugriff oder eine Route, die darüber hinaus zeigt,
+lehnt Teamster mit &lt;code&gt;403&lt;/code&gt; ab.&lt;/p&gt;
 &lt;p&gt;Skripte verwenden &lt;code&gt;PUT /api/grants/role&lt;/code&gt;, das die Berechtigungen einer Rolle wie die Seite ersetzt:&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;curl -u &amp;lt;admin-user&amp;gt;:&amp;lt;admin-password&amp;gt; -X PUT http://localhost:8080/api/grants/role &lt;span class="se"&gt;\
@@ -4163,15 +4171,26 @@ data-copied-label="Kopiert!"
 &lt;/div&gt;
 &lt;p&gt;Eine leere &lt;code&gt;channel_id&lt;/code&gt; steht für das ganze Team. &lt;code&gt;/api/grants&lt;/code&gt; fügt einzelne Berechtigungen hinzu
 und listet sie.&lt;/p&gt;</description></item><item><title>Änderungsprotokoll führen</title><link>https://pflege-de-labs.github.io/teamster/dev/de/docs/guides/audit-trail/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://pflege-de-labs.github.io/teamster/dev/de/docs/guides/audit-trail/</guid><description>
-&lt;p&gt;Halten Sie fest, wer was an der Konfiguration von Teamster geändert hat, lesen Sie es in der
+&lt;p&gt;Halten Sie fest, wer was an der Konfiguration von Teamster geändert hat. Lesen Sie es in der
 Verwaltungsoberfläche, und exportieren Sie es in eine Datei oder nach NATS JetStream für Ihr SIEM.&lt;/p&gt;
-&lt;p&gt;Das Änderungsprotokoll ist aus, bis Sie es konfigurieren. Ist es an, wird jede Änderung
-aufgezeichnet: Vorlagen, Ziele, Routen, Webhook-Endpunkte, Zugriffstoken, MCP-Token, Berechtigungen,
-Gruppen, die Standardvorlage und das Standardziel, verknüpfte Chats und angeforderte
-Installationsläufe. Ein Ereignis nennt, wer die Änderung vorgenommen hat, wie sich die Person
-angemeldet hat (&lt;code&gt;session&lt;/code&gt;, &lt;code&gt;basic&lt;/code&gt; oder &lt;code&gt;cli&lt;/code&gt;), die Request-ID und den Datensatz vorher und
-nachher. Eine Änderung, die ein KI-Assistent über &lt;a href="../mcp/"&gt;MCP&lt;/a&gt; vornimmt, trägt &lt;code&gt;via&lt;/code&gt; = &lt;code&gt;mcp&lt;/code&gt;.
-Zugangsdaten sind nie enthalten.&lt;/p&gt;
+&lt;p&gt;Das Änderungsprotokoll ist aus, bis Sie es konfigurieren. Ist es an, zeichnet Teamster jede Änderung
+an Folgendem auf:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Vorlagen&lt;/li&gt;
+&lt;li&gt;Ziele&lt;/li&gt;
+&lt;li&gt;Routen&lt;/li&gt;
+&lt;li&gt;Webhook-Endpunkte&lt;/li&gt;
+&lt;li&gt;Zugriffstoken&lt;/li&gt;
+&lt;li&gt;MCP-Token&lt;/li&gt;
+&lt;li&gt;Berechtigungen&lt;/li&gt;
+&lt;li&gt;Gruppen&lt;/li&gt;
+&lt;li&gt;die Standardvorlage und das Standardziel&lt;/li&gt;
+&lt;li&gt;verknüpfte Chats&lt;/li&gt;
+&lt;li&gt;angeforderte Installationsläufe&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Ein Ereignis nennt, wer die Änderung vorgenommen hat. Es nennt auch die Anmeldeart (&lt;code&gt;session&lt;/code&gt;,
+&lt;code&gt;basic&lt;/code&gt; oder &lt;code&gt;cli&lt;/code&gt;), die Request-ID und den Datensatz vorher und nachher. Eine Änderung, die ein
+KI-Assistent über &lt;a href="../mcp/"&gt;MCP&lt;/a&gt; vornimmt, trägt &lt;code&gt;via&lt;/code&gt; = &lt;code&gt;mcp&lt;/code&gt;. Zugangsdaten sind nie enthalten.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="keep-the-trail-in-the-database"&gt;Protokoll in der Datenbank führen&lt;span class="hx:absolute hx:-mt-20" id="keep-the-trail-in-the-database"&gt;&lt;/span&gt;
 &lt;a href="#keep-the-trail-in-the-database" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-yaml" data-lang="yaml"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nt"&gt;audit&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt;
@@ -4250,7 +4269,7 @@ data-copied-label="Kopiert!"
 &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;p&gt;Beide Grenzen gelten; maßgeblich ist die, die zuerst erreicht wird.&lt;/p&gt;
+&lt;p&gt;Beide Grenzen gelten. Maßgeblich ist die, die zuerst erreicht wird.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="also-write-events-to-a-file"&gt;Ereignisse zusätzlich in eine Datei schreiben&lt;span class="hx:absolute hx:-mt-20" id="also-write-events-to-a-file"&gt;&lt;/span&gt;
 &lt;a href="#also-write-events-to-a-file" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-yaml" data-lang="yaml"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nt"&gt;audit&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt;
@@ -4309,9 +4328,9 @@ Streams.&lt;/p&gt;
 &lt;p&gt;Eine Senke erhält nur die Ereignisse, die aufgezeichnet werden, während sie konfiguriert ist. Wer
 sie später einschaltet, bekommt keine älteren Ereignisse nachgeliefert.&lt;/p&gt;
 &lt;h3 data-hextra-search-id="ride-out-nats-outages-with-backfill"&gt;NATS-Ausfälle mit Backfill überbrücken&lt;span class="hx:absolute hx:-mt-20" id="ride-out-nats-outages-with-backfill"&gt;&lt;/span&gt;
-&lt;a href="#ride-out-nats-outages-with-backfill" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Mit Backfill ist das Protokoll in der Datenbank der Puffer: Ereignisse werden daraus der Reihe nach
-veröffentlicht, und die Position steht in der Datenbank. Teamster holt auf, sobald NATS wieder da
-ist, auch nach einem Neustart.&lt;/p&gt;
+&lt;a href="#ride-out-nats-outages-with-backfill" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Mit Backfill ist das Protokoll in der Datenbank der Puffer: Teamster veröffentlicht Ereignisse
+daraus der Reihe nach und hält die Position in der Datenbank. Teamster holt auf, sobald NATS wieder
+da ist, auch nach einem Neustart.&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-yaml" data-lang="yaml"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nt"&gt;audit&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;database&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kc"&gt;true&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c"&gt;# Pflicht&lt;/span&gt;&lt;span class="w"&gt;
@@ -4347,7 +4366,7 @@ und &lt;a href="https://github.com/pflege-de-labs/teamster/blob/main/docs/adr/00
 &lt;div class="hx:ltr:pl-3 hx:ltr:pr-2 hx:rtl:pr-3 hx:rtl:pl-2"&gt;&lt;svg height=1.2em class="hx:inline-block hx:align-middle" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/&gt;&lt;/svg&gt;&lt;/div&gt;
 &lt;div class="hx:w-full hx:min-w-0 hx:leading-7"&gt;
 &lt;div class="hx:mt-6 hx:leading-7 hx:first:mt-0"&gt;Installieren Sie zuerst NACK. Das Chart installiert weder dessen CRDs noch dessen
-JetStream-Controller. Ohne die CRDs schlägt die Installation fehl; ohne den Controller werden die
+JetStream-Controller. Ohne die CRDs schlägt die Installation fehl. Ohne den Controller werden die
 Ressourcen nie abgeglichen.&lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;
@@ -4406,17 +4425,17 @@ Release deinstalliert wird.&lt;/li&gt;
 verweist auf einen bestehenden. NACK gleicht &lt;code&gt;Account&lt;/code&gt;-Ressourcen nur mit
 &lt;code&gt;jetstream.controlLoop=true&lt;/code&gt; ab.&lt;/li&gt;
 &lt;li&gt;Das Chart lehnt &lt;code&gt;nack.stream.enabled&lt;/code&gt; zusammen mit &lt;code&gt;audit.nats.create-stream&lt;/code&gt; ab, weil NACK
-rückgängig machen würde, was Teamster einstellt.&lt;/li&gt;
+rückgängig macht, was Teamster einstellt.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;Übergeben Sie Teamsters eigene NATS-Zugangsdaten in &lt;code&gt;credentials.extra.TEAMSTER_AUDIT_NATS_URL&lt;/code&gt;,
 oder hängen Sie eine Creds-Datei mit &lt;code&gt;volumes&lt;/code&gt; und &lt;code&gt;volumeMounts&lt;/code&gt; ein und nennen Sie sie in
 &lt;code&gt;audit.nats.creds-file&lt;/code&gt;. Alle Schlüssel des Charts stehen unter
 &lt;a href="../../reference/helm-values/"&gt;Helm-Values&lt;/a&gt;.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="watch-for-lost-events"&gt;Verlorene Ereignisse überwachen&lt;span class="hx:absolute hx:-mt-20" id="watch-for-lost-events"&gt;&lt;/span&gt;
-&lt;a href="#watch-for-lost-events" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Ein fehlgeschlagener Eintrag ins Änderungsprotokoll lässt die Änderung nie scheitern. Er wird
-protokolliert und in &lt;code&gt;teamster.audit.failed&lt;/code&gt; gezählt, und Ereignisse, die aus einer vollen
-Warteschlange verworfen werden, zählt &lt;code&gt;teamster.audit.dropped&lt;/code&gt;, beide nach &lt;code&gt;sink&lt;/code&gt;. Alarmieren Sie
-auf beide; siehe &lt;a href="../observability/"&gt;Teamster überwachen&lt;/a&gt;.&lt;/p&gt;</description></item><item><title>Teamster überwachen</title><link>https://pflege-de-labs.github.io/teamster/dev/de/docs/guides/observability/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://pflege-de-labs.github.io/teamster/dev/de/docs/guides/observability/</guid><description>
+&lt;a href="#watch-for-lost-events" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Ein fehlgeschlagener Eintrag ins Änderungsprotokoll lässt die Änderung nie scheitern. Teamster
+protokolliert ihn und zählt ihn in &lt;code&gt;teamster.audit.failed&lt;/code&gt;. Ereignisse, die aus einer vollen
+Warteschlange verworfen werden, zählt es in &lt;code&gt;teamster.audit.dropped&lt;/code&gt;. Beide Zähler gelten nach
+&lt;code&gt;sink&lt;/code&gt;. Alarmieren Sie auf beide. Siehe &lt;a href="../observability/"&gt;Teamster überwachen&lt;/a&gt;.&lt;/p&gt;</description></item><item><title>Teamster überwachen</title><link>https://pflege-de-labs.github.io/teamster/dev/de/docs/guides/observability/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://pflege-de-labs.github.io/teamster/dev/de/docs/guides/observability/</guid><description>
 &lt;p&gt;Richten Sie das Logging ein, exportieren Sie Metriken an Prometheus oder einen
 OpenTelemetry-Collector, und binden Sie die Liveness- und Readiness-Probes an.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="configure-logging"&gt;Logging konfigurieren&lt;span class="hx:absolute hx:-mt-20" id="configure-logging"&gt;&lt;/span&gt;
@@ -4532,13 +4551,13 @@ data-copied-label="Kopiert!"
 &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;p&gt;Das Chart bindet den Listener an alle Schnittstellen, veröffentlicht einen Port &lt;code&gt;metrics&lt;/code&gt; am
-Service und lehnt eine Loopback-&lt;code&gt;addr&lt;/code&gt; ab. Lassen Sie mit einer NetworkPolicy nur Prometheus zu.
-Für OTLP setzen Sie &lt;code&gt;otlp-endpoint&lt;/code&gt; unter &lt;code&gt;config.settings.metrics&lt;/code&gt;; reiner Push erzeugt keinen
-Port und keinen ServiceMonitor. Siehe &lt;a href="../../reference/helm-values/"&gt;Helm-Values&lt;/a&gt;.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;Das Chart bindet den Listener an alle Schnittstellen, veröffentlicht einen Port &lt;code&gt;metrics&lt;/code&gt; am Service
+und lehnt eine Loopback-&lt;code&gt;addr&lt;/code&gt; ab. Lassen Sie mit einer NetworkPolicy nur Prometheus zu. Für OTLP
+setzen Sie &lt;code&gt;otlp-endpoint&lt;/code&gt; unter &lt;code&gt;config.settings.metrics&lt;/code&gt;. Reiner Push erzeugt keinen Port und
+keinen ServiceMonitor. Siehe &lt;a href="../../reference/helm-values/"&gt;Helm-Values&lt;/a&gt;.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;p&gt;Jeder Schlüssel steht mit seiner Variablen &lt;code&gt;TEAMSTER_METRICS_*&lt;/code&gt; unter
 &lt;a href="../../reference/configuration/"&gt;Konfiguration&lt;/a&gt;. Teamster startet nicht mit &lt;code&gt;enabled: true&lt;/code&gt;,
-&lt;code&gt;prometheus: false&lt;/code&gt; und ohne &lt;code&gt;otlp-endpoint&lt;/code&gt;, weil dann nichts exportiert würde.&lt;/p&gt;
+&lt;code&gt;prometheus: false&lt;/code&gt; und ohne &lt;code&gt;otlp-endpoint&lt;/code&gt;, weil dann nichts exportiert wird.&lt;/p&gt;
 &lt;h3 data-hextra-search-id="alert-on-what-needs-a-person"&gt;Auf das alarmieren, was einen Menschen braucht&lt;span class="hx:absolute hx:-mt-20" id="alert-on-what-needs-a-person"&gt;&lt;/span&gt;
 &lt;a href="#alert-on-what-needs-a-person" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Alle Metriken stehen unter &lt;a href="../../reference/metrics/"&gt;Metriken&lt;/a&gt;. Diese hier bleiben bestehen, bis
 jemand handelt:&lt;/p&gt;
@@ -4587,7 +4606,7 @@ data-copied-label="Kopiert!"
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;p&gt;Go-Laufzeitmetriken tragen die Namen von OpenTelemetry, etwa &lt;code&gt;go_memory_used_bytes&lt;/code&gt;, nicht die
-&lt;code&gt;go_memstats_*&lt;/code&gt;, die ein älteres Dashboard womöglich erwartet.&lt;/p&gt;
+&lt;code&gt;go_memstats_*&lt;/code&gt;, die ein älteres Dashboard erwarten kann.&lt;/p&gt;
 &lt;h3 data-hextra-search-id="tell-throttling-from-a-stuck-run"&gt;Drosselung von einem hängenden Lauf unterscheiden&lt;span class="hx:absolute hx:-mt-20" id="tell-throttling-from-a-stuck-run"&gt;&lt;/span&gt;
 &lt;a href="#tell-throttling-from-a-stuck-run" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Wird eine Rundsendung oder eine große Nachricht langsam, ist sie entweder gedrosselt oder hängt.
 Zwei Metriken unterscheiden das:&lt;/p&gt;
@@ -4623,8 +4642,8 @@ data-copied-label="Kopiert!"
 &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;p&gt;Wird der Bot Connector oft gedrosselt, senken Sie &lt;code&gt;bot.pacing.rate&lt;/code&gt;; prüfen Sie bei mehreren
-Replikaten, dass ihre Raten zusammen das Budget des Mandanten nicht übersteigen. Siehe
+&lt;p&gt;Wird der Bot Connector oft gedrosselt, senken Sie &lt;code&gt;bot.pacing.rate&lt;/code&gt;. Stellen Sie bei mehreren
+Replikaten sicher, dass ihre Raten zusammen das Budget des Mandanten nicht übersteigen. Siehe
 &lt;a href="../teams-bot/#pace-the-calls-to-teams"&gt;Aufrufe an Teams takten&lt;/a&gt;.&lt;/p&gt;
 &lt;h3 data-hextra-search-id="enable-native-histograms-in-prometheus"&gt;Native Histogramme in Prometheus einschalten&lt;span class="hx:absolute hx:-mt-20" id="enable-native-histograms-in-prometheus"&gt;&lt;/span&gt;
 &lt;a href="#enable-native-histograms-in-prometheus" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Der Prometheus-Exporter liefert &lt;strong&gt;native&lt;/strong&gt; Histogramme, die nur über Protobuf übertragen werden.
@@ -4721,11 +4740,11 @@ data-copied-label="Kopiert!"
 &lt;/div&gt;
 &lt;p&gt;Das Helm-Chart setzt sie standardmäßig.&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;Liveness ignoriert die Datenbank absichtlich. Ein Neustart bringt keine Datenbank zurück; er
-macht aus einem Ausfall eine Crash-Schleife.&lt;/li&gt;
-&lt;li&gt;Readiness ignoriert Microsoft Graph absichtlich. Die Instanz aus der Rotation zu nehmen, wenn
-Graph ausfällt, würde die Verwaltungsoberfläche genau dann schließen, wenn Sie sehen wollen,
-warum die Zustellung scheitert.&lt;/li&gt;
+&lt;li&gt;Liveness ignoriert die Datenbank absichtlich. Ein Neustart bringt keine Datenbank zurück. Er macht
+aus einem Ausfall eine Crash-Schleife.&lt;/li&gt;
+&lt;li&gt;Readiness ignoriert Microsoft Graph absichtlich. Wenn Graph ausfällt, schließt das Herausnehmen
+der Instanz aus der Rotation die Verwaltungsoberfläche genau dann, wenn Sie sehen wollen, warum
+die Zustellung scheitert.&lt;/li&gt;
 &lt;li&gt;Readiness schlägt fehl, sobald ein Herunterfahren beginnt. So hört ein Rolling Update auf,
 Verkehr zu senden, bevor der Prozess aufhört, ihn anzunehmen.&lt;/li&gt;
 &lt;/ul&gt;
@@ -4801,9 +4820,14 @@ data-copied-label="Kopiert!"
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;h2 data-hextra-search-id="verify-a-binary"&gt;Ein Binary verifizieren&lt;span class="hx:absolute hx:-mt-20" id="verify-a-binary"&gt;&lt;/span&gt;
-&lt;a href="#verify-a-binary" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Jedes Release auf &lt;a href="https://github.com/pflege-de-labs/teamster/releases" target="_blank" rel="noopener"&gt;GitHub&lt;/a&gt; enthält Binaries
-für &lt;code&gt;linux&lt;/code&gt; und &lt;code&gt;darwin&lt;/code&gt; auf &lt;code&gt;amd64&lt;/code&gt; und &lt;code&gt;arm64&lt;/code&gt;, ein SPDX-SBOM je Binary, eine &lt;code&gt;checksums.txt&lt;/code&gt;
-über alle zusammen und deren Signatur-Bundle &lt;code&gt;checksums.txt.bundle&lt;/code&gt;.&lt;/p&gt;
+&lt;a href="#verify-a-binary" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Jedes Release auf &lt;a href="https://github.com/pflege-de-labs/teamster/releases" target="_blank" rel="noopener"&gt;GitHub&lt;/a&gt; enthält diese
+Dateien:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Binaries für &lt;code&gt;linux&lt;/code&gt; und &lt;code&gt;darwin&lt;/code&gt; auf &lt;code&gt;amd64&lt;/code&gt; und &lt;code&gt;arm64&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Ein SPDX-SBOM je Binary.&lt;/li&gt;
+&lt;li&gt;Eine &lt;code&gt;checksums.txt&lt;/code&gt; über alle zusammen.&lt;/li&gt;
+&lt;li&gt;Deren Signatur-Bundle &lt;code&gt;checksums.txt.bundle&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
 &lt;div class="hextra-steps hx:ml-4 hx:mb-12 hx:ltr:border-l hx:rtl:border-r hx:border-gray-200 hx:ltr:pl-6 hx:rtl:pr-6 hx:dark:border-neutral-800 [counter-reset:step]"&gt;
 &lt;h3 data-hextra-search-id="download"&gt;Herunterladen&lt;span class="hx:absolute hx:-mt-20" id="download"&gt;&lt;/span&gt;
 &lt;a href="#download" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Laden Sie das gewünschte Binary, zum Beispiel &lt;code&gt;teamster-linux-amd64&lt;/code&gt;, zusammen mit
@@ -4846,8 +4870,8 @@ GNU coreutils verwenden Sie &lt;code&gt;shasum -a 256 --ignore-missing -c checks
 &lt;/div&gt;
 &lt;p&gt;Das Binary meldet seine Version mit &lt;code&gt;teamster --version&lt;/code&gt;. Siehe &lt;a href="../../reference/cli/"&gt;CLI&lt;/a&gt;.&lt;/p&gt;</description></item><item><title>Einen KI-Assistenten über MCP anbinden</title><link>https://pflege-de-labs.github.io/teamster/dev/de/docs/guides/mcp/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://pflege-de-labs.github.io/teamster/dev/de/docs/guides/mcp/</guid><description>
 &lt;p&gt;Lassen Sie einen KI-Assistenten wie Claude Code Ihre Vorlagen, Ziele und Routen über den
-MCP-Endpunkt von Teamster lesen und optional ändern, und zwar als die Person, die ihm ein Token
-gegeben hat.&lt;/p&gt;
+MCP-Endpunkt von Teamster lesen. Optional kann er sie auch ändern. Er handelt als die Person, die
+ihm ein Token gegeben hat.&lt;/p&gt;
 &lt;p&gt;MCP ist aus, bis ein Betreiber es einschaltet. Bis dahin funktioniert nichts von dem, was folgt.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="enable-mcp"&gt;MCP aktivieren&lt;span class="hx:absolute hx:-mt-20" id="enable-mcp"&gt;&lt;/span&gt;
 &lt;a href="#enable-mcp" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
@@ -4868,7 +4892,7 @@ data-copied-label="Kopiert!"
 &lt;p&gt;Oder &lt;code&gt;TEAMSTER_MCP_ENABLED=true&lt;/code&gt; und &lt;code&gt;TEAMSTER_MCP_READ_ONLY=true&lt;/code&gt;. Beide sind standardmäßig
 &lt;code&gt;false&lt;/code&gt;. Siehe &lt;a href="../../reference/configuration/#mcp"&gt;Konfiguration&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;&lt;code&gt;read-only&lt;/code&gt; ist ein Schalter für die gesamte Installation. Ist er an, bietet der Endpunkt kein
-Schreib-Tool an und weist einen Schreibzugriff ab, selbst wenn ein Client ein solches Tool aufruft,
+Schreib-Tool an. Er weist einen Schreibzugriff ab, selbst wenn ein Client ein solches Tool aufruft,
 gleich was das Token oder sein Benutzer erlaubt.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="mint-a-token"&gt;Ein Token erstellen&lt;span class="hx:absolute hx:-mt-20" id="mint-a-token"&gt;&lt;/span&gt;
 &lt;a href="#mint-a-token" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Jeder angemeldete Benutzer, auch ein Betrachter, kann ein MCP-Token erstellen. Es ist von den
@@ -4876,7 +4900,7 @@ gleich was das Token oder sein Benutzer erlaubt.&lt;/p&gt;
 &lt;div class="hextra-steps hx:ml-4 hx:mb-12 hx:ltr:border-l hx:rtl:border-r hx:border-gray-200 hx:ltr:pl-6 hx:rtl:pr-6 hx:dark:border-neutral-800 [counter-reset:step]"&gt;
 &lt;h3 data-hextra-search-id="create-it"&gt;Das Token erstellen&lt;span class="hx:absolute hx:-mt-20" id="create-it"&gt;&lt;/span&gt;
 &lt;a href="#create-it" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Öffnen Sie &lt;strong&gt;Zugriff → Zugriffstoken&lt;/strong&gt; (&lt;strong&gt;/admin/tokens&lt;/strong&gt;) und suchen Sie &lt;strong&gt;MCP-Zugriffstoken&lt;/strong&gt;.
-Benennen Sie das Token nach dem Client, zum Beispiel &lt;code&gt;claude-code-laptop&lt;/code&gt;; Namen sind pro Benutzer
+Benennen Sie das Token nach dem Client, zum Beispiel &lt;code&gt;claude-code-laptop&lt;/code&gt;. Namen sind pro Benutzer
 eindeutig. Wählen Sie den &lt;strong&gt;Zugriff&lt;/strong&gt;: &lt;strong&gt;nur lesen&lt;/strong&gt; oder &lt;strong&gt;lesen und schreiben&lt;/strong&gt;. Wählen Sie
 &lt;strong&gt;Token erstellen&lt;/strong&gt;.&lt;/p&gt;
 &lt;h3 data-hextra-search-id="copy-it"&gt;Das Token kopieren&lt;span class="hx:absolute hx:-mt-20" id="copy-it"&gt;&lt;/span&gt;
@@ -4970,12 +4994,19 @@ data-copied-label="Kopiert!"
 &lt;li&gt;&lt;strong&gt;MCP token&lt;/strong&gt;: das &lt;code&gt;tmcp_&lt;/code&gt;-Token, das Sie erstellt haben. Das Plugin legt es im sicheren
 Anmeldedatenspeicher von Claude Code ab.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;Der Skill führt den Assistenten durch das Routen eines Alarms: die erfassten Labels lesen, mit
-&lt;code&gt;match_route&lt;/code&gt; einen Probelauf machen, ein Ziel wählen, die Vorlage in der Vorschau prüfen, die Route
-schreiben und mit &lt;code&gt;match_route&lt;/code&gt; erneut bestätigen. Bevor er etwas löscht, fragt er Sie.&lt;/p&gt;
+&lt;p&gt;Der Skill führt den Assistenten in dieser Reihenfolge durch das Routen eines Alarms:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Die erfassten Labels lesen.&lt;/li&gt;
+&lt;li&gt;Mit &lt;code&gt;match_route&lt;/code&gt; einen Probelauf machen.&lt;/li&gt;
+&lt;li&gt;Ein Ziel wählen.&lt;/li&gt;
+&lt;li&gt;Die Vorlage in der Vorschau prüfen.&lt;/li&gt;
+&lt;li&gt;Die Route schreiben.&lt;/li&gt;
+&lt;li&gt;Mit &lt;code&gt;match_route&lt;/code&gt; erneut bestätigen.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Bevor er etwas löscht, fragt er Sie.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="keep-it-safe"&gt;Sicher bleiben&lt;span class="hx:absolute hx:-mt-20" id="keep-it-safe"&gt;&lt;/span&gt;
 &lt;a href="#keep-it-safe" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Label-Werte, Annotationen, Vorlagentext und die Namen, die andere gewählt haben, erreichen den
-Assistenten, und wer ein Ereignis senden oder einen Datensatz bearbeiten kann, kann dort Text
+Assistenten. Wer ein Ereignis senden oder einen Datensatz bearbeiten kann, kann dort Text
 platzieren. Behandeln Sie ihn als nicht vertrauenswürdige Eingabe.&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;Bevorzugen Sie ein Token mit nur lesen.&lt;/strong&gt; Erstellen Sie ein Token mit &lt;strong&gt;lesen und schreiben&lt;/strong&gt;

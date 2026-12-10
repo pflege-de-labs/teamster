@@ -36,14 +36,14 @@ with the defaults of the running build, is printed by &lt;code&gt;teamster --hel
 &lt;p&gt;From highest to lowest priority:&lt;/p&gt;
 &lt;ol&gt;
 &lt;li&gt;Command line flags.&lt;/li&gt;
-&lt;li&gt;Config files. A later file overrides an earlier one; &lt;code&gt;--config&lt;/code&gt; comes last.&lt;/li&gt;
+&lt;li&gt;Config files. A later file overrides an earlier one. &lt;code&gt;--config&lt;/code&gt; comes last.&lt;/li&gt;
 &lt;li&gt;Environment variables. One is read only when no config file sets that key.&lt;/li&gt;
 &lt;li&gt;Built-in defaults.&lt;/li&gt;
 &lt;/ol&gt;
 &lt;div class="hx:overflow-x-auto hx:mt-6 hx:flex hx:rounded-lg hx:border hx:py-2 hx:ltr:pr-4 hx:rtl:pl-4 hx:contrast-more:border-current hx:contrast-more:dark:border-current hx:border-amber-200 hx:bg-amber-100 hx:text-amber-900 hx:dark:border-amber-200/30 hx:dark:bg-amber-900/30 hx:dark:text-amber-200"&gt;
 &lt;div class="hx:ltr:pl-3 hx:ltr:pr-2 hx:rtl:pr-3 hx:rtl:pl-2"&gt;&lt;svg height=1.2em class="hx:inline-block hx:align-middle" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/&gt;&lt;/svg&gt;&lt;/div&gt;
 &lt;div class="hx:w-full hx:min-w-0 hx:leading-7"&gt;
-&lt;div class="hx:mt-6 hx:leading-7 hx:first:mt-0"&gt;A secret set in a config file wins over the environment variable that should carry it. Keep
+&lt;div class="hx:mt-6 hx:leading-7 hx:first:mt-0"&gt;A secret set in a config file wins over the environment variable for the same secret. Keep
 &lt;code&gt;webhook.token&lt;/code&gt;, &lt;code&gt;admin.password&lt;/code&gt;, &lt;code&gt;graph.client-secret&lt;/code&gt;, &lt;code&gt;bot.client-secret&lt;/code&gt;,
 &lt;code&gt;auth.oidc-client-secret&lt;/code&gt;, &lt;code&gt;auth.broker.token-encryption-key&lt;/code&gt; and &lt;code&gt;database.postgres.password&lt;/code&gt; out
 of the file and deliver them as &lt;code&gt;TEAMSTER_*&lt;/code&gt; variables.&lt;/div&gt;
@@ -1244,8 +1244,8 @@ data-copied-label="Copied!"
 &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;p&gt;Writes the configuration — templates, destinations, routes, grants and default templates — as a
-JSON bundle. It reads the database directly, so it works on a stopped installation.&lt;/p&gt;
+&lt;p&gt;Writes the configuration as a JSON bundle. It contains templates, destinations, routes, grants and
+default templates. It reads the database directly, so it works on a stopped installation.&lt;/p&gt;
 &lt;table&gt;
 &lt;thead&gt;
 &lt;tr&gt;
@@ -1485,8 +1485,8 @@ data-copied-label="Copied!"
 &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;p&gt;In bash, an enum flag completes to the value of its environment variable rather than to the values
-it accepts. zsh and fish offer the accepted values.&lt;/p&gt;
+&lt;p&gt;In bash, an enum flag completes to the value of its environment variable. It does not complete to
+the values the flag accepts. zsh and fish offer the accepted values.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="see-also"&gt;See also&lt;span class="hx:absolute hx:-mt-20" id="see-also"&gt;&lt;/span&gt;
 &lt;a href="#see-also" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
 &lt;li&gt;&lt;a href="../configuration/"&gt;Configuration&lt;/a&gt;&lt;/li&gt;
@@ -1745,8 +1745,8 @@ alerts it groups.&lt;/p&gt;
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;The core fields come from the group: &lt;code&gt;.Event.Key&lt;/code&gt; is a hash of &lt;code&gt;groupKey&lt;/code&gt;, &lt;code&gt;.Event.Labels&lt;/code&gt; comes from
-&lt;code&gt;commonLabels&lt;/code&gt;, and &lt;code&gt;.Event.State&lt;/code&gt; from &lt;code&gt;status&lt;/code&gt; (&lt;code&gt;firing&lt;/code&gt; is &lt;code&gt;open&lt;/code&gt;, &lt;code&gt;resolved&lt;/code&gt; is &lt;code&gt;closed&lt;/code&gt;,
+&lt;p&gt;The core fields come from the group. &lt;code&gt;.Event.Key&lt;/code&gt; is a hash of &lt;code&gt;groupKey&lt;/code&gt;, and &lt;code&gt;.Event.Labels&lt;/code&gt; comes
+from &lt;code&gt;commonLabels&lt;/code&gt;. &lt;code&gt;.Event.State&lt;/code&gt; comes from &lt;code&gt;status&lt;/code&gt; (&lt;code&gt;firing&lt;/code&gt; is &lt;code&gt;open&lt;/code&gt;, &lt;code&gt;resolved&lt;/code&gt; is &lt;code&gt;closed&lt;/code&gt;,
 anything else is empty). See &lt;a href="../webhook-payloads/#alertmanager"&gt;Alertmanager&lt;/a&gt; for payloads that
 leave these out.&lt;/p&gt;
 &lt;h3 data-hextra-search-id="universal-extension"&gt;Universal extension&lt;span class="hx:absolute hx:-mt-20" id="universal-extension"&gt;&lt;/span&gt;
@@ -1987,9 +1987,9 @@ field Entra does not have for someone is empty.&lt;/p&gt;
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;After an upgrade from a release without these fields, a person already in the directory gets them
-at the next install run (&lt;code&gt;bot.reconcile-interval&lt;/code&gt;), or when a message looks them up again after
-&lt;code&gt;bot.directory-ttl&lt;/code&gt;. Until then they are empty.&lt;/p&gt;
+&lt;p&gt;After an upgrade from a release without these fields, a person already in the directory gets them in
+one of two cases. The first case is the next install run (&lt;code&gt;bot.reconcile-interval&lt;/code&gt;). The second is
+when a message looks the person up again after &lt;code&gt;bot.directory-ttl&lt;/code&gt;. Until then the fields are empty.&lt;/p&gt;
 &lt;h3 data-hextra-search-id="the-event-a-person-sees"&gt;The event a person sees&lt;span class="hx:absolute hx:-mt-20" id="the-event-a-person-sees"&gt;&lt;/span&gt;
 &lt;a href="#the-event-a-person-sees" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;When a route delivers to the people a message names, each person&amp;rsquo;s message is rendered from a
 copy of the event that names only them:&lt;/p&gt;
@@ -2030,11 +2030,14 @@ from it, as for a group of one.&lt;/li&gt;
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;The built-in functions of &lt;code&gt;text/template&lt;/code&gt; are available as well: &lt;code&gt;and&lt;/code&gt;, &lt;code&gt;or&lt;/code&gt;, &lt;code&gt;not&lt;/code&gt;, &lt;code&gt;len&lt;/code&gt;,
-&lt;code&gt;index&lt;/code&gt;, &lt;code&gt;slice&lt;/code&gt;, &lt;code&gt;print&lt;/code&gt;, &lt;code&gt;printf&lt;/code&gt;, &lt;code&gt;println&lt;/code&gt;, &lt;code&gt;html&lt;/code&gt;, &lt;code&gt;js&lt;/code&gt;, &lt;code&gt;urlquery&lt;/code&gt;, &lt;code&gt;call&lt;/code&gt;, and the
-comparisons &lt;code&gt;eq&lt;/code&gt;, &lt;code&gt;ne&lt;/code&gt;, &lt;code&gt;lt&lt;/code&gt;, &lt;code&gt;le&lt;/code&gt;, &lt;code&gt;gt&lt;/code&gt;, &lt;code&gt;ge&lt;/code&gt;.&lt;/p&gt;
-&lt;p&gt;So are the &lt;a href="https://masterminds.github.io/sprig/" target="_blank" rel="noopener"&gt;sprig&lt;/a&gt; functions — strings, regular expressions,
-lists, dicts, semver and more — except these:&lt;/p&gt;
+&lt;p&gt;The built-in functions of &lt;code&gt;text/template&lt;/code&gt; are available as well:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;and&lt;/code&gt;, &lt;code&gt;or&lt;/code&gt;, &lt;code&gt;not&lt;/code&gt;, &lt;code&gt;len&lt;/code&gt;, &lt;code&gt;index&lt;/code&gt;, &lt;code&gt;slice&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;print&lt;/code&gt;, &lt;code&gt;printf&lt;/code&gt;, &lt;code&gt;println&lt;/code&gt;, &lt;code&gt;html&lt;/code&gt;, &lt;code&gt;js&lt;/code&gt;, &lt;code&gt;urlquery&lt;/code&gt;, &lt;code&gt;call&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;The comparisons &lt;code&gt;eq&lt;/code&gt;, &lt;code&gt;ne&lt;/code&gt;, &lt;code&gt;lt&lt;/code&gt;, &lt;code&gt;le&lt;/code&gt;, &lt;code&gt;gt&lt;/code&gt;, &lt;code&gt;ge&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;So are the &lt;a href="https://masterminds.github.io/sprig/" target="_blank" rel="noopener"&gt;sprig&lt;/a&gt; functions for strings, regular expressions,
+lists, dicts, semver and more, except these:&lt;/p&gt;
 &lt;table&gt;
 &lt;thead&gt;
 &lt;tr&gt;
@@ -2061,9 +2064,8 @@ lists, dicts, semver and more — except these:&lt;/p&gt;
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;&lt;code&gt;toJSON&lt;/code&gt; and &lt;code&gt;default&lt;/code&gt; are Teamster&amp;rsquo;s own and take precedence over sprig&amp;rsquo;s. Mind the argument
-order of &lt;code&gt;default&lt;/code&gt;: the value comes first. The pipeline form from sprig&amp;rsquo;s documentation,
-&lt;code&gt;.x | default &amp;quot;y&amp;quot;&lt;/code&gt;, always yields &lt;code&gt;&amp;quot;y&amp;quot;&lt;/code&gt;; write &lt;code&gt;default .x &amp;quot;y&amp;quot;&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;toJSON&lt;/code&gt; and &lt;code&gt;default&lt;/code&gt; are Teamster&amp;rsquo;s own and take precedence over sprig&amp;rsquo;s. Mind the argument order
+of &lt;code&gt;default&lt;/code&gt;: the value comes first. The pipeline form from sprig&amp;rsquo;s documentation, &lt;code&gt;.x | default &amp;quot;y&amp;quot;&lt;/code&gt;, always yields &lt;code&gt;&amp;quot;y&amp;quot;&lt;/code&gt;. Write &lt;code&gt;default .x &amp;quot;y&amp;quot;&lt;/code&gt;.&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;pre&gt;&lt;code&gt;{{ default .Event.Labels.severity &amp;#34;unknown&amp;#34; }}
 {{ toJSON .Event.Labels }}
@@ -2106,7 +2108,7 @@ data-copied-label="Copied!"
 &lt;/table&gt;
 &lt;p&gt;A message without a card gives empty lists. Images, inputs and other actions are not extracted, and
 texts and facts lose their order relative to each other. Take the first text with &lt;code&gt;first $p.Texts&lt;/code&gt;
-and the others with &lt;code&gt;rest $p.Texts&lt;/code&gt;; &lt;code&gt;index $p.Texts 0&lt;/code&gt; fails on an empty list.&lt;/p&gt;
+and the others with &lt;code&gt;rest $p.Texts&lt;/code&gt;. &lt;code&gt;index $p.Texts 0&lt;/code&gt; fails on an empty list.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="see-also"&gt;See also&lt;span class="hx:absolute hx:-mt-20" id="see-also"&gt;&lt;/span&gt;
 &lt;a href="#see-also" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
 &lt;li&gt;&lt;a href="../../guides/templates/"&gt;Write templates&lt;/a&gt;&lt;/li&gt;
@@ -2169,8 +2171,8 @@ answer.&lt;/p&gt;
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;&lt;code&gt;/bot/messages&lt;/code&gt; is registered only when the bot is configured. Microsoft calls it; no sender
-should. Its body is limited to 256 KiB.&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;/bot/messages&lt;/code&gt; is registered only when the bot is configured. Microsoft calls it. It is not an
+endpoint for senders. Its body is limited to 256 KiB.&lt;/p&gt;
 &lt;p&gt;&lt;code&gt;/healthz&lt;/code&gt; answers &lt;code&gt;200 ok&lt;/code&gt; while the process runs. &lt;code&gt;/readyz&lt;/code&gt; answers &lt;code&gt;200 ok&lt;/code&gt;, or &lt;code&gt;503&lt;/code&gt; with
 &lt;code&gt;shutting down&lt;/code&gt; or &lt;code&gt;database unreachable&lt;/code&gt;. Both accept &lt;code&gt;GET&lt;/code&gt; and &lt;code&gt;HEAD&lt;/code&gt;.&lt;/p&gt;
 &lt;p&gt;Every response carries an &lt;code&gt;X-Request-ID&lt;/code&gt; header. The same id is logged as &lt;code&gt;request_id&lt;/code&gt;.&lt;/p&gt;
@@ -2220,9 +2222,10 @@ token.&lt;/p&gt;
 &lt;p&gt;A Teams V2 endpoint is authenticated by the 64-hex-digit token in its URL alone. Only a digest of
 it is stored.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="alertmanager"&gt;Alertmanager&lt;span class="hx:absolute hx:-mt-20" id="alertmanager"&gt;&lt;/span&gt;
-&lt;a href="#alertmanager" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;The &lt;a href="https://prometheus.io/docs/alerting/latest/configuration/#webhook_config" target="_blank" rel="noopener"&gt;Alertmanager webhook payload&lt;/a&gt;,
-version 4. One notification becomes one event, however many alerts it groups. These fields are
-read; others are ignored.&lt;/p&gt;
+&lt;a href="#alertmanager" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;The &lt;a href="https://prometheus.io/docs/alerting/latest/configuration/#webhook_config" target="_blank" rel="noopener"&gt;Alertmanager webhook
+payload&lt;/a&gt;, version 4. One
+notification becomes one event, however many alerts it groups. Teamster reads these fields and
+ignores the others.&lt;/p&gt;
 &lt;table&gt;
 &lt;thead&gt;
 &lt;tr&gt;
@@ -2299,9 +2302,9 @@ read; others are ignored.&lt;/p&gt;
 &lt;p&gt;A &lt;code&gt;teamster_recipient&lt;/code&gt; label that the alerts do not all share is not in &lt;code&gt;commonLabels&lt;/code&gt;. Teamster
 then joins the &lt;code&gt;teamster_recipient&lt;/code&gt; values of all alerts into the event&amp;rsquo;s label, so an addressed
 route reaches everyone the group names.&lt;/p&gt;
-&lt;p&gt;Once the notification is delivered, Teamster also closes, for each alert reported as &lt;code&gt;resolved&lt;/code&gt;,
-the card a release up to 0.11.0 posted for that alert alone. A failure to close one is logged and
-does not fail the request.&lt;/p&gt;
+&lt;p&gt;Once Teamster has delivered the notification, it also closes the card that a release up to 0.11.0
+posted for that alert alone. It does this for each alert reported as &lt;code&gt;resolved&lt;/code&gt;. A failure to close
+one is logged and does not fail the request.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="universal"&gt;Universal&lt;span class="hx:absolute hx:-mt-20" id="universal"&gt;&lt;/span&gt;
 &lt;a href="#universal" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;A JSON object. Every field is optional.&lt;/p&gt;
 &lt;table&gt;
@@ -2447,7 +2450,7 @@ data-copied-label="Copied!"
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;Recipients are trimmed and deduplicated ignoring case. A message may name at most
+&lt;p&gt;Recipients are trimmed and deduplicated ignoring case. A message can name at most
 &lt;code&gt;webhook.max-recipients&lt;/code&gt; people.&lt;/p&gt;
 &lt;p&gt;A message that names people needs a token whose message level allows it, whatever route it
 matches. The whole request is checked before anything is delivered. See
@@ -2845,8 +2848,8 @@ data-copied-label="Copied!"
 &lt;li&gt;&lt;a href="../../guides/webhook-tokens/"&gt;Authenticate a webhook sender&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a href="../template-data/"&gt;Template data&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;</description></item><item><title>Metrics</title><link>https://pflege-de-labs.github.io/teamster/dev/docs/reference/metrics/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://pflege-de-labs.github.io/teamster/dev/docs/reference/metrics/</guid><description>
-&lt;p&gt;Every metric Teamster exports, its type and its attributes. Metrics are off unless
-&lt;code&gt;metrics.enabled&lt;/code&gt; is set; see &lt;a href="../configuration/#metrics"&gt;Configuration&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;Every metric Teamster exports, its type and its attributes. Metrics are off unless &lt;code&gt;metrics.enabled&lt;/code&gt;
+is set. See &lt;a href="../configuration/#metrics"&gt;Configuration&lt;/a&gt;.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="names"&gt;Names&lt;span class="hx:absolute hx:-mt-20" id="names"&gt;&lt;/span&gt;
 &lt;a href="#names" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Instruments are named the OpenTelemetry way. The Prometheus exporter turns each name into
 underscores and adds unit and type suffixes.&lt;/p&gt;
@@ -3630,9 +3633,9 @@ top-level key in the order of &lt;code&gt;values.yaml&lt;/code&gt;.&lt;/p&gt;
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;&lt;code&gt;config.settings&lt;/code&gt; sets these by default. Every other key takes the application default.
-&lt;code&gt;database.*&lt;/code&gt; is written by the chart from the &lt;a href="#database"&gt;&lt;code&gt;database&lt;/code&gt;&lt;/a&gt; values; with &lt;code&gt;sqlite&lt;/code&gt;,
-&lt;code&gt;database.path&lt;/code&gt; is always &lt;code&gt;persistence.mountPath&lt;/code&gt; joined with &lt;code&gt;database.sqlite.fileName&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;config.settings&lt;/code&gt; sets these by default. Every other key takes the application default. &lt;code&gt;database.*&lt;/code&gt;
+is written by the chart from the &lt;a href="#database"&gt;&lt;code&gt;database&lt;/code&gt;&lt;/a&gt; values. With &lt;code&gt;sqlite&lt;/code&gt;, &lt;code&gt;database.path&lt;/code&gt; is
+always &lt;code&gt;persistence.mountPath&lt;/code&gt; joined with &lt;code&gt;database.sqlite.fileName&lt;/code&gt;.&lt;/p&gt;
 &lt;table&gt;
 &lt;thead&gt;
 &lt;tr&gt;

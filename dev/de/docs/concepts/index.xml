@@ -13,8 +13,8 @@ von jedem Webhook, neben jeder anderen Wurzelroute, die zutrifft. Die Standardro
 Rückfallebene, sodass eine Wurzelroute ohne Selektor ihr nichts übrig lässt. Siehe
 &lt;a href="#fallbacks"&gt;Rückfallebenen&lt;/a&gt;.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;Bei einer Benachrichtigung aus Alertmanager sind es ihre &lt;code&gt;commonLabels&lt;/code&gt;, die Labels, die alle
-Alarme der Gruppe gemeinsam haben; bei einer Gruppe mit einem Alarm die Labels dieses Alarms. Bei
+&lt;p&gt;Bei einer Benachrichtigung aus Alertmanager sind es ihre &lt;code&gt;commonLabels&lt;/code&gt;: die Labels, die alle Alarme
+der Gruppe gemeinsam haben. Bei einer Gruppe mit einem Alarm sind es die Labels dieses Alarms. Bei
 einem universellen Ereignis sind es die Einträge seines &lt;code&gt;labels&lt;/code&gt;-Objekts.&lt;/p&gt;
 &lt;h3 data-hextra-search-id="the-teamster_source-label"&gt;Das Label &lt;code&gt;teamster_source&lt;/code&gt;&lt;span class="hx:absolute hx:-mt-20" id="the-teamster_source-label"&gt;&lt;/span&gt;
 &lt;a href="#the-teamster_source-label" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Vor dem Routing setzt Teamster das Label &lt;code&gt;teamster_source&lt;/code&gt; auf den Webhook, an dem das Ereignis
@@ -34,33 +34,34 @@ an die sie gepostet wurde, als &lt;code&gt;teamster_team&lt;/code&gt; und &lt;co
 Teamster entfernt alle drei aus den Labels eines Absenders an jedem anderen Webhook.&lt;/p&gt;
 &lt;p&gt;Teams-V2-Nachrichten werden wie jedes andere Ereignis geroutet. Jeder Teams-V2-Endpunkt hat eine
 verknüpfte Route, die diese drei Labels selektiert und mit der Vorlage des Endpunkts an sein Ziel
-zustellt. Sie wird mit dem Endpunkt angelegt, aktualisiert und gelöscht, und der Bereich &lt;strong&gt;Routen&lt;/strong&gt;
-kennzeichnet sie mit &lt;strong&gt;Verwaltet vom Webhook &lt;code&gt;&amp;lt;team&amp;gt;/&amp;lt;channel&amp;gt;&lt;/code&gt;&lt;/strong&gt;. Ihr Selektor, Zustellziel,
-Vorlage, übergeordnete Route, Standard-Markierung und die Einstellung „untergeordnete Routen stellen
-ebenfalls zu“ (siehe &lt;a href="#nested-routes"&gt;Verschachtelte Routen&lt;/a&gt;) sind gesperrt; Name, Priorität und
-die Markierung „verdrängend“ nicht. Sie können die Route nicht löschen, solange ihr Endpunkt besteht,
-und den Endpunkt nicht, solange die Route untergeordnete Routen hat.&lt;/p&gt;
+zustellt. Teamster legt sie mit dem Endpunkt an, aktualisiert und löscht sie mit ihm. Der Bereich
+&lt;strong&gt;Routen&lt;/strong&gt; kennzeichnet sie mit &lt;strong&gt;Verwaltet vom Webhook &lt;code&gt;&amp;lt;team&amp;gt;/&amp;lt;channel&amp;gt;&lt;/code&gt;&lt;/strong&gt;. Diese Felder der Route
+sind gesperrt: Selektor, Zustellziel, Vorlage, übergeordnete Route, Standard-Markierung und die
+Einstellung „untergeordnete Routen stellen ebenfalls zu“ (siehe &lt;a href="#nested-routes"&gt;Verschachtelte
+Routen&lt;/a&gt;). Name, Priorität und die Markierung „verdrängend“ können Sie ändern. Sie
+können die Route nicht löschen, solange ihr Endpunkt besteht, und den Endpunkt nicht, solange die
+Route untergeordnete Routen hat.&lt;/p&gt;
 &lt;p&gt;Weil die Nachricht durch das Routing läuft, stellt auch jede andere Route zu, die dieselben Labels
-selektiert. Siehe
-&lt;a href="../../guides/teams-v2-webhook/#send-the-messages-to-more-channels"&gt;Die Nachrichten an weitere Kanäle senden&lt;/a&gt;.
-Eine untergeordnete Route der verknüpften Route stellt immer zusätzlich zu ihr zu; der eigene Kanal
-des Endpunkts erhält die Nachricht also immer.&lt;/p&gt;
+selektiert. Siehe &lt;a href="../../guides/teams-v2-webhook/#send-the-messages-to-more-channels"&gt;Die Nachrichten an weitere Kanäle
+senden&lt;/a&gt;. Eine untergeordnete
+Route der verknüpften Route stellt immer zusätzlich zu ihr zu. Der eigene Kanal des Endpunkts erhält
+die Nachricht also immer.&lt;/p&gt;
 &lt;p&gt;Ein Endpunkt ohne verknüpfte Route, etwa einer aus einem früheren Release, postet direkt an sein
 Ziel. Teamster legt die fehlende Route beim Start an.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="root-routes-and-priority"&gt;Wurzelrouten und Priorität&lt;span class="hx:absolute hx:-mt-20" id="root-routes-and-priority"&gt;&lt;/span&gt;
 &lt;a href="#root-routes-and-priority" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Eine Route ohne übergeordnete Route ist eine Wurzelroute. Teamster wertet jede Wurzelroute aus, in
 absteigender Priorität, bei gleicher Priorität nach Namen sortiert. &lt;strong&gt;Jede Wurzelroute, deren
 Selektor zutrifft, stellt zu.&lt;/strong&gt; Die Priorität legt die Reihenfolge der Zustellungen und der Routen
-in der Verwaltungsoberfläche fest; sie lässt nicht einen Treffer einen anderen unterdrücken.&lt;/p&gt;
+in der Verwaltungsoberfläche fest. Ein Treffer unterdrückt keinen anderen.&lt;/p&gt;
 &lt;p&gt;Zwei unabhängige Wurzelrouten, die beide &lt;code&gt;severity=critical&lt;/code&gt; auswählen, lösen also beide aus. Soll
 eine Route eine andere ablösen, ordnen Sie sie unter dieser Route ein und machen sie verdrängend,
 wie im nächsten Abschnitt beschrieben.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="nested-routes"&gt;Verschachtelte Routen&lt;span class="hx:absolute hx:-mt-20" id="nested-routes"&gt;&lt;/span&gt;
-&lt;a href="#nested-routes" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Eine Route kann eine andere Route verfeinern. Eine untergeordnete Route wird nur betrachtet, wenn
-ihre übergeordnete zugetroffen hat, und greift, wenn auch ihr eigener Selektor zutrifft. Eine
-untergeordnete Route ohne Selektor erhält alles, was ihre übergeordnete erhält: So senden Sie alle
-Alarme einer Route in einen weiteren Kanal. Sie muss dennoch ein Ziel oder eine Vorlage ergänzen
-und kann nicht verdrängend sein; das Speichern wird abgewiesen.&lt;/p&gt;
+&lt;a href="#nested-routes" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Eine Route kann eine andere Route verfeinern. Teamster betrachtet eine untergeordnete Route nur,
+wenn ihre übergeordnete zugetroffen hat. Die untergeordnete Route greift, wenn auch ihr eigener
+Selektor zutrifft. Eine untergeordnete Route ohne Selektor erhält alles, was ihre übergeordnete
+erhält: So senden Sie alle Alarme einer Route in einen weiteren Kanal. Sie muss dennoch ein Ziel
+oder eine Vorlage ergänzen und kann nicht verdrängend sein. Sonst weist Teamster das Speichern ab.&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;Zusätzlich.&lt;/strong&gt; Standardmäßig stellt eine zutreffende untergeordnete Route zusätzlich zu ihrer
 übergeordneten zu.&lt;/li&gt;
@@ -70,21 +71,20 @@ eine derselben Art.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Vererbung.&lt;/strong&gt; Eine untergeordnete Route ohne eigenes Zustellziel oder ohne eigene Vorlage
 übernimmt die des nächsten Vorfahren. „Dieselbe Karte an einen weiteren Kanal“ ist eine
 untergeordnete Route, in der ein einziges Feld gesetzt ist.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Ersetzen verhindern.&lt;/strong&gt; Setzen Sie bei einer Route das Häkchen bei
-&lt;strong&gt;Untergeordnete Routen stellen zusätzlich zu dieser Route zu, nie an ihrer Stelle&lt;/strong&gt;, und jede
-untergeordnete Route darunter stellt zusätzlich zu ihr zu. Das Speichern einer verdrängenden
-untergeordneten Route unter einer solchen Route wird mit &lt;code&gt;route &amp;quot;&amp;lt;name&amp;gt;&amp;quot; keeps its own deliveries, so a child route can only deliver as well as it&lt;/code&gt; abgewiesen. Hat die Route bereits
-verdrängende untergeordnete Routen, können Sie das Häkchen trotzdem setzen: Sie stellen dann
-zusätzlich zu ihr zu, und die Routenliste zeigt sie als &lt;em&gt;zusätzlich zur übergeordneten&lt;/em&gt;. Das
-Häkchen schützt nur diese Route; eine verdrängende Enkelroute ersetzt weiterhin ihre eigene
-übergeordnete Route. In der API heißt das Feld &lt;code&gt;no_greedy_children&lt;/code&gt;, und Export und Import
-übernehmen es.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Ersetzen verhindern.&lt;/strong&gt; Setzen Sie bei einer Route das Häkchen bei &lt;strong&gt;Untergeordnete Routen
+stellen zusätzlich zu dieser Route zu, nie an ihrer Stelle&lt;/strong&gt;. Dann stellt jede untergeordnete
+Route darunter zusätzlich zu ihr zu. Wenn Sie unter einer solchen Route eine verdrängende
+untergeordnete Route speichern, weist Teamster sie mit &lt;code&gt;route &amp;quot;&amp;lt;name&amp;gt;&amp;quot; keeps its own deliveries, so a child route can only deliver as well as it&lt;/code&gt; ab. Auch wenn die Route bereits verdrängende
+untergeordnete Routen hat, können Sie das Häkchen setzen. Diese stellen dann zusätzlich zu ihr zu,
+und die Routenliste zeigt sie als &lt;em&gt;zusätzlich zur übergeordneten&lt;/em&gt;. Das Häkchen schützt nur diese
+Route. Eine verdrängende Enkelroute ersetzt weiterhin ihre eigene übergeordnete Route. In der API
+heißt das Feld &lt;code&gt;no_greedy_children&lt;/code&gt;, und Export und Import übernehmen es.&lt;/li&gt;
 &lt;li&gt;Jede zutreffende untergeordnete Route stellt zu, nicht nur die erste.&lt;/li&gt;
 &lt;li&gt;Routen lassen sich höchstens fünf Ebenen tief verschachteln.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;Eine Route mit untergeordneten Routen lässt sich nicht löschen. Entfernen Sie zuerst die
-untergeordneten Routen oder hängen Sie sie um: Eine verwaiste Route würde zur Wurzelroute und auf
-Alarme zutreffen, die ihre übergeordnete Route bisher herausgefiltert hat.&lt;/p&gt;
+untergeordneten Routen oder hängen Sie sie um. Eine verwaiste Route wird zur Wurzelroute und trifft
+auf Alarme zu, die ihre übergeordnete Route bisher herausgefiltert hat.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="targets"&gt;Zustellziele&lt;span class="hx:absolute hx:-mt-20" id="targets"&gt;&lt;/span&gt;
 &lt;a href="#targets" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Eine Route stellt an genau eine Art von Zustellziel zu:&lt;/p&gt;
 &lt;table&gt;
@@ -110,63 +110,69 @@ Alarme zutreffen, die ihre übergeordnete Route bisher herausgefiltert hat.&lt;/
 &lt;/tbody&gt;
 &lt;/table&gt;
 &lt;p&gt;Eine Wurzelroute muss ein Zustellziel nennen. Eine untergeordnete Route, die das Zustellziel ihrer
-übergeordneten übernimmt, muss eine andere Vorlage verwenden, sonst brächte sie nichts hinzu. Als
-Person kann eine Route nur Ihren eigenen Chat nennen, es sei denn, Sie sind Administrator.&lt;/p&gt;
+übergeordneten übernimmt, muss eine andere Vorlage verwenden. Sonst bringt sie nichts hinzu. Wenn
+Sie kein Administrator sind, kann eine Route als Person nur Ihren eigenen Chat nennen.&lt;/p&gt;
 &lt;p&gt;Wer Routen bearbeiten darf, darf auch eine Route an &lt;strong&gt;Jede in der Nachricht genannte Person&lt;/strong&gt;
-anlegen. Wen sie erreicht, entscheidet der Absender, nicht die Route: Ein Token, das nur seinen
-Ersteller nennen darf, erreicht über sie nur diesen, wie weit der Selektor auch gefasst ist. Siehe
-&lt;a href="../../guides/direct-messages/"&gt;Nachrichten an einzelne Personen senden&lt;/a&gt;.&lt;/p&gt;
+anlegen. Wen sie erreicht, entscheidet der Absender, nicht die Route. Ein Token, das nur seinen
+Ersteller nennen darf, erreicht über die Route nur diesen Ersteller. Das gilt für jeden Selektor,
+auch für einen weit gefassten. Siehe &lt;a href="../../guides/direct-messages/"&gt;Nachrichten an einzelne Personen
+senden&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;Routen gelten allerdings global. Eine solche Route trifft auf jede Nachricht zu, die ihr Selektor
 erfasst, gleich von welchem Absender, und rendert sie mit der Vorlage ihres Autors. Eine Route mit
 weit gefasstem Selektor, etwa &lt;code&gt;{&amp;quot;teamster_source&amp;quot;: &amp;quot;universal&amp;quot;}&lt;/code&gt;, sendet daher den Personen, die
 andere Absender nennen, eine zusätzliche Nachricht mit den Worten ihres Autors. Sie erreicht
-niemanden, den diese Absender nicht ohnehin anschreiben dürften. Solche Routen finden Sie im
+niemanden, den diese Absender nicht ohnehin anschreiben dürfen. Solche Routen finden Sie im
 &lt;a href="#seeing-the-routes"&gt;Routing-Bild&lt;/a&gt; und im &lt;a href="../../guides/audit-trail/"&gt;Änderungsprotokoll&lt;/a&gt;.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="fallbacks"&gt;Rückfallebenen&lt;span class="hx:absolute hx:-mt-20" id="fallbacks"&gt;&lt;/span&gt;
 &lt;a href="#fallbacks" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Trifft keine Wurzelroute zu, fällt Teamster in zwei Stufen zurück:&lt;/p&gt;
 &lt;ol&gt;
 &lt;li&gt;&lt;strong&gt;Die Standardroute.&lt;/strong&gt; Eine als Standard markierte Wurzelroute wird nur verwendet, wenn keine
 andere Wurzelroute zugetroffen hat. Sie löst nie neben einem echten Treffer aus.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Das globale Standardziel.&lt;/strong&gt; Wenn nichts zugetroffen hat und es keine Standardroute gibt, auch
-wenn überhaupt keine Routen existieren, geht das Ereignis an das globale Standardziel. Das erste
-Ziel, das Sie anlegen, wird dazu, und ein Administrator kann ein anderes Ziel zum Standard
-machen. Seine Vorlage wählen Sie in seiner Zeile im Bereich &lt;strong&gt;Routen&lt;/strong&gt;; ohne Vorlage sendet es
-eine eingebaute Nachricht.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Das globale Standardziel.&lt;/strong&gt; Wenn nichts zugetroffen hat und es keine Standardroute gibt, geht
+das Ereignis an das globale Standardziel. Das gilt auch, wenn überhaupt keine Routen existieren.
+Das erste Ziel, das Sie anlegen, wird zum globalen Standardziel. Ein Administrator kann ein
+anderes Ziel zum Standard machen. Seine Vorlage wählen Sie in seiner Zeile im Bereich &lt;strong&gt;Routen&lt;/strong&gt;.
+Ohne Vorlage sendet es eine eingebaute Nachricht.&lt;/li&gt;
 &lt;/ol&gt;
-&lt;p&gt;Nur wenn überhaupt kein Ziel existiert, wird ein Ereignis nirgendwohin zugestellt.&lt;/p&gt;
+&lt;p&gt;Nur wenn überhaupt kein Ziel existiert, stellt Teamster ein Ereignis nirgendwohin zu.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="seeing-the-routes"&gt;Die Routen ansehen&lt;span class="hx:absolute hx:-mt-20" id="seeing-the-routes"&gt;&lt;/span&gt;
 &lt;a href="#seeing-the-routes" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;code&gt;/admin/routing&lt;/code&gt; zeichnet den Weg eines Ereignisses. Der Graph füllt die Seite und liest sich von
-links nach rechts: die Webhooks und Teams-V2-Endpunkte, an denen Ereignisse ankommen, die Routen,
-ihre untergeordneten Routen in einer Spalte rechts daneben, und die Kanäle und Personen, an die sie
-zustellen.&lt;/p&gt;
+links nach rechts, in diesen Spalten:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Die Webhooks und Teams-V2-Endpunkte, an denen Ereignisse ankommen.&lt;/li&gt;
+&lt;li&gt;Die Routen.&lt;/li&gt;
+&lt;li&gt;Ihre untergeordneten Routen, in einer Spalte rechts daneben.&lt;/li&gt;
+&lt;li&gt;Die Kanäle und Personen, an die die Routen zustellen.&lt;/li&gt;
+&lt;/ul&gt;
 &lt;p&gt;Jede Spalte außer der ersten ist so geordnet, dass sich möglichst wenige Linien kreuzen. Der Knoten
-&lt;strong&gt;Global default&lt;/strong&gt; und die Standardroute stehen oben in der Routenspalte, damit die Linien, die
-Ereignisse ohne passende Route nehmen, gerade oben entlang verlaufen. Die Spalte zeigt deshalb nicht
-die Reihenfolge, in der die Routen ausgewertet werden: Die Priorität einer Route steht an ihrer
-Beschriftung (zum Beispiel &lt;code&gt;· p100&lt;/code&gt;) und in ihrer Hover-Karte, und der Bereich &lt;strong&gt;Routen&lt;/strong&gt; listet die
+&lt;strong&gt;Global default&lt;/strong&gt; und die Standardroute stehen oben in der Routenspalte. So verlaufen die Linien
+von Ereignissen ohne passende Route gerade oben entlang. Die Spalte zeigt deshalb nicht die
+Reihenfolge, in der Teamster die Routen auswertet. Die Priorität einer Route steht an ihrer
+Beschriftung (zum Beispiel &lt;code&gt;· p100&lt;/code&gt;) und in ihrer Hover-Karte. Der Bereich &lt;strong&gt;Routen&lt;/strong&gt; listet die
 Routen in der Reihenfolge ihrer Auswertung. In der Zielspalte können Kanäle und Personen gemischt
 stehen.&lt;/p&gt;
-&lt;p&gt;Verbindungen mit denselben Vorgängern teilen sich eine Spur, wie in einem Liniennetzplan. Jede
-Linie hat die Farbe des Webhooks oder Teams-V2-Endpunkts, von dem ihre Alarme stammen, und eine
-Linie, die Alarme mehrerer Webhooks trägt, verläuft als mehrere Stränge nebeneinander. Auf dem Tab
-&lt;strong&gt;Vorlagen&lt;/strong&gt; ist stattdessen die Vorlage die Farbe.&lt;/p&gt;
-&lt;p&gt;Eine Linie, die eine Spalte überspringt, etwa eine Route, die an ihren untergeordneten Routen vorbei
-direkt in einen Kanal zustellt, läuft in einer eigenen Zeile durch diese Spalte und kreuzt so nie
-die Beschriftung eines Knotens. Linien eines Knotens derselben Art teilen sich diese Zeile, bis sie
-sich in ihrer letzten Spalte trennen. Eine lange Beschriftung wird mit einer Ellipse gekürzt, bevor
-die Linien der nächsten Spalte beginnen; fahren Sie über den Knoten, um den vollen Namen zu sehen.&lt;/p&gt;
+&lt;p&gt;Verbindungen mit denselben Vorgängern teilen sich eine Spur, wie in einem Liniennetzplan. Jede Linie
+hat die Farbe des Webhooks oder Teams-V2-Endpunkts, von dem ihre Alarme stammen. Eine Linie mit
+Alarmen mehrerer Webhooks verläuft als mehrere Stränge nebeneinander. Auf dem Tab &lt;strong&gt;Vorlagen&lt;/strong&gt; ist
+stattdessen die Vorlage die Farbe.&lt;/p&gt;
+&lt;p&gt;Manche Linien überspringen eine Spalte, zum Beispiel wenn eine Route an ihren untergeordneten Routen
+vorbei direkt in einen Kanal zustellt. Eine solche Linie läuft in einer eigenen Zeile durch diese
+Spalte. So kreuzt sie nie die Beschriftung eines Knotens. Linien eines Knotens derselben Art teilen
+sich diese Zeile, bis sie sich in ihrer letzten Spalte trennen. Teamster kürzt eine lange
+Beschriftung mit einer Ellipse, bevor die Linien der nächsten Spalte beginnen. Den vollen Namen
+sehen Sie, wenn Sie über den Knoten fahren.&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;Ein Symbol zeigt, was ein Knoten ist: ein Winkel für einen Webhook, ein doppelter Winkel für
-einen Teams-V2-Endpunkt, eine Gabelung für eine Route, ein Pfeil in einen Balken für ein Ziel,
-eine Person für einen Chat und &lt;code&gt;@&lt;/code&gt; für jeden, der in der Nachricht genannt wird. Fehlende Knoten
-(rot) und Teams ohne installierte Teams-App (gelb) haben eigene Markierungen.&lt;/li&gt;
-&lt;li&gt;Eine Route zeigt die Labels, die sie auswählt, oder &lt;em&gt;no selector — matches every alert&lt;/em&gt;, und die
-Vorlage, mit der sie rendert; eine geerbte Vorlage ist gekennzeichnet. Die Routenliste sagt bei
-einem leeren Selektor &lt;strong&gt;trifft auf jeden Alarm zu&lt;/strong&gt; und bei einer Standardroute mit Selektor
-&lt;strong&gt;fängt auf, was keine andere Route trifft&lt;/strong&gt;.&lt;/li&gt;
-&lt;li&gt;Eine gestrichelte Linie zwischen zwei Routen ist eine untergeordnete Route, die ihre
-übergeordnete verfeinert. Sie endet in einem Balken, wenn die untergeordnete Route &lt;em&gt;statt&lt;/em&gt; der
-übergeordneten zustellt; sonst stellt sie &lt;em&gt;zusätzlich&lt;/em&gt; zu ihr zu. Eine gepunktete Linie ist ein
+&lt;li&gt;Ein Symbol zeigt, was ein Knoten ist. Ein Winkel ist ein Webhook, ein doppelter Winkel ein
+Teams-V2-Endpunkt. Eine Gabelung ist eine Route, ein Pfeil in einen Balken ein Ziel. Eine Person
+ist ein Chat, und &lt;code&gt;@&lt;/code&gt; ist jeder, der in der Nachricht genannt wird. Fehlende Knoten (rot) und
+Teams ohne installierte Teams-App (gelb) haben eigene Markierungen.&lt;/li&gt;
+&lt;li&gt;Eine Route zeigt die Labels, die sie auswählt, oder &lt;em&gt;no selector — matches every alert&lt;/em&gt;. Sie zeigt
+auch die Vorlage, mit der sie rendert. Eine geerbte Vorlage ist gekennzeichnet. Die Routenliste
+sagt bei einem leeren Selektor &lt;strong&gt;trifft auf jeden Alarm zu&lt;/strong&gt; und bei einer Standardroute mit
+Selektor &lt;strong&gt;fängt auf, was keine andere Route trifft&lt;/strong&gt;.&lt;/li&gt;
+&lt;li&gt;Eine gestrichelte Linie zwischen zwei Routen ist eine untergeordnete Route, die ihre übergeordnete
+verfeinert. Sie endet in einem Balken, wenn die untergeordnete Route &lt;em&gt;statt&lt;/em&gt; der übergeordneten
+zustellt. Sonst stellt sie &lt;em&gt;zusätzlich&lt;/em&gt; zu ihr zu. Eine gepunktete Linie ist ein
 Teams-V2-Endpunkt, der ohne Routing direkt in seinen Kanal postet.&lt;/li&gt;
 &lt;li&gt;Eine Route, die auf ein gelöschtes Ziel oder eine gelöschte Person zeigt, erscheint als
 fehlender Knoten.&lt;/li&gt;
@@ -176,23 +182,23 @@ neben der nichts steht, wird nicht verwendet. Direkt öffnen Sie ihn mit
 &lt;/ul&gt;
 &lt;p&gt;Linien tragen keinen Text. Fahren Sie über einen Knoten oder eine Linie, um zu sehen, was sie ist
 und tut: Selektor, Priorität, Vorlage und Warnungen der Route sowie eine Vorschau ihrer
-Verbindungen. Klicken Sie einen Knoten an, oder fokussieren Sie ihn mit &lt;code&gt;Tab&lt;/code&gt; und drücken Sie
-&lt;code&gt;Enter&lt;/code&gt;, um den Graphen nur mit diesem Knoten, allem, was zu ihm führt, und allem, wohin er führt,
-neu zu zeichnen. Die Farben bleiben die des ganzen Graphen. Klicken Sie in diesem Ausschnitt einen
-Knoten an, wird dessen Pfad gezeichnet. Zurück zum ganzen Graphen kommen Sie, indem Sie auf den
-Hintergrund klicken, &lt;code&gt;Esc&lt;/code&gt; drücken oder &lt;strong&gt;Ganzen Graphen zeigen&lt;/strong&gt; nutzen; die Schaltfläche erscheint
-nur, solange ein Ausschnitt gezeichnet ist. Ziehen Sie den Hintergrund zum Verschieben, scrollen Sie
-zum Zoomen und nutzen Sie &lt;strong&gt;Alles zeigen&lt;/strong&gt;, um das Gezeichnete einzupassen. Knoten lassen sich nicht
-verschieben. Die Info-Schaltfläche (ⓘ) erklärt, wie Sie den Graphen lesen: Darüberfahren öffnet sie,
-ein Klick hält sie fest, &lt;code&gt;Esc&lt;/code&gt; schließt sie.&lt;/p&gt;
-&lt;p&gt;Tragen Sie &lt;code&gt;key=value&lt;/code&gt;-Labels unter &lt;strong&gt;Welche Routen treffen zu?&lt;/strong&gt; ein, um zu fragen, welche Routen
-ein bestimmtes Ereignis nehmen würde. Jede Route, die zustellt, wird genannt und begründet (eine
-Route ohne Selektor sagt, dass sie jeden Alarm nimmt), und ihr Weg bleibt hervorgehoben, während
+Verbindungen. Um den Graphen um einen Knoten neu zu zeichnen, klicken Sie den Knoten an. Oder
+fokussieren Sie ihn mit &lt;code&gt;Tab&lt;/code&gt; und drücken Sie &lt;code&gt;Enter&lt;/code&gt;. Der neue Graph zeigt nur diesen Knoten,
+alles, was zu ihm führt, und alles, wohin er führt. Die Farben bleiben die des ganzen Graphen.
+Klicken Sie in diesem Ausschnitt einen Knoten an, wird dessen Pfad gezeichnet. Zurück zum ganzen
+Graphen kommen Sie, indem Sie auf den Hintergrund klicken, &lt;code&gt;Esc&lt;/code&gt; drücken oder &lt;strong&gt;Ganzen Graphen
+zeigen&lt;/strong&gt; nutzen. Die Schaltfläche erscheint nur, solange ein Ausschnitt gezeichnet ist. Ziehen Sie
+den Hintergrund zum Verschieben, scrollen Sie zum Zoomen und nutzen Sie &lt;strong&gt;Alles zeigen&lt;/strong&gt;, um das
+Gezeichnete einzupassen. Knoten lassen sich nicht verschieben. Die Info-Schaltfläche (ⓘ) erklärt,
+wie Sie den Graphen lesen: Darüberfahren öffnet sie, ein Klick hält sie fest, &lt;code&gt;Esc&lt;/code&gt; schließt sie.&lt;/p&gt;
+&lt;p&gt;Um zu sehen, welche Routen ein Ereignis nimmt, tragen Sie seine &lt;code&gt;key=value&lt;/code&gt;-Labels unter &lt;strong&gt;Welche
+Routen treffen zu?&lt;/strong&gt; ein. Die Antwort nennt und begründet jede Route, die zustellt. Eine Route ohne
+Selektor sagt, dass sie jeden Alarm nimmt. Der Weg jeder solchen Route bleibt hervorgehoben, während
 der Rest verblasst.&lt;/p&gt;
-&lt;p&gt;Das Label-Feld und die &lt;strong&gt;Legende&lt;/strong&gt; schweben über dem Graphen. Ziehen Sie sie an ihrem Titel,
-klappen Sie sie ein oder aus (&lt;strong&gt;Ein- oder ausklappen&lt;/strong&gt;), oder blenden Sie sie aus (&lt;strong&gt;Ausblenden&lt;/strong&gt;)
-und holen Sie sie über die Schaltflächen oben links zurück. Die Legende startet eingeklappt. Ihr
-Browser merkt sich, wo Sie sie abgelegt haben.&lt;/p&gt;
+&lt;p&gt;Das Label-Feld und die &lt;strong&gt;Legende&lt;/strong&gt; schweben über dem Graphen. Ziehen Sie sie an ihrem Titel, oder
+klappen Sie sie ein oder aus (&lt;strong&gt;Ein- oder ausklappen&lt;/strong&gt;). Sie können sie auch ausblenden
+(&lt;strong&gt;Ausblenden&lt;/strong&gt;) und über die Schaltflächen oben links zurückholen. Die Legende startet eingeklappt.
+Ihr Browser merkt sich, wo Sie sie abgelegt haben.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="related"&gt;Verwandte Themen&lt;span class="hx:absolute hx:-mt-20" id="related"&gt;&lt;/span&gt;
 &lt;a href="#related" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
 &lt;li&gt;Wie eine zugestellte Karte aktualisiert und aufgelöst wird:
@@ -200,12 +206,12 @@ Browser merkt sich, wo Sie sie abgelegt haben.&lt;/p&gt;
 &lt;li&gt;Was eine Vorlage sieht: &lt;a href="../../reference/template-data/"&gt;Vorlagendaten&lt;/a&gt;.&lt;/li&gt;
 &lt;/ul&gt;</description></item><item><title>Lebenszyklus eines Alarms</title><link>https://pflege-de-labs.github.io/teamster/dev/de/docs/concepts/alert-lifecycle/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://pflege-de-labs.github.io/teamster/dev/de/docs/concepts/alert-lifecycle/</guid><description>
 &lt;p&gt;Teamster merkt sich, welche Nachricht es zu welchem Alarm gesendet hat. Nur deshalb kann es eine
-Karte aktualisieren, solange ein Alarm aktiv ist, und sie ändern, wenn der Alarm aufgelöst wird,
-statt jedes Mal eine neue Karte zu posten.&lt;/p&gt;
+Karte aktualisieren, solange ein Alarm aktiv ist. Wenn der Alarm aufgelöst wird, ändert es dieselbe
+Karte. Es postet also nicht jedes Mal eine neue Karte.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="events-and-keys"&gt;Ereignisse und Keys&lt;span class="hx:absolute hx:-mt-20" id="events-and-keys"&gt;&lt;/span&gt;
 &lt;a href="#events-and-keys" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Jeder Webhook wird in ein &lt;em&gt;Ereignis&lt;/em&gt; umgewandelt. Eine Alertmanager-Benachrichtigung ist ein
-Ereignis, gleich wie viele Alarme Alertmanager darin gruppiert hat, sodass sich die Gruppe eine
-Karte teilt; ein Aufruf des universellen Webhooks ist ein Ereignis.&lt;/p&gt;
+Ereignis, gleich wie viele Alarme Alertmanager darin gruppiert hat. Die Gruppe teilt sich also eine
+Karte. Ein Aufruf des universellen Webhooks ist ein Ereignis.&lt;/p&gt;
 &lt;p&gt;Der &lt;strong&gt;Key&lt;/strong&gt; eines Ereignisses gibt an, welches frühere Ereignis es fortsetzt:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;Alertmanager: der &lt;code&gt;groupKey&lt;/code&gt; der Benachrichtigung. Jede Benachrichtigung für die Gruppe setzt
@@ -258,8 +264,8 @@ geändert haben, über die sie kam.&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;In einem Kanal&lt;/strong&gt; wird die Karte ein letztes Mal bearbeitet und zeigt den aufgelösten Zustand.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;In einem Chat&lt;/strong&gt; sendet Teamster eine neue Nachricht. Teams benachrichtigt bei einer Bearbeitung
-niemanden; eine an Ort und Stelle geschlossene Karte ließe die Person in Rufbereitschaft nie
-erfahren, dass der Alarm aufgelöst ist.&lt;/li&gt;
+niemanden. Eine an Ort und Stelle geschlossene Karte sagt der Person in Rufbereitschaft nie, dass
+der Alarm aufgelöst ist.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;Danach wird der gespeicherte Datensatz gelöscht. Ein geschlossenes Ereignis für einen Key ohne
 offene Nachricht stellt nichts zu.&lt;/p&gt;
@@ -292,7 +298,7 @@ es wieder.&lt;/li&gt;
 dasselbe Ereignis zweimal gleichzeitig an, etwa bei zwei Replikaten, gewinnt eines und postet. Das
 andere erhält ein &lt;code&gt;502&lt;/code&gt;, und seine Wiederholung bearbeitet die Karte, die der Gewinner gepostet hat.&lt;/p&gt;
 &lt;p&gt;Einen Anspruch, den ein abgestürzter Prozess hinterlassen hat, übernimmt der nächste Versuch, sobald
-&lt;code&gt;max(30s, 3 × bot.timeout-sec)&lt;/code&gt; vergangen ist. Es gibt keinen Aufräumjob; die Wiederherstellung
+&lt;code&gt;max(30s, 3 × bot.timeout-sec)&lt;/code&gt; vergangen ist. Es gibt keinen Aufräumjob. Die Wiederherstellung
 geschieht bei der nächsten Zustellung.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="related"&gt;Verwandte Themen&lt;span class="hx:absolute hx:-mt-20" id="related"&gt;&lt;/span&gt;
 &lt;a href="#related" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
@@ -300,10 +306,10 @@ geschieht bei der nächsten Zustellung.&lt;/p&gt;
 &lt;li&gt;Die Felder der Nutzdaten: &lt;a href="../../reference/webhook-payloads/"&gt;Webhook-Nutzdaten&lt;/a&gt;.&lt;/li&gt;
 &lt;li&gt;Zustellergebnisse als Metriken: &lt;a href="../../reference/metrics/"&gt;Metriken&lt;/a&gt;.&lt;/li&gt;
 &lt;/ul&gt;</description></item><item><title>Rollen und Eigentum</title><link>https://pflege-de-labs.github.io/teamster/dev/de/docs/concepts/ownership/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://pflege-de-labs.github.io/teamster/dev/de/docs/concepts/ownership/</guid><description>
-&lt;p&gt;Teamster entscheidet in zwei Ebenen, wer was darf: eine &lt;strong&gt;Rolle&lt;/strong&gt;, die aus Ihrem Identitätsanbieter
-kommt und für die gesamte Konfiguration gilt, und &lt;strong&gt;Berechtigungen an einzelnen Datensätzen&lt;/strong&gt;, die
-Eigentümer vergeben. Beide werden als &lt;a href="https://www.cedarpolicy.com/" target="_blank" rel="noopener"&gt;Cedar&lt;/a&gt;-Richtlinien ausgewertet,
-die in das Binary eingebaut sind. Wie Sie Rollen zuweisen, Datensätze teilen und Gruppen verwalten,
+&lt;p&gt;Teamster entscheidet in zwei Ebenen, wer was darf. Eine &lt;strong&gt;Rolle&lt;/strong&gt; kommt aus Ihrem Identitätsanbieter
+und gilt für die gesamte Konfiguration. &lt;strong&gt;Berechtigungen an einzelnen Datensätzen&lt;/strong&gt; vergeben die
+Eigentümer. Beide werden als &lt;a href="https://www.cedarpolicy.com/" target="_blank" rel="noopener"&gt;Cedar&lt;/a&gt;-Richtlinien ausgewertet, die in
+das Binary eingebaut sind. Wie Sie Rollen zuweisen, Datensätze teilen und Gruppen verwalten,
 beschreibt &lt;a href="../../guides/roles/"&gt;Rollen und Zugriff verwalten&lt;/a&gt;.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="roles"&gt;Rollen&lt;span class="hx:absolute hx:-mt-20" id="roles"&gt;&lt;/span&gt;
 &lt;a href="#roles" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Drei Rollen sind eingebaut; jede schließt die darunterliegende ein:&lt;/p&gt;
@@ -329,13 +335,13 @@ beschreibt &lt;a href="../../guides/roles/"&gt;Rollen und Zugriff verwalten&lt;/
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;&lt;strong&gt;Rollen werden eins zu eins über den Namen zugeordnet.&lt;/strong&gt; Eine Rolle &lt;code&gt;editor&lt;/code&gt; beim Anbieter ist
-die Teamster-Rolle &lt;code&gt;editor&lt;/code&gt;. Eine Rolle mit einem anderen Namen, etwa &lt;code&gt;auditor&lt;/code&gt;, kommt unter ihrem
-eigenen Namen an. Sie gewährt nichts, solange keine Richtlinie sie nennt; deshalb ist es sicher,
+&lt;p&gt;&lt;strong&gt;Rollen werden eins zu eins über den Namen zugeordnet.&lt;/strong&gt; Eine Rolle &lt;code&gt;editor&lt;/code&gt; beim Anbieter ist die
+Teamster-Rolle &lt;code&gt;editor&lt;/code&gt;. Eine Rolle mit einem anderen Namen, etwa &lt;code&gt;auditor&lt;/code&gt;, kommt unter ihrem
+eigenen Namen an. Sie gewährt nichts, solange keine Richtlinie sie nennt. Deshalb ist es sicher,
 alle Rollen durchzureichen.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Die Rolle wird bei der Anmeldung festgelegt&lt;/strong&gt; und reist mit der Sitzung. Eine Änderung beim
-Anbieter gilt ab der nächsten Anmeldung der Person. Wer in seinem Claim keine der drei Rollen
-trägt, erhält &lt;code&gt;auth.default-role&lt;/code&gt;; bleibt der Wert leer, meldet sich die Person ohne Zugriff an.&lt;/p&gt;
+Anbieter gilt ab der nächsten Anmeldung der Person. Wer in seinem Claim keine der drei Rollen trägt,
+erhält &lt;code&gt;auth.default-role&lt;/code&gt;. Bleibt der Wert leer, meldet sich die Person ohne Zugriff an.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Die lokale Anmeldung ist immer Administrator.&lt;/strong&gt; Sie ist der Weg zurück, wenn der
 Identitätsanbieter ausgefallen oder sein Claim falsch ist.&lt;/p&gt;
 &lt;h3 data-hextra-search-id="narrowing-a-role-to-teams-and-channels"&gt;Eine Rolle auf Teams und Kanäle einschränken&lt;span class="hx:absolute hx:-mt-20" id="narrowing-a-role-to-teams-and-channels"&gt;&lt;/span&gt;
@@ -399,24 +405,24 @@ wie an einen Benutzer, sodass der Zugriff der Mitgliedschaft folgt. Gruppen lass
 verschachteln, aber eine Gruppe kann nie sich selbst enthalten.&lt;/p&gt;
 &lt;p&gt;Gruppen gehören zu einer Installation: Ein Konfigurationspaket nimmt sie nicht mit.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="webhook-access"&gt;Zugriff auf Webhooks&lt;span class="hx:absolute hx:-mt-20" id="webhook-access"&gt;&lt;/span&gt;
-&lt;a href="#webhook-access" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;An einen Webhook zu senden ist eine eigene Berechtigung. Bearbeiter und Administratoren dürfen
-beide Webhooks verwenden. Alle anderen brauchen eine Webhook-Stufe, die ihnen, ihrer Gruppe oder
-ihrer Rolle gewährt wurde: &lt;strong&gt;keine&lt;/strong&gt;, &lt;strong&gt;Alertmanager&lt;/strong&gt;, &lt;strong&gt;Universal&lt;/strong&gt;, &lt;strong&gt;beide Webhooks&lt;/strong&gt; oder
-&lt;strong&gt;beide, und Token verwalten&lt;/strong&gt;; letztere Stufe verwaltet zusätzlich die Token aller.&lt;/p&gt;
+&lt;a href="#webhook-access" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;An einen Webhook zu senden ist eine eigene Berechtigung. Bearbeiter und Administratoren dürfen beide
+Webhooks verwenden. Alle anderen brauchen eine Webhook-Stufe, die ihnen, ihrer Gruppe oder ihrer
+Rolle gewährt wurde: &lt;strong&gt;keine&lt;/strong&gt;, &lt;strong&gt;Alertmanager&lt;/strong&gt;, &lt;strong&gt;Universal&lt;/strong&gt;, &lt;strong&gt;beide Webhooks&lt;/strong&gt; oder &lt;strong&gt;beide,
+und Token verwalten&lt;/strong&gt;. Letztere Stufe verwaltet zusätzlich die Token aller.&lt;/p&gt;
 &lt;p&gt;Ein Webhook-Token sendet nur dorthin, wohin sein Ersteller senden darf, und das wird bei jeder
 Anfrage erneut geprüft. Wird der Ersteller deaktiviert oder verliert er seine Stufe, sind seine
 Token sofort widerrufen. Siehe
 &lt;a href="../../guides/webhook-tokens/"&gt;Einen Webhook-Absender authentifizieren&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;Personen in einer Nachricht zu nennen ist ebenfalls eine Berechtigung. Jeder darf sich selbst
-nennen; andere zu nennen erfordert eine Freigabe, die Administratoren haben. Ein Token nennt
+nennen. Andere zu nennen erfordert eine Freigabe, die Administratoren haben. Ein Token nennt
 Personen nur, soweit seine eigene Nachrichtenstufe und die Berechtigung seines Erstellers es beide
-erlauben. Siehe
-&lt;a href="../../guides/roles/#let-someone-message-people"&gt;Jemanden Personen anschreiben lassen&lt;/a&gt;.&lt;/p&gt;
+erlauben. Siehe &lt;a href="../../guides/roles/#let-someone-message-people"&gt;Jemanden Personen anschreiben
+lassen&lt;/a&gt;.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="every-change-is-recorded"&gt;Jede Änderung wird aufgezeichnet&lt;span class="hx:absolute hx:-mt-20" id="every-change-is-recorded"&gt;&lt;/span&gt;
-&lt;a href="#every-change-is-recorded" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Änderungen an Berechtigungen, Gruppenmitgliedschaften und deaktivierten Benutzern werden in das
-Änderungsprotokoll geschrieben. Eine Änderung einer Gruppenmitgliedschaft wird in derselben
-Transaktion aufgezeichnet: Lässt sich der Eintrag nicht schreiben, findet die Änderung nicht statt.
-Siehe &lt;a href="../../guides/audit-trail/"&gt;Ein Änderungsprotokoll führen&lt;/a&gt;.&lt;/p&gt;</description></item><item><title>Architektur</title><link>https://pflege-de-labs.github.io/teamster/dev/de/docs/concepts/architecture/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://pflege-de-labs.github.io/teamster/dev/de/docs/concepts/architecture/</guid><description>
+&lt;a href="#every-change-is-recorded" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Teamster schreibt Änderungen an Berechtigungen, Gruppenmitgliedschaften und deaktivierten Benutzern
+in das Änderungsprotokoll. Es zeichnet eine Änderung einer Gruppenmitgliedschaft in derselben
+Transaktion auf: Lässt sich der Eintrag nicht schreiben, findet die Änderung nicht statt. Siehe &lt;a href="../../guides/audit-trail/"&gt;Ein
+Änderungsprotokoll führen&lt;/a&gt;.&lt;/p&gt;</description></item><item><title>Architektur</title><link>https://pflege-de-labs.github.io/teamster/dev/de/docs/concepts/architecture/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://pflege-de-labs.github.io/teamster/dev/de/docs/concepts/architecture/</guid><description>
 &lt;p&gt;Teamster ist ein einzelnes Go-Binary mit eingebetteter Verwaltungsoberfläche. Zur Laufzeit braucht
 es eine Datenbank und zwei Entra-App-Registrierungen, sonst nichts. Diese Seite benennt die Teile,
 mit denen Sie im Betrieb zu tun haben. Die Sicht für Entwickler, mit Paketen und

@@ -16,7 +16,7 @@ postet jede Karte. Siehe &lt;a href="../../guides/teams-bot/"&gt;Den Teams-Bot e
 &lt;div class="hx:overflow-x-auto hx:mt-6 hx:flex hx:rounded-lg hx:border hx:py-2 hx:ltr:pr-4 hx:rtl:pl-4 hx:contrast-more:border-current hx:contrast-more:dark:border-current hx:border-blue-200 hx:bg-blue-100 hx:text-blue-900 hx:dark:border-blue-200/30 hx:dark:bg-blue-900/30 hx:dark:text-blue-200"&gt;
 &lt;div class="hx:ltr:pl-3 hx:ltr:pr-2 hx:rtl:pr-3 hx:rtl:pl-2"&gt;&lt;svg height=1.2em class="hx:inline-block hx:align-middle" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/&gt;&lt;/svg&gt;&lt;/div&gt;
 &lt;div class="hx:w-full hx:min-w-0 hx:leading-7"&gt;
-&lt;div class="hx:mt-6 hx:leading-7 hx:first:mt-0"&gt;Teamster startet auch ohne den Bot, aber dann erreicht keine Karte einen Kanal: Jede Zustellung
+&lt;div class="hx:mt-6 hx:leading-7 hx:first:mt-0"&gt;Teamster startet auch ohne den Bot, aber dann erreicht keine Karte einen Kanal. Jede Zustellung
 schlägt mit einem &lt;code&gt;502&lt;/code&gt; fehl, der meldet, dass der Bot nicht konfiguriert ist.&lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;
@@ -288,7 +288,7 @@ data-copied-label="Kopiert!"
 &lt;li&gt;&lt;code&gt;/data&lt;/code&gt; ist der einzige Pfad, in den der Dienst schreibt, daher funktioniert &lt;code&gt;--read-only&lt;/code&gt;.
 &lt;code&gt;TEAMSTER_DATABASE_PATH&lt;/code&gt; legt die SQLite-Datenbank bereits auf &lt;code&gt;/data/teamster.db&lt;/code&gt;.&lt;/li&gt;
 &lt;li&gt;Einstellungen können statt aus der Datei aus &lt;code&gt;TEAMSTER_*&lt;/code&gt;-Umgebungsvariablen kommen. Ein Wert in
-der eingebundenen Datei hat Vorrang vor der Variable; halten Sie Secrets deshalb aus der Datei
+der eingebundenen Datei hat Vorrang vor der Variable. Halten Sie Secrets deshalb aus der Datei
 heraus.&lt;/li&gt;
 &lt;li&gt;Das Image läuft als UID &lt;code&gt;65532&lt;/code&gt; und hat weder Shell noch Paketmanager. Per &lt;code&gt;exec&lt;/code&gt; gibt es darin
 nichts zu tun: Diagnostizieren Sie über die Container-Logs.&lt;/li&gt;
@@ -318,11 +318,11 @@ ohne Vorlage gesendet werden, verlinken dorthin. Der Wert muss eine absolute &lt
 &lt;/table&gt;
 &lt;p&gt;Beide sind ohne Authentifizierung erreichbar und beantworten &lt;code&gt;HEAD&lt;/code&gt; ebenso wie &lt;code&gt;GET&lt;/code&gt;.&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;Liveness ignoriert die Datenbank. Ein Neustart des Prozesses bringt keine Datenbank zurück; er
+&lt;li&gt;Liveness ignoriert die Datenbank. Ein Neustart des Prozesses bringt keine Datenbank zurück. Er
 macht aus einem Ausfall nur eine Crash-Schleife.&lt;/li&gt;
 &lt;li&gt;Readiness ignoriert Microsoft Graph. Die Instanz bei unerreichbarem Graph aus der Rotation zu
-nehmen, würde die Verwaltungsoberfläche genau dann schließen, wenn Sie sehen wollen, warum die
-Zustellung fehlschlägt.&lt;/li&gt;
+nehmen, schließt die Verwaltungsoberfläche genau dann, wenn Sie sehen wollen, warum die Zustellung
+fehlschlägt.&lt;/li&gt;
 &lt;li&gt;Readiness schlägt fehl, sobald das Herunterfahren beginnt. So schickt ein Rolling Update keinen
 Traffic mehr, bevor der Prozess keinen mehr annimmt.&lt;/li&gt;
 &lt;/ul&gt;
@@ -337,7 +337,7 @@ brauchen.&lt;/li&gt;
 &lt;/ul&gt;</description></item><item><title>Kubernetes</title><link>https://pflege-de-labs.github.io/teamster/dev/de/docs/getting-started/kubernetes/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://pflege-de-labs.github.io/teamster/dev/de/docs/getting-started/kubernetes/</guid><description>
 &lt;p&gt;Installieren Sie Teamster mit dem Helm-Chart in einen Kubernetes-Cluster. Das Chart wird als
 OCI-Artefakt unter &lt;code&gt;oci://ghcr.io/pflege-de-labs/charts/teamster&lt;/code&gt; veröffentlicht und unabhängig von
-der Anwendung versioniert; seine &lt;code&gt;appVersion&lt;/code&gt; nennt das Teamster-Release, dessen Image es
+der Anwendung versioniert. Seine &lt;code&gt;appVersion&lt;/code&gt; nennt das Teamster-Release, dessen Image es
 standardmäßig verwendet.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="before-you-start"&gt;Bevor Sie beginnen&lt;span class="hx:absolute hx:-mt-20" id="before-you-start"&gt;&lt;/span&gt;
 &lt;a href="#before-you-start" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Sie benötigen die Graph- und Bot-Registrierungen aus dem
@@ -403,7 +403,7 @@ einem Volume, und SQLite erlaubt nur einen Schreiber. Deshalb lehnt das Chart mi
 Bindestrichen.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Ein Secret mit Zugangsdaten&lt;/strong&gt;, gebaut aus &lt;code&gt;credentials&lt;/code&gt; und als &lt;code&gt;TEAMSTER_*&lt;/code&gt;-Umgebungsvariablen
 übergeben. Teamster liest eine Umgebungsvariable nur, wenn keine Konfigurationsdatei denselben
-Schlüssel setzt; ein Secret gehört daher nie unter &lt;code&gt;config.settings&lt;/code&gt;.&lt;/li&gt;
+Schlüssel setzt. Ein Secret gehört daher nie unter &lt;code&gt;config.settings&lt;/code&gt;.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Ein Service&lt;/strong&gt; auf Port &lt;code&gt;8080&lt;/code&gt;. Veröffentlichen Sie ihn mit &lt;code&gt;ingress.enabled&lt;/code&gt; oder über die
 Gateway API mit &lt;code&gt;httpRoute.external.enabled&lt;/code&gt; und &lt;code&gt;httpRoute.internal.enabled&lt;/code&gt;.&lt;/li&gt;
 &lt;/ul&gt;

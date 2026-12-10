@@ -37,7 +37,7 @@ dem sie stehen. Dieselbe Liste, mit den Standardwerten des laufenden Builds, gib
 &lt;p&gt;Von höchster zu niedrigster Priorität:&lt;/p&gt;
 &lt;ol&gt;
 &lt;li&gt;Kommandozeilen-Flags.&lt;/li&gt;
-&lt;li&gt;Konfigurationsdateien. Eine spätere Datei überschreibt eine frühere; &lt;code&gt;--config&lt;/code&gt; kommt zuletzt.&lt;/li&gt;
+&lt;li&gt;Konfigurationsdateien. Eine spätere Datei überschreibt eine frühere. &lt;code&gt;--config&lt;/code&gt; kommt zuletzt.&lt;/li&gt;
 &lt;li&gt;Umgebungsvariablen. Eine Variable wird nur gelesen, wenn keine Konfigurationsdatei den
 Schlüssel setzt.&lt;/li&gt;
 &lt;li&gt;Eingebaute Standardwerte.&lt;/li&gt;
@@ -45,10 +45,10 @@ Schlüssel setzt.&lt;/li&gt;
 &lt;div class="hx:overflow-x-auto hx:mt-6 hx:flex hx:rounded-lg hx:border hx:py-2 hx:ltr:pr-4 hx:rtl:pl-4 hx:contrast-more:border-current hx:contrast-more:dark:border-current hx:border-amber-200 hx:bg-amber-100 hx:text-amber-900 hx:dark:border-amber-200/30 hx:dark:bg-amber-900/30 hx:dark:text-amber-200"&gt;
 &lt;div class="hx:ltr:pl-3 hx:ltr:pr-2 hx:rtl:pr-3 hx:rtl:pl-2"&gt;&lt;svg height=1.2em class="hx:inline-block hx:align-middle" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/&gt;&lt;/svg&gt;&lt;/div&gt;
 &lt;div class="hx:w-full hx:min-w-0 hx:leading-7"&gt;
-&lt;div class="hx:mt-6 hx:leading-7 hx:first:mt-0"&gt;Ein Geheimnis in einer Konfigurationsdatei hat Vorrang vor der Umgebungsvariablen, die es
-eigentlich liefern soll. Halten Sie &lt;code&gt;webhook.token&lt;/code&gt;, &lt;code&gt;admin.password&lt;/code&gt;, &lt;code&gt;graph.client-secret&lt;/code&gt;,
-&lt;code&gt;bot.client-secret&lt;/code&gt;, &lt;code&gt;auth.oidc-client-secret&lt;/code&gt;, &lt;code&gt;auth.broker.token-encryption-key&lt;/code&gt; und
-&lt;code&gt;database.postgres.password&lt;/code&gt; aus der Datei heraus und übergeben Sie sie als &lt;code&gt;TEAMSTER_*&lt;/code&gt;-Variablen.&lt;/div&gt;
+&lt;div class="hx:mt-6 hx:leading-7 hx:first:mt-0"&gt;Ein Geheimnis in einer Konfigurationsdatei hat Vorrang vor der Umgebungsvariablen, für dasselbe
+Geheimnis. Halten Sie &lt;code&gt;webhook.token&lt;/code&gt;, &lt;code&gt;admin.password&lt;/code&gt;, &lt;code&gt;graph.client-secret&lt;/code&gt;, &lt;code&gt;bot.client-secret&lt;/code&gt;,
+&lt;code&gt;auth.oidc-client-secret&lt;/code&gt;, &lt;code&gt;auth.broker.token-encryption-key&lt;/code&gt; und &lt;code&gt;database.postgres.password&lt;/code&gt; aus
+der Datei heraus und übergeben Sie sie als &lt;code&gt;TEAMSTER_*&lt;/code&gt;-Variablen.&lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;h2 data-hextra-search-id="config-file-locations"&gt;Orte der Konfigurationsdatei&lt;span class="hx:absolute hx:-mt-20" id="config-file-locations"&gt;&lt;/span&gt;
@@ -1247,8 +1247,8 @@ data-copied-label="Kopiert!"
 &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;p&gt;Schreibt die Konfiguration – Vorlagen, Ziele, Routen, Berechtigungen und Standardvorlagen – als
-JSON-Bundle. Der Befehl liest die Datenbank direkt und funktioniert daher auch bei einer
+&lt;p&gt;Schreibt die Konfiguration als JSON-Bundle. Es enthält Vorlagen, Ziele, Routen, Berechtigungen und
+Standardvorlagen. Der Befehl liest die Datenbank direkt und funktioniert daher auch bei einer
 angehaltenen Installation.&lt;/p&gt;
 &lt;table&gt;
 &lt;thead&gt;
@@ -1489,8 +1489,8 @@ data-copied-label="Kopiert!"
 &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;p&gt;In bash vervollständigt ein Enum-Flag zum Wert seiner Umgebungsvariablen statt zu den Werten, die
-es akzeptiert. zsh und fish bieten die akzeptierten Werte an.&lt;/p&gt;
+&lt;p&gt;In bash vervollständigt ein Enum-Flag zum Wert seiner Umgebungsvariablen. Es vervollständigt nicht
+zu den Werten, die das Flag akzeptiert. zsh und fish bieten die akzeptierten Werte an.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="see-also"&gt;Siehe auch&lt;span class="hx:absolute hx:-mt-20" id="see-also"&gt;&lt;/span&gt;
 &lt;a href="#see-also" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
 &lt;li&gt;&lt;a href="../configuration/"&gt;Konfiguration&lt;/a&gt;&lt;/li&gt;
@@ -1750,8 +1750,8 @@ Ereignis, gleich wie viele Alarme sie gruppiert.&lt;/p&gt;
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;Die Kernfelder stammen aus der Gruppe: &lt;code&gt;.Event.Key&lt;/code&gt; ist ein Hash von &lt;code&gt;groupKey&lt;/code&gt;, &lt;code&gt;.Event.Labels&lt;/code&gt;
-stammt aus &lt;code&gt;commonLabels&lt;/code&gt; und &lt;code&gt;.Event.State&lt;/code&gt; aus &lt;code&gt;status&lt;/code&gt; (&lt;code&gt;firing&lt;/code&gt; wird &lt;code&gt;open&lt;/code&gt;, &lt;code&gt;resolved&lt;/code&gt; wird
+&lt;p&gt;Die Kernfelder stammen aus der Gruppe. &lt;code&gt;.Event.Key&lt;/code&gt; ist ein Hash von &lt;code&gt;groupKey&lt;/code&gt;, und &lt;code&gt;.Event.Labels&lt;/code&gt;
+stammt aus &lt;code&gt;commonLabels&lt;/code&gt;. &lt;code&gt;.Event.State&lt;/code&gt; stammt aus &lt;code&gt;status&lt;/code&gt; (&lt;code&gt;firing&lt;/code&gt; wird &lt;code&gt;open&lt;/code&gt;, &lt;code&gt;resolved&lt;/code&gt; wird
 &lt;code&gt;closed&lt;/code&gt;, alles andere bleibt leer). Für Nutzdaten, denen diese Felder fehlen, siehe
 &lt;a href="../webhook-payloads/#alertmanager"&gt;Alertmanager&lt;/a&gt;.&lt;/p&gt;
 &lt;h3 data-hextra-search-id="universal-extension"&gt;Universelle Erweiterung&lt;span class="hx:absolute hx:-mt-20" id="universal-extension"&gt;&lt;/span&gt;
@@ -1994,11 +1994,12 @@ der Person. Ein Feld, das Entra für jemanden nicht kennt, ist leer.&lt;/p&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
 &lt;p&gt;Nach einem Upgrade von einem Release ohne diese Felder erhält eine Person, die bereits im
-Verzeichnis steht, sie beim nächsten Installationslauf (&lt;code&gt;bot.reconcile-interval&lt;/code&gt;) oder wenn eine
-Nachricht sie nach Ablauf von &lt;code&gt;bot.directory-ttl&lt;/code&gt; erneut nachschlägt. Bis dahin sind sie leer.&lt;/p&gt;
+Verzeichnis steht, sie in einem von zwei Fällen. Der erste Fall ist der nächste Installationslauf
+(&lt;code&gt;bot.reconcile-interval&lt;/code&gt;). Der zweite Fall ist eine Nachricht, die die Person nach Ablauf von
+&lt;code&gt;bot.directory-ttl&lt;/code&gt; erneut nachschlägt. Bis dahin sind die Felder leer.&lt;/p&gt;
 &lt;h3 data-hextra-search-id="the-event-a-person-sees"&gt;Das Ereignis, das eine Person sieht&lt;span class="hx:absolute hx:-mt-20" id="the-event-a-person-sees"&gt;&lt;/span&gt;
-&lt;a href="#the-event-a-person-sees" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Wenn eine Route an die in einer Nachricht genannten Personen zustellt, wird die Nachricht jeder
-Person aus einer Kopie des Ereignisses gerendert, die nur sie nennt:&lt;/p&gt;
+&lt;a href="#the-event-a-person-sees" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Wenn eine Route an die in einer Nachricht genannten Personen zustellt, rendert Teamster die
+Nachricht jeder Person aus einer Kopie des Ereignisses, die nur diese Person nennt:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;code&gt;.Event.Universal.Recipients&lt;/code&gt; enthält nur die Adressen, die diese Person genannt haben.&lt;/li&gt;
 &lt;li&gt;Das Label &lt;code&gt;teamster_recipient&lt;/code&gt; in &lt;code&gt;.Event.Labels&lt;/code&gt;, &lt;code&gt;.Event.Alertmanager.CommonLabels&lt;/code&gt; und den
@@ -2036,9 +2037,12 @@ niemanden nennen. Bleibt ein Alarm übrig, werden &lt;code&gt;Annotations&lt;/co
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;Die eingebauten Funktionen von &lt;code&gt;text/template&lt;/code&gt; stehen ebenfalls zur Verfügung: &lt;code&gt;and&lt;/code&gt;, &lt;code&gt;or&lt;/code&gt;, &lt;code&gt;not&lt;/code&gt;,
-&lt;code&gt;len&lt;/code&gt;, &lt;code&gt;index&lt;/code&gt;, &lt;code&gt;slice&lt;/code&gt;, &lt;code&gt;print&lt;/code&gt;, &lt;code&gt;printf&lt;/code&gt;, &lt;code&gt;println&lt;/code&gt;, &lt;code&gt;html&lt;/code&gt;, &lt;code&gt;js&lt;/code&gt;, &lt;code&gt;urlquery&lt;/code&gt;, &lt;code&gt;call&lt;/code&gt; und die
-Vergleiche &lt;code&gt;eq&lt;/code&gt;, &lt;code&gt;ne&lt;/code&gt;, &lt;code&gt;lt&lt;/code&gt;, &lt;code&gt;le&lt;/code&gt;, &lt;code&gt;gt&lt;/code&gt;, &lt;code&gt;ge&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;Die eingebauten Funktionen von &lt;code&gt;text/template&lt;/code&gt; stehen ebenfalls zur Verfügung:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;and&lt;/code&gt;, &lt;code&gt;or&lt;/code&gt;, &lt;code&gt;not&lt;/code&gt;, &lt;code&gt;len&lt;/code&gt;, &lt;code&gt;index&lt;/code&gt;, &lt;code&gt;slice&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;print&lt;/code&gt;, &lt;code&gt;printf&lt;/code&gt;, &lt;code&gt;println&lt;/code&gt;, &lt;code&gt;html&lt;/code&gt;, &lt;code&gt;js&lt;/code&gt;, &lt;code&gt;urlquery&lt;/code&gt;, &lt;code&gt;call&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;Die Vergleiche &lt;code&gt;eq&lt;/code&gt;, &lt;code&gt;ne&lt;/code&gt;, &lt;code&gt;lt&lt;/code&gt;, &lt;code&gt;le&lt;/code&gt;, &lt;code&gt;gt&lt;/code&gt;, &lt;code&gt;ge&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
 &lt;p&gt;Ebenso die Funktionen von &lt;a href="https://masterminds.github.io/sprig/" target="_blank" rel="noopener"&gt;sprig&lt;/a&gt; – für Strings, reguläre
 Ausdrücke, Listen, Dicts, Semver und mehr – mit diesen Ausnahmen:&lt;/p&gt;
 &lt;table&gt;
@@ -2177,10 +2181,10 @@ was sie antworten.&lt;/p&gt;
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;&lt;code&gt;/bot/messages&lt;/code&gt; wird nur registriert, wenn der Bot konfiguriert ist. Microsoft ruft ihn auf, kein
-Absender sollte es tun. Sein Körper ist auf 256 KiB begrenzt.&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;/bot/messages&lt;/code&gt; wird nur registriert, wenn der Bot konfiguriert ist. Microsoft ruft ihn auf. Er ist
+kein Endpunkt für Absender. Sein Körper ist auf 256 KiB begrenzt.&lt;/p&gt;
 &lt;p&gt;&lt;code&gt;/healthz&lt;/code&gt; antwortet &lt;code&gt;200 ok&lt;/code&gt;, solange der Prozess läuft. &lt;code&gt;/readyz&lt;/code&gt; antwortet &lt;code&gt;200 ok&lt;/code&gt; oder &lt;code&gt;503&lt;/code&gt;
-mit &lt;code&gt;shutting down&lt;/code&gt; bzw. &lt;code&gt;database unreachable&lt;/code&gt;. Beide akzeptieren &lt;code&gt;GET&lt;/code&gt; und &lt;code&gt;HEAD&lt;/code&gt;.&lt;/p&gt;
+mit &lt;code&gt;shutting down&lt;/code&gt; oder &lt;code&gt;database unreachable&lt;/code&gt;. Beide akzeptieren &lt;code&gt;GET&lt;/code&gt; und &lt;code&gt;HEAD&lt;/code&gt;.&lt;/p&gt;
 &lt;p&gt;Jede Antwort trägt einen Header &lt;code&gt;X-Request-ID&lt;/code&gt;. Dieselbe ID wird als &lt;code&gt;request_id&lt;/code&gt; protokolliert.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="authentication"&gt;Authentifizierung&lt;span class="hx:absolute hx:-mt-20" id="authentication"&gt;&lt;/span&gt;
 &lt;a href="#authentication" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;code&gt;/webhook/alertmanager&lt;/code&gt;, &lt;code&gt;/webhook/universal&lt;/code&gt; und &lt;code&gt;/webhook/broadcasts/{id}&lt;/code&gt; akzeptieren beide
@@ -2308,9 +2312,9 @@ Gelesen werden diese Felder; alle anderen werden ignoriert.&lt;/p&gt;
 &lt;p&gt;Ein Label &lt;code&gt;teamster_recipient&lt;/code&gt;, das nicht alle Alarme gemeinsam haben, fehlt in &lt;code&gt;commonLabels&lt;/code&gt;.
 Teamster führt dann die Werte von &lt;code&gt;teamster_recipient&lt;/code&gt; aus allen Alarmen im Label des Ereignisses
 zusammen, sodass eine adressierte Route alle erreicht, die die Gruppe nennt.&lt;/p&gt;
-&lt;p&gt;Ist die Benachrichtigung zugestellt, schließt Teamster außerdem für jeden als &lt;code&gt;resolved&lt;/code&gt; gemeldeten
-Alarm die Karte, die ein Release bis 0.11.0 für diesen Alarm allein gepostet hat. Scheitert das,
-wird es protokolliert, und die Anfrage schlägt nicht fehl.&lt;/p&gt;
+&lt;p&gt;Hat Teamster die Benachrichtigung zugestellt, schließt es außerdem die Karte, die ein Release bis
+0.11.0 für diesen Alarm allein gepostet hat. Das gilt für jeden als &lt;code&gt;resolved&lt;/code&gt; gemeldeten Alarm.
+Scheitert das, wird es protokolliert, und die Anfrage schlägt nicht fehl.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="universal"&gt;Universell&lt;span class="hx:absolute hx:-mt-20" id="universal"&gt;&lt;/span&gt;
 &lt;a href="#universal" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Ein JSON-Objekt. Jedes Feld ist optional.&lt;/p&gt;
 &lt;table&gt;
@@ -3643,9 +3647,8 @@ Schlüssel der obersten Ebene in der Reihenfolge von &lt;code&gt;values.yaml&lt;
 &lt;/tbody&gt;
 &lt;/table&gt;
 &lt;p&gt;&lt;code&gt;config.settings&lt;/code&gt; setzt standardmäßig diese Werte. Jeder andere Schlüssel erhält den Standardwert
-der Anwendung. &lt;code&gt;database.*&lt;/code&gt; schreibt das Chart aus den Werten unter &lt;a href="#database"&gt;&lt;code&gt;database&lt;/code&gt;&lt;/a&gt;; mit
-&lt;code&gt;sqlite&lt;/code&gt; ist &lt;code&gt;database.path&lt;/code&gt; immer &lt;code&gt;persistence.mountPath&lt;/code&gt; verbunden mit
-&lt;code&gt;database.sqlite.fileName&lt;/code&gt;.&lt;/p&gt;
+der Anwendung. &lt;code&gt;database.*&lt;/code&gt; schreibt das Chart aus den Werten unter &lt;a href="#database"&gt;&lt;code&gt;database&lt;/code&gt;&lt;/a&gt;. Mit
+&lt;code&gt;sqlite&lt;/code&gt; ist &lt;code&gt;database.path&lt;/code&gt; immer &lt;code&gt;persistence.mountPath&lt;/code&gt; verbunden mit &lt;code&gt;database.sqlite.fileName&lt;/code&gt;.&lt;/p&gt;
 &lt;table&gt;
 &lt;thead&gt;
 &lt;tr&gt;
