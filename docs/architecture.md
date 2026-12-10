@@ -771,9 +771,9 @@ with `no_greedy_children`. Its greedy children deliver as well as it, and `Valid
 new greedy child ([ADR 0096](adr/0096-a-route-can-keep-its-children-from-replacing-it.md)).
 
 The last fallback is the **global default destination**. It is one destination with `is_default`
-set, and the first destination that you create gets it. Assume that nothing matched and there is no
-default route. This includes the case where no routes exist at all. Then `Plan` returns a single
-channel delivery to that destination. The reason is `global-default`, and the route is the synthetic
+set, and the first destination that you create gets it. If nothing matched and there is no default
+route, `Plan` returns a single channel delivery to that destination. This includes the case where no
+routes exist at all. The reason is `global-default`, and the route is the synthetic
 `routing.GlobalDefaultRouteID`. Its template is the `global_default.template_id` setting. Without
 that setting, Teamster sends the built-in default message ([ADR
 0050](adr/0050-catch-all-template-is-a-setting.md)). Now `none` and `no-routes` come back only when
@@ -1523,12 +1523,12 @@ login that created each session. `{issuer}/broker/{alias}/token` returns it, and
 upstream itself if needed. `BrokerClient.EntraToken` asks the Identity Brokering API V2 of Keycloak
 first (`POST`, with the own client credentials of Teamster and the Keycloak access token of the
 session in a form body). It asks V1 only when V2 fails or no client secret is configured (`GET`,
-with the access token as bearer). Keycloak answers exactly one of them ([ADR
-0092](adr/0092-identity-brokering-api-v2-with-v1-fallback.md)). `internal/httpserver/broker.go`
-keeps only a live Keycloak access and refresh token per session. It keeps them in a new
-`broker_tokens` table keyed by session id. It seals them with AES-256-GCM (`internal/cryptutil`)
-under a key from `auth-broker-token-encryption-key`. The session id is the additional authenticated
-data, so nobody can decrypt a row as if it belonged to a different session.
+with the access token as bearer). The fallback exists because Keycloak answers exactly one of them
+([ADR 0092](adr/0092-identity-brokering-api-v2-with-v1-fallback.md)).
+`internal/httpserver/broker.go` keeps only a live Keycloak access and refresh token per session. It
+keeps them in a new `broker_tokens` table keyed by session id. It seals them with AES-256-GCM
+(`internal/cryptutil`) under a key from `auth-broker-token-encryption-key`. The session id is the
+additional authenticated data, so nobody can decrypt a row as if it belonged to a different session.
 
 Refreshing the token is ordinary OAuth2 against the own token endpoint of Keycloak, the same one
 that `oidc.go` already discovered for login. Teamster writes a refreshed token back, re-encrypted,
@@ -1576,8 +1576,8 @@ matching environment variable. See [README](../README.md#configuration) for the 
 ## Bot configuration
 
 `config.BotConfig` (`bot.*` / `TEAMSTER_BOT_*`) holds a second Entra registration, separate from
-`GraphConfig`. It is for the Bot Framework identity that posts channel cards and sends alerts to the
-chat of a person ([ADR 0045](adr/0045-channel-delivery-through-the-bot.md), [ADR
+`GraphConfig`. `BotConfig` is for the Bot Framework identity that posts channel cards and sends
+alerts to the chat of a person ([ADR 0045](adr/0045-channel-delivery-through-the-bot.md), [ADR
 0026](adr/0026-alerts-in-a-persons-chat.md)). [ADR
 0066](adr/0066-keep-separate-graph-and-bot-registrations.md) keeps it separate, and [Entra
 permissions](permissions.md) lists the permissions. Without it no channel delivery succeeds, and
@@ -2051,9 +2051,9 @@ Minting renders the result **in the same response**. It does not use the redirec
 pattern that every other admin form in this package uses (`formPost`/`redirectTo`,
 `internal/httpserver/admin_ui.go`). A minted code is live for ten minutes. Putting it in the query
 string of a redirect would leave it in the URL and in any access log for that whole window. A page
-that shows a person their own credential must not do that. `formPostTo` generalises `formPost` to
-redirect somewhere other than `/admin`. `cancelLink` and `unlinkNotifications` use it. Neither
-notice holds anything sensitive, so the ordinary pattern applies there.
+that shows a person their own credential is not meant to do that. `formPostTo` generalises
+`formPost` to redirect somewhere other than `/admin`. `cancelLink` and `unlinkNotifications` use it.
+Neither notice holds anything sensitive, so the ordinary pattern applies there.
 
 `?notice=` and `?error=` on this page are a **closed set**. This differs from `Page` in
 `admin_ui.go`, whose same-named parameters carry whatever text a handler in that file composed, and
