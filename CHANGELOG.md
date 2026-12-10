@@ -10,6 +10,11 @@ reasoning behind it in the [ADRs](docs/adr/).
 
 ## [Unreleased]
 
+### Security
+
+* The image is built with Go 1.27.5, which fixes standard-library advisories in `encoding/json`,
+  `encoding/json/v2`, `mime`, `mime/multipart` and `net/http`.
+
 ## [0.22.0] — 2026-11-25
 
 ### Changed
