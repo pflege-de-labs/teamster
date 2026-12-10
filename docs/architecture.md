@@ -83,11 +83,11 @@ handlers instead of interrupting them.
 
 ## Deployment
 
-The container image is built multi-stage: `golang:1.24` compiles a static binary with
-`CGO_ENABLED=0`, and the runtime stage is `gcr.io/distroless/static-debian12:nonroot` running as
-uid 65532. Configuration is mounted at `/etc/xdg/teamster/config.yaml`, the system-wide XDG path
-that the binary already searches. The SQLite file lives in the `/data` volume. See [ADR
-0004](adr/0004-container-image.md).
+The container image is built multi-stage: the `golang` image that the `Dockerfile` pins compiles a
+static binary with `CGO_ENABLED=0`, and the runtime stage is
+`gcr.io/distroless/static-debian12:nonroot` running as uid 65532. Configuration is mounted at
+`/etc/xdg/teamster/config.yaml`, the system-wide XDG path that the binary already searches. The
+SQLite file lives in the `/data` volume. See [ADR 0004](adr/0004-container-image.md).
 
 Images are published to `ghcr.io/<owner>/<repo>` for `linux/amd64` and `linux/arm64`. Every CI
 build is tagged with its short commit sha. The binary inside reports

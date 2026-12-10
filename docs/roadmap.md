@@ -196,17 +196,16 @@ Smaller items left open when a milestone shipped. Each is picked up on its own.
 
 | Order | Item | Depends on | Blocked by |
 | --- | --- | --- | --- |
-| 1 | 20.2 Commands in a team channel | — | — |
-| 2 | 20.3 `/route` from a chat | 20.2 | `TeamMember.Read.All` consent |
-| 3 | 21 App package from teamster | — | — |
-| 4 | 22 Personal routes by grant | — | — |
-| 5 | 20.4 More commands | 20.2 | — |
-| 6 | 23.4–23.5 Messages to individual people, the rest | 23 | a test tenant for 23.5 |
-| 7 | 24.1 Broadcasts exactly once | 24 | — |
-| 8 | 24.2 Announcements, the rest | 24 | — |
-| 9 | 25 Pacing across replicas | — | the 24.1 decision for 25.2 |
-| 10 | 26 Record pages for every resource | — | — |
-| 11 | 27 MCP | — | — |
+| 1 | 20.3 `route` from a chat | — | `TeamMember.Read.All` consent |
+| 2 | 21 App package from teamster | — | — |
+| 3 | 22 Personal routes by grant | — | — |
+| 4 | 20.4 More commands | — | — |
+| 5 | 23.4–23.5 Messages to individual people, the rest | 23 | a test tenant for 23.5 |
+| 6 | 24.1 Broadcasts exactly once | 24 | — |
+| 7 | 24.2 Announcements, the rest | 24 | — |
+| 8 | 25 Pacing across replicas | — | the 24.1 decision for 25.2 |
+| 9 | 26 Record pages for every resource | — | — |
+| 10 | 27 MCP | — | — |
 
 Follow-ups are unordered and can be pulled in between milestones.
 
