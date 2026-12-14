@@ -57,6 +57,29 @@ func sweepSessions(ctx context.Context, logger *slog.Logger, store sessionSweepe
 	}
 }
 
+// inboundSweeper is the one method the claim sweep needs.
+type inboundSweeper interface {
+	DeleteInboundDeliveriesBefore(ctx context.Context, before time.Time) error
+}
+
+// sweepInboundDeliveries drops de-duplication claims older than the 24 h the
+// senders can retry within, so the table does not grow without bound.
+func sweepInboundDeliveries(ctx context.Context, logger *slog.Logger, store inboundSweeper) {
+	ticker := time.NewTicker(time.Hour)
+	defer ticker.Stop()
+
+	for {
+		if err := store.DeleteInboundDeliveriesBefore(ctx, time.Now().Add(-24*time.Hour)); err != nil {
+			logger.Error("sweep inbound deliveries", "err", err)
+		}
+		select {
+		case <-ctx.Done():
+			return
+		case <-ticker.C:
+		}
+	}
+}
+
 // newInstaller opens chats with people, and installs the app for them when
 // bot.global-install allows.
 func newInstaller(cfg *config.Config, st store.Store, dir *graph.Client, chats *bot.Client, rec people.Recorder) *people.Installer {
@@ -281,6 +304,7 @@ func (c *ServeCmd) Run(ctx context.Context, cfg *config.Config) error {
 	}
 
 	go sweepSessions(ctx, logger, sqlStore)
+	go sweepInboundDeliveries(ctx, logger, sqlStore)
 	if cfg.Audit.Database {
 		go audit.NewPruner(logger, sqlStore, cfg.Audit.RetentionAge, cfg.Audit.RetentionCount, cfg.Audit.PruneInterval).Run(ctx)
 	}
