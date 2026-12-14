@@ -74,6 +74,7 @@ type Querier interface {
 	CreateRoute(ctx context.Context, arg CreateRouteParams) error
 	CreateSession(ctx context.Context, arg CreateSessionParams) error
 	CreateTemplate(ctx context.Context, arg CreateTemplateParams) error
+	CreateUniversalEndpoint(ctx context.Context, arg CreateUniversalEndpointParams) error
 	CreateWebhookEndpoint(ctx context.Context, arg CreateWebhookEndpointParams) error
 	DeleteAccessToken(ctx context.Context, id string) error
 	// DeleteActiveEventCard removes the row for one card, and only if it is still
@@ -117,6 +118,7 @@ type Querier interface {
 	DeleteGroup(ctx context.Context, id string) (int64, error)
 	// Both directions: the group's own members, and the group as someone's member.
 	DeleteGroupMemberships(ctx context.Context, id string) error
+	DeleteInboundDeliveriesBefore(ctx context.Context, receivedAt time.Time) error
 	// Minting a new code for a subject retires whatever it had outstanding, so a
 	// guess only ever has to beat one live code rather than every one ever handed
 	// out before the hourly sweep catches up.
@@ -131,6 +133,7 @@ type Querier interface {
 	DeleteSessionsForSubject(ctx context.Context, subject string) error
 	DeleteSetting(ctx context.Context, key string) error
 	DeleteTemplate(ctx context.Context, id string) error
+	DeleteUniversalEndpoint(ctx context.Context, id string) (int64, error)
 	DeleteWebhookEndpoint(ctx context.Context, id string) error
 	FindDirectoryUserByMailKey(ctx context.Context, addressKey string) (DirectoryUser, error)
 	// FindDirectoryUserByUPNKey and FindDirectoryUserByMailKey take a lower-cased
@@ -139,6 +142,7 @@ type Querier interface {
 	FindDirectoryUserByUPNKey(ctx context.Context, addressKey string) (DirectoryUser, error)
 	FinishBroadcast(ctx context.Context, arg FinishBroadcastParams) (int64, error)
 	FinishDirectoryRun(ctx context.Context, arg FinishDirectoryRunParams) (int64, error)
+	FinishInboundDelivery(ctx context.Context, arg FinishInboundDeliveryParams) error
 	// GetAccessTokenByHash is how a webhook request is authenticated. Matching on
 	// the digest in SQL leaks nothing a timing attack could use: the digest of a
 	// guess says nothing about the digest of the token.
@@ -155,6 +159,7 @@ type Querier interface {
 	GetDirectoryUser(ctx context.Context, aadObjectID string) (DirectoryUser, error)
 	GetDirectoryUserByConversation(ctx context.Context, conversationID string) (DirectoryUser, error)
 	GetGroup(ctx context.Context, id string) (UserGroup, error)
+	GetInboundDelivery(ctx context.Context, arg GetInboundDeliveryParams) (GetInboundDeliveryRow, error)
 	GetMCPTokenByHash(ctx context.Context, tokenHash string) (McpToken, error)
 	GetPermission(ctx context.Context, id string) (Permission, error)
 	GetRecipient(ctx context.Context, id string) (Recipient, error)
@@ -171,6 +176,8 @@ type Querier interface {
 	GetSession(ctx context.Context, id string) (Session, error)
 	GetSetting(ctx context.Context, key string) (string, error)
 	GetTemplate(ctx context.Context, id string) (Template, error)
+	GetUniversalEndpoint(ctx context.Context, id string) (UniversalEndpoint, error)
+	GetUniversalEndpointByName(ctx context.Context, name string) (UniversalEndpoint, error)
 	GetUser(ctx context.Context, subject string) (User, error)
 	GetWebhookEndpoint(ctx context.Context, id string) (WebhookEndpoint, error)
 	// GetWebhookEndpointBySlug is the request path, turned into a row. It is the
@@ -188,6 +195,7 @@ type Querier interface {
 	// InsertDirectoryRun requests a run. It collides with the partial unique index
 	// while another run is requested or running.
 	InsertDirectoryRun(ctx context.Context, arg InsertDirectoryRunParams) error
+	InsertInboundDelivery(ctx context.Context, arg InsertInboundDeliveryParams) (int64, error)
 	// InsertSettingIfAbsent claims a key: it affects no row when another writer
 	// got there first, so a one-time step runs once even across replicas.
 	InsertSettingIfAbsent(ctx context.Context, arg InsertSettingIfAbsentParams) (int64, error)
@@ -239,6 +247,7 @@ type Querier interface {
 	ListReferencedUsers(ctx context.Context) ([]User, error)
 	ListRoutes(ctx context.Context) ([]Route, error)
 	ListTemplates(ctx context.Context) ([]Template, error)
+	ListUniversalEndpoints(ctx context.Context) ([]UniversalEndpoint, error)
 	// The provider groups each user signed in with; matched in Go, as the column is JSON.
 	ListUserIdPGroups(ctx context.Context) ([]string, error)
 	// pattern is a lower-cased LIKE pattern; its % and _ stay wildcards.
@@ -290,6 +299,7 @@ type Querier interface {
 	// ReleaseActiveEventRecipientClaim hands a claim back when the send failed, so
 	// the next attempt does not have to wait out the staleness cutoff.
 	ReleaseActiveEventRecipientClaim(ctx context.Context, arg ReleaseActiveEventRecipientClaimParams) error
+	ReleaseInboundDelivery(ctx context.Context, arg ReleaseInboundDeliveryParams) error
 	RemoveGroupMember(ctx context.Context, arg RemoveGroupMemberParams) (int64, error)
 	// ReplaceSettingValue moves a key from one value to the next, and only from
 	// that one: two replicas advancing the same cursor cannot both win.
@@ -306,6 +316,9 @@ type Querier interface {
 	// TakeLoginFlow redeems a state once: the row is gone whether or not it had
 	// expired, so a replayed callback finds nothing.
 	TakeLoginFlow(ctx context.Context, state string) (LoginFlow, error)
+	// The old received_at in the WHERE makes the takeover a compare-and-swap, so
+	// two replicas cannot both take over one abandoned row.
+	TakeOverInboundDelivery(ctx context.Context, arg TakeOverInboundDeliveryParams) (int64, error)
 	TouchAccessToken(ctx context.Context, arg TouchAccessTokenParams) error
 	// TouchActiveEvent records that an existing card was updated. It matches on the
 	// message id so that a resolve-then-refire cycle, which replaces the card, does
@@ -337,6 +350,7 @@ type Querier interface {
 	UpdateRecipientChatsForObjectID(ctx context.Context, arg UpdateRecipientChatsForObjectIDParams) (int64, error)
 	UpdateRoute(ctx context.Context, arg UpdateRouteParams) error
 	UpdateTemplate(ctx context.Context, arg UpdateTemplateParams) error
+	UpdateUniversalEndpoint(ctx context.Context, arg UpdateUniversalEndpointParams) (int64, error)
 	// The token is written by its own statement, so editing an endpoint cannot
 	// silently rotate the secret the sender is using.
 	UpdateWebhookEndpoint(ctx context.Context, arg UpdateWebhookEndpointParams) error

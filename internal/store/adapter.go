@@ -1724,3 +1724,206 @@ func (s queryAdapter) PruneEventSamples(ctx context.Context, cutoff time.Time, k
 	}
 	return expired + excess, nil
 }
+
+func (s queryAdapter) ListUniversalEndpoints(ctx context.Context) ([]models.UniversalEndpoint, error) {
+	rows, err := s.q.ListUniversalEndpoints(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("list universal endpoints: %w", err)
+	}
+	out := make([]models.UniversalEndpoint, 0, len(rows))
+	for _, row := range rows {
+		e, err := universalEndpointOf(row)
+		if err != nil {
+			return nil, err
+		}
+		out = append(out, e)
+	}
+	return out, nil
+}
+
+func (s queryAdapter) GetUniversalEndpoint(ctx context.Context, id string) (models.UniversalEndpoint, error) {
+	row, err := s.q.GetUniversalEndpoint(ctx, id)
+	if err != nil {
+		if err := notFound(err); errors.Is(err, ErrNotFound) {
+			return models.UniversalEndpoint{}, err
+		}
+		return models.UniversalEndpoint{}, fmt.Errorf("get universal endpoint: %w", err)
+	}
+	return universalEndpointOf(row)
+}
+
+func (s queryAdapter) GetUniversalEndpointByName(ctx context.Context, name string) (models.UniversalEndpoint, error) {
+	row, err := s.q.GetUniversalEndpointByName(ctx, name)
+	if err != nil {
+		if err := notFound(err); errors.Is(err, ErrNotFound) {
+			return models.UniversalEndpoint{}, err
+		}
+		return models.UniversalEndpoint{}, fmt.Errorf("get universal endpoint by name: %w", err)
+	}
+	return universalEndpointOf(row)
+}
+
+func (s queryAdapter) CreateUniversalEndpoint(ctx context.Context, e models.UniversalEndpoint) (models.UniversalEndpoint, error) {
+	verifier, settings, err := encodeEndpointJSON(e)
+	if err != nil {
+		return models.UniversalEndpoint{}, err
+	}
+	e.ID = newID(e.ID)
+	e.CreatedAt = nowUTC()
+	e.UpdatedAt = e.CreatedAt
+
+	err = s.q.CreateUniversalEndpoint(ctx, sqlitedb.CreateUniversalEndpointParams{
+		ID:            e.ID,
+		Name:          e.Name,
+		Enabled:       e.Enabled,
+		PluginName:    e.PluginName,
+		PluginVersion: e.PluginVersion,
+		Transform:     e.Transform,
+		Verifier:      verifier,
+		Settings:      settings,
+		Secrets:       e.Secrets,
+		CreatedBy:     e.CreatedBy,
+		CreatedAt:     e.CreatedAt,
+		UpdatedAt:     e.UpdatedAt,
+	})
+	if err != nil {
+		if isPrimaryKeyConflict(err) {
+			return models.UniversalEndpoint{}, ErrConflict
+		}
+		return models.UniversalEndpoint{}, fmt.Errorf("create universal endpoint: %w", err)
+	}
+	return e, nil
+}
+
+func (s queryAdapter) UpdateUniversalEndpoint(ctx context.Context, e models.UniversalEndpoint) (models.UniversalEndpoint, error) {
+	verifier, settings, err := encodeEndpointJSON(e)
+	if err != nil {
+		return models.UniversalEndpoint{}, err
+	}
+	n, err := s.q.UpdateUniversalEndpoint(ctx, sqlitedb.UpdateUniversalEndpointParams{
+		Enabled:       e.Enabled,
+		PluginName:    e.PluginName,
+		PluginVersion: e.PluginVersion,
+		Transform:     e.Transform,
+		Verifier:      verifier,
+		Settings:      settings,
+		Secrets:       e.Secrets,
+		UpdatedAt:     nowUTC(),
+		ID:            e.ID,
+	})
+	if err != nil {
+		return models.UniversalEndpoint{}, fmt.Errorf("update universal endpoint: %w", err)
+	}
+	if n == 0 {
+		return models.UniversalEndpoint{}, ErrNotFound
+	}
+	return s.GetUniversalEndpoint(ctx, e.ID)
+}
+
+func (s queryAdapter) DeleteUniversalEndpoint(ctx context.Context, id string) error {
+	n, err := s.q.DeleteUniversalEndpoint(ctx, id)
+	if err != nil {
+		return fmt.Errorf("delete universal endpoint: %w", err)
+	}
+	if n == 0 {
+		return ErrNotFound
+	}
+	return nil
+}
+
+func encodeEndpointJSON(e models.UniversalEndpoint) (verifier, settings string, err error) {
+	v, err := json.Marshal(e.Verifier)
+	if err != nil {
+		return "", "", fmt.Errorf("encode verifier: %w", err)
+	}
+	if e.Settings == nil {
+		e.Settings = map[string]string{}
+	}
+	st, err := json.Marshal(e.Settings)
+	if err != nil {
+		return "", "", fmt.Errorf("encode settings: %w", err)
+	}
+	return string(v), string(st), nil
+}
+
+func universalEndpointOf(row sqlitedb.UniversalEndpoint) (models.UniversalEndpoint, error) {
+	e := models.UniversalEndpoint{
+		ID:            row.ID,
+		Name:          row.Name,
+		Enabled:       row.Enabled,
+		PluginName:    row.PluginName,
+		PluginVersion: row.PluginVersion,
+		Transform:     row.Transform,
+		Secrets:       row.Secrets,
+		CreatedBy:     row.CreatedBy,
+		CreatedAt:     row.CreatedAt,
+		UpdatedAt:     row.UpdatedAt,
+	}
+	if err := json.Unmarshal([]byte(row.Verifier), &e.Verifier); err != nil {
+		return models.UniversalEndpoint{}, fmt.Errorf("decode verifier of endpoint %s: %w", row.Name, err)
+	}
+	if err := json.Unmarshal([]byte(row.Settings), &e.Settings); err != nil {
+		return models.UniversalEndpoint{}, fmt.Errorf("decode settings of endpoint %s: %w", row.Name, err)
+	}
+	return e, nil
+}
+
+// abandonedClaimAfter is how long a pending claim lives before another
+// request may take it over: the claimant has most likely crashed.
+const abandonedClaimAfter = 10 * time.Minute
+
+func (s queryAdapter) ClaimInboundDelivery(ctx context.Context, endpointID, key string, now time.Time) (models.DeliveryClaim, error) {
+	now = now.UTC()
+	n, err := s.q.InsertInboundDelivery(ctx, sqlitedb.InsertInboundDeliveryParams{EndpointID: endpointID, Key: key, ReceivedAt: now})
+	if err != nil {
+		return 0, fmt.Errorf("claim inbound delivery: %w", err)
+	}
+	if n == 1 {
+		return models.ClaimTaken, nil
+	}
+	row, err := s.q.GetInboundDelivery(ctx, sqlitedb.GetInboundDeliveryParams{EndpointID: endpointID, Key: key})
+	if errors.Is(err, sql.ErrNoRows) {
+		// Released between the insert and the read: try once more.
+		return s.ClaimInboundDelivery(ctx, endpointID, key, now)
+	}
+	if err != nil {
+		return 0, fmt.Errorf("read inbound delivery: %w", err)
+	}
+	if row.State == "done" {
+		return models.ClaimDone, nil
+	}
+	if now.Sub(row.ReceivedAt) <= abandonedClaimAfter {
+		return models.ClaimInFlight, nil
+	}
+	n, err = s.q.TakeOverInboundDelivery(ctx, sqlitedb.TakeOverInboundDeliveryParams{
+		ReceivedAt: now, EndpointID: endpointID, Key: key, ReceivedAt_2: row.ReceivedAt,
+	})
+	if err != nil {
+		return 0, fmt.Errorf("take over inbound delivery: %w", err)
+	}
+	if n == 0 {
+		return models.ClaimInFlight, nil
+	}
+	return models.ClaimTaken, nil
+}
+
+func (s queryAdapter) FinishInboundDelivery(ctx context.Context, endpointID, key string) error {
+	if err := s.q.FinishInboundDelivery(ctx, sqlitedb.FinishInboundDeliveryParams{EndpointID: endpointID, Key: key}); err != nil {
+		return fmt.Errorf("finish inbound delivery: %w", err)
+	}
+	return nil
+}
+
+func (s queryAdapter) ReleaseInboundDelivery(ctx context.Context, endpointID, key string) error {
+	if err := s.q.ReleaseInboundDelivery(ctx, sqlitedb.ReleaseInboundDeliveryParams{EndpointID: endpointID, Key: key}); err != nil {
+		return fmt.Errorf("release inbound delivery: %w", err)
+	}
+	return nil
+}
+
+func (s queryAdapter) DeleteInboundDeliveriesBefore(ctx context.Context, before time.Time) error {
+	if err := s.q.DeleteInboundDeliveriesBefore(ctx, before.UTC()); err != nil {
+		return fmt.Errorf("delete inbound deliveries: %w", err)
+	}
+	return nil
+}

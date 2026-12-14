@@ -33,6 +33,8 @@ type fakeStore struct {
 	webhooks     map[string]models.WebhookEndpoint
 	accessTokens map[string]models.AccessToken
 	mcpTokens    map[string]models.MCPToken
+	endpoints    map[string]models.UniversalEndpoint
+	deliveries   map[string]fakeDelivery
 	botTeams     map[string]models.BotTeam
 	directory    map[string]models.DirectoryUser
 	runs         []models.DirectoryRun
@@ -83,6 +85,8 @@ func newFakeStore() *fakeStore {
 		webhooks:       map[string]models.WebhookEndpoint{},
 		accessTokens:   map[string]models.AccessToken{},
 		mcpTokens:      map[string]models.MCPToken{},
+		endpoints:      map[string]models.UniversalEndpoint{},
+		deliveries:     map[string]fakeDelivery{},
 		botTeams:       map[string]models.BotTeam{},
 		directory:      map[string]models.DirectoryUser{},
 		routes:         map[string]models.Route{},
@@ -2602,4 +2606,157 @@ func (f *fakeStore) PruneBroadcasts(_ context.Context, before time.Time) (int64,
 		}
 	}
 	return n, nil
+}
+
+type fakeDelivery struct {
+	done       bool
+	receivedAt time.Time
+}
+
+func (f *fakeStore) ListUniversalEndpoints(ctx context.Context) ([]models.UniversalEndpoint, error) {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	if err := f.failing("ListUniversalEndpoints"); err != nil {
+		return nil, err
+	}
+	out := []models.UniversalEndpoint{}
+	for _, e := range f.endpoints {
+		out = append(out, e)
+	}
+	sort.Slice(out, func(i, j int) bool { return out[i].Name < out[j].Name })
+	return out, nil
+}
+
+func (f *fakeStore) GetUniversalEndpoint(ctx context.Context, id string) (models.UniversalEndpoint, error) {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	if err := f.failing("GetUniversalEndpoint"); err != nil {
+		return models.UniversalEndpoint{}, err
+	}
+	if e, ok := f.endpoints[id]; ok {
+		return e, nil
+	}
+	return models.UniversalEndpoint{}, store.ErrNotFound
+}
+
+func (f *fakeStore) GetUniversalEndpointByName(ctx context.Context, name string) (models.UniversalEndpoint, error) {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	if err := f.failing("GetUniversalEndpointByName"); err != nil {
+		return models.UniversalEndpoint{}, err
+	}
+	for _, e := range f.endpoints {
+		if e.Name == name {
+			return e, nil
+		}
+	}
+	return models.UniversalEndpoint{}, store.ErrNotFound
+}
+
+func (f *fakeStore) CreateUniversalEndpoint(ctx context.Context, e models.UniversalEndpoint) (models.UniversalEndpoint, error) {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	if err := f.failing("CreateUniversalEndpoint"); err != nil {
+		return models.UniversalEndpoint{}, err
+	}
+	for _, existing := range f.endpoints {
+		if existing.Name == e.Name {
+			return models.UniversalEndpoint{}, store.ErrConflict
+		}
+	}
+	if e.ID == "" {
+		e.ID = uuid.NewString()
+	}
+	e.CreatedAt = time.Now().UTC()
+	e.UpdatedAt = e.CreatedAt
+	f.endpoints[e.ID] = e
+	return e, nil
+}
+
+func (f *fakeStore) UpdateUniversalEndpoint(ctx context.Context, e models.UniversalEndpoint) (models.UniversalEndpoint, error) {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	if err := f.failing("UpdateUniversalEndpoint"); err != nil {
+		return models.UniversalEndpoint{}, err
+	}
+	old, ok := f.endpoints[e.ID]
+	if !ok {
+		return models.UniversalEndpoint{}, store.ErrNotFound
+	}
+	e.Name, e.CreatedBy, e.CreatedAt = old.Name, old.CreatedBy, old.CreatedAt
+	e.UpdatedAt = time.Now().UTC()
+	f.endpoints[e.ID] = e
+	return e, nil
+}
+
+func (f *fakeStore) DeleteUniversalEndpoint(ctx context.Context, id string) error {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	if err := f.failing("DeleteUniversalEndpoint"); err != nil {
+		return err
+	}
+	if _, ok := f.endpoints[id]; !ok {
+		return store.ErrNotFound
+	}
+	delete(f.endpoints, id)
+	return nil
+}
+
+func (f *fakeStore) ClaimInboundDelivery(ctx context.Context, endpointID, key string, now time.Time) (models.DeliveryClaim, error) {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	if err := f.failing("ClaimInboundDelivery"); err != nil {
+		return 0, err
+	}
+	k := endpointID + "/" + key
+	d, ok := f.deliveries[k]
+	switch {
+	case !ok, !d.done && now.Sub(d.receivedAt) > 10*time.Minute:
+		f.deliveries[k] = fakeDelivery{receivedAt: now}
+		return models.ClaimTaken, nil
+	case d.done:
+		return models.ClaimDone, nil
+	}
+	return models.ClaimInFlight, nil
+}
+
+func (f *fakeStore) FinishInboundDelivery(ctx context.Context, endpointID, key string) error {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	if err := f.failing("FinishInboundDelivery"); err != nil {
+		return err
+	}
+	k := endpointID + "/" + key
+	if d, ok := f.deliveries[k]; ok {
+		d.done = true
+		f.deliveries[k] = d
+	}
+	return nil
+}
+
+func (f *fakeStore) ReleaseInboundDelivery(ctx context.Context, endpointID, key string) error {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	if err := f.failing("ReleaseInboundDelivery"); err != nil {
+		return err
+	}
+	k := endpointID + "/" + key
+	if d, ok := f.deliveries[k]; ok && !d.done {
+		delete(f.deliveries, k)
+	}
+	return nil
+}
+
+func (f *fakeStore) DeleteInboundDeliveriesBefore(ctx context.Context, before time.Time) error {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	if err := f.failing("DeleteInboundDeliveriesBefore"); err != nil {
+		return err
+	}
+	for k, d := range f.deliveries {
+		if d.receivedAt.Before(before) {
+			delete(f.deliveries, k)
+		}
+	}
+	return nil
 }

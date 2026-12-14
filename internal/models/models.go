@@ -571,6 +571,7 @@ const (
 func WithSourceLabel(labels map[string]string, source string) map[string]string {
 	out := make(map[string]string, len(labels)+1)
 	maps.Copy(out, labels)
+	delete(out, InboundLabel)
 	if source != SourceTeamsV2 {
 		delete(out, TeamLabel)
 		delete(out, ChannelLabel)

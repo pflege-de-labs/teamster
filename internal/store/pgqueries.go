@@ -924,3 +924,62 @@ func (p pgQueries) ListMCPTokens(ctx context.Context) ([]sqlitedb.McpToken, erro
 func (p pgQueries) TouchMCPToken(ctx context.Context, arg sqlitedb.TouchMCPTokenParams) error {
 	return p.q.TouchMCPToken(ctx, pgdb.TouchMCPTokenParams(arg))
 }
+
+func (p pgQueries) CreateUniversalEndpoint(ctx context.Context, arg sqlitedb.CreateUniversalEndpointParams) error {
+	return p.q.CreateUniversalEndpoint(ctx, pgdb.CreateUniversalEndpointParams(arg))
+}
+
+func (p pgQueries) DeleteInboundDeliveriesBefore(ctx context.Context, receivedAt time.Time) error {
+	return p.q.DeleteInboundDeliveriesBefore(ctx, receivedAt)
+}
+
+func (p pgQueries) DeleteUniversalEndpoint(ctx context.Context, id string) (int64, error) {
+	return p.q.DeleteUniversalEndpoint(ctx, id)
+}
+
+func (p pgQueries) FinishInboundDelivery(ctx context.Context, arg sqlitedb.FinishInboundDeliveryParams) error {
+	return p.q.FinishInboundDelivery(ctx, pgdb.FinishInboundDeliveryParams(arg))
+}
+
+func (p pgQueries) GetInboundDelivery(ctx context.Context, arg sqlitedb.GetInboundDeliveryParams) (sqlitedb.GetInboundDeliveryRow, error) {
+	row, err := p.q.GetInboundDelivery(ctx, pgdb.GetInboundDeliveryParams(arg))
+	return sqlitedb.GetInboundDeliveryRow(row), err
+}
+
+func (p pgQueries) GetUniversalEndpoint(ctx context.Context, id string) (sqlitedb.UniversalEndpoint, error) {
+	row, err := p.q.GetUniversalEndpoint(ctx, id)
+	return sqlitedb.UniversalEndpoint(row), err
+}
+
+func (p pgQueries) GetUniversalEndpointByName(ctx context.Context, name string) (sqlitedb.UniversalEndpoint, error) {
+	row, err := p.q.GetUniversalEndpointByName(ctx, name)
+	return sqlitedb.UniversalEndpoint(row), err
+}
+
+func (p pgQueries) InsertInboundDelivery(ctx context.Context, arg sqlitedb.InsertInboundDeliveryParams) (int64, error) {
+	return p.q.InsertInboundDelivery(ctx, pgdb.InsertInboundDeliveryParams(arg))
+}
+
+func (p pgQueries) ListUniversalEndpoints(ctx context.Context) ([]sqlitedb.UniversalEndpoint, error) {
+	rows, err := p.q.ListUniversalEndpoints(ctx)
+	if err != nil {
+		return nil, err
+	}
+	out := make([]sqlitedb.UniversalEndpoint, 0, len(rows))
+	for _, row := range rows {
+		out = append(out, sqlitedb.UniversalEndpoint(row))
+	}
+	return out, nil
+}
+
+func (p pgQueries) ReleaseInboundDelivery(ctx context.Context, arg sqlitedb.ReleaseInboundDeliveryParams) error {
+	return p.q.ReleaseInboundDelivery(ctx, pgdb.ReleaseInboundDeliveryParams(arg))
+}
+
+func (p pgQueries) TakeOverInboundDelivery(ctx context.Context, arg sqlitedb.TakeOverInboundDeliveryParams) (int64, error) {
+	return p.q.TakeOverInboundDelivery(ctx, pgdb.TakeOverInboundDeliveryParams(arg))
+}
+
+func (p pgQueries) UpdateUniversalEndpoint(ctx context.Context, arg sqlitedb.UpdateUniversalEndpointParams) (int64, error) {
+	return p.q.UpdateUniversalEndpoint(ctx, pgdb.UpdateUniversalEndpointParams(arg))
+}

@@ -30,6 +30,8 @@ sql:
             go_type: "bool"
           - column: "routes.no_greedy_children"
             go_type: "bool"
+          - column: "universal_endpoints.enabled"
+            go_type: "bool"
   - engine: "postgresql"
     schema: "migrations/postgres"
     queries: "queries/postgres"
