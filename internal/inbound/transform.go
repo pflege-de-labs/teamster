@@ -66,7 +66,8 @@ func (p *Program) Run(ctx context.Context, in Input, lim Limits) ([]models.Unive
 	if err := json.Unmarshal(raw, &doc); err != nil {
 		return nil, fmt.Errorf("%w: decode input: %w", ErrTransform, err)
 	}
-	ctx, cancel := context.WithTimeout(ctx, lim.Timeout)
+	parent := ctx
+	ctx, cancel := context.WithTimeout(parent, lim.Timeout)
 	defer cancel()
 
 	var out []models.UniversalWebhookPayload
@@ -78,10 +79,17 @@ func (p *Program) Run(ctx context.Context, in Input, lim Limits) ([]models.Unive
 			return out, nil
 		}
 		if err, isErr := v.(error); isErr {
+			if perr := parent.Err(); perr != nil {
+				return nil, perr // client went away: not the program's fault
+			}
 			return nil, fmt.Errorf("%w: %w", ErrTransform, err)
 		}
 		if len(out) >= lim.MaxOutputs {
 			return nil, fmt.Errorf("%w: more than %d outputs", ErrTransform, lim.MaxOutputs)
+		}
+		// json.Marshal copies the whole value, so refuse oversized outputs before encoding.
+		if !fits(v, min(lim.MaxOutput, lim.MaxTotal-total)) {
+			return nil, fmt.Errorf("%w: output exceeds size limit", ErrTransform)
 		}
 		b, err := json.Marshal(v)
 		if err != nil {
@@ -119,4 +127,33 @@ func decodePayload(b []byte) (models.UniversalWebhookPayload, error) {
 		return pl, errors.New("label teamster_recipient must not be set")
 	}
 	return pl, nil
+}
+
+// fits reports whether v's JSON encoding can stay within budget bytes; it
+// counts a lower bound (string and key lengths) and stops at the first excess.
+func fits(v any, budget int) bool {
+	var walk func(any) bool
+	walk = func(v any) bool {
+		switch x := v.(type) {
+		case string:
+			budget -= len(x) + 2
+		case []any:
+			for _, e := range x {
+				if !walk(e) {
+					return false
+				}
+			}
+		case map[string]any:
+			for k, e := range x {
+				budget -= len(k) + 3
+				if !walk(e) {
+					return false
+				}
+			}
+		default:
+			budget--
+		}
+		return budget >= 0
+	}
+	return walk(v)
 }

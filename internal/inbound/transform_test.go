@@ -27,6 +27,7 @@ func TestRun(t *testing.T) {
 		limits  Limits
 		want    int
 		errPart string // non-empty: expect ErrTransform containing it
+		wantIs  error
 	}{
 		{name: "label", prog: `{labels: {event: .body.type}}`, body: map[string]any{"type": "x"}, limits: limits(nil), want: 1},
 		{name: "empty", prog: `empty`, limits: limits(nil)},
@@ -40,7 +41,10 @@ func TestRun(t *testing.T) {
 		{name: "not an object", prog: `"a string"`, limits: limits(nil), errPart: "object"},
 		{name: "output limit", prog: `{text: ("x" * 300000)}`, limits: limits(nil), errPart: "limit"},
 		{name: "total limit", prog: `range(5) | {text: ("x" * 250000)}`, limits: limits(func(l *Limits) { l.MaxTotal = 600 << 10 }), errPart: "limit"},
-		{name: "timeout", prog: `def f: f; f`, limits: limits(func(l *Limits) { l.Timeout = 50 * time.Millisecond }), errPart: "transform"},
+		{name: "timeout", prog: `def f: f; f`, limits: limits(func(l *Limits) { l.Timeout = 50 * time.Millisecond }), errPart: "transform", wantIs: context.DeadlineExceeded},
+		{name: "object label", prog: `{labels: {n: {}}}`, limits: limits(nil), errPart: "labels"},
+		{name: "debug with message", prog: `debug("msg") | {text: "ok"}`, limits: limits(nil), want: 1},
+		{name: "exact output limit", prog: `{text: ("x" * 100)}`, limits: limits(func(l *Limits) { l.MaxOutput = 50 }), errPart: "limit"},
 	}
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
@@ -57,6 +61,9 @@ func TestRun(t *testing.T) {
 			if tc.errPart != "" {
 				if !errors.Is(err, ErrTransform) || !strings.Contains(err.Error(), tc.errPart) {
 					t.Fatalf("err = %v, want ErrTransform containing %q", err, tc.errPart)
+				}
+				if tc.wantIs != nil && !errors.Is(err, tc.wantIs) {
+					t.Errorf("err = %v, want %v", err, tc.wantIs)
 				}
 				return
 			}
@@ -75,10 +82,41 @@ func TestRun(t *testing.T) {
 
 func TestCompileRejects(t *testing.T) {
 	t.Parallel()
-	for _, src := range []string{`{`, `import "x" as x; .`, `include "x"; .`} {
-		if _, err := Compile(src); err == nil {
-			t.Errorf("Compile(%q) succeeded", src)
-		}
+	for name, src := range map[string]string{
+		"syntax": `{`, "import": `import "x" as x; .`, "include": `include "x"; .`,
+		"input": `input`, "inputs": `[inputs]`,
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			if _, err := Compile(src); err == nil {
+				t.Errorf("Compile(%q) succeeded", src)
+			}
+		})
+	}
+}
+
+func TestRunParentCancelled(t *testing.T) {
+	t.Parallel()
+	p, err := Compile(`def f: f; f`)
+	if err != nil {
+		t.Fatal(err)
+	}
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+	_, err = p.Run(ctx, Input{}, limits(nil))
+	if !errors.Is(err, context.Canceled) || errors.Is(err, ErrTransform) {
+		t.Errorf("err = %v, want bare context.Canceled", err)
+	}
+}
+
+func TestFits(t *testing.T) {
+	t.Parallel()
+	big := strings.Repeat("x", 1000)
+	if fits(map[string]any{"a": []any{big}}, 500) {
+		t.Error("oversized value fits")
+	}
+	if !fits(map[string]any{"a": "b"}, 500) {
+		t.Error("small value does not fit")
 	}
 }
 
@@ -117,8 +155,9 @@ func TestProgramCannotReachTheProcess(t *testing.T) {
 		t.Fatal(err)
 	}
 	orig := os.Stderr
+	t.Cleanup(func() { os.Stderr = orig })
 	os.Stderr = w
-	got, rerr := run(`debug | stderr | {text: (input_filename // "none")}`)
+	got, rerr := run(`debug | debug("m") | stderr | {text: (input_filename // "none")}`)
 	os.Stderr = orig
 	_ = w.Close()
 	out, _ := io.ReadAll(r)
