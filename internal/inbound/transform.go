@@ -63,7 +63,9 @@ func (p *Program) Run(ctx context.Context, in Input, lim Limits) ([]models.Unive
 		return nil, fmt.Errorf("%w: encode input: %w", ErrTransform, err)
 	}
 	var doc any
-	if err := json.Unmarshal(raw, &doc); err != nil {
+	dec := json.NewDecoder(bytes.NewReader(raw))
+	dec.UseNumber() // a float64 would round ids past 2^53; gojq takes json.Number as is
+	if err := dec.Decode(&doc); err != nil {
 		return nil, fmt.Errorf("%w: decode input: %w", ErrTransform, err)
 	}
 	parent := ctx
@@ -137,6 +139,8 @@ func fits(v any, budget int) bool {
 		switch x := v.(type) {
 		case string:
 			budget -= len(x) + 2
+		case json.Number:
+			budget -= len(x)
 		case []any:
 			for _, e := range x {
 				if !walk(e) {

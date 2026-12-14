@@ -2,6 +2,7 @@ package inbound
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"io"
 	"os"
@@ -117,6 +118,39 @@ func TestFits(t *testing.T) {
 	}
 	if !fits(map[string]any{"a": "b"}, 500) {
 		t.Error("small value does not fit")
+	}
+	if fits(map[string]any{"a": json.Number(strings.Repeat("9", 1000))}, 500) {
+		t.Error("oversized number fits")
+	}
+}
+
+// Numbers reach jq as written: a float64 would round an id past 2^53.
+func TestRunKeepsNumbers(t *testing.T) {
+	t.Parallel()
+	tests := []struct {
+		name string
+		prog string
+		want string
+	}{
+		{name: "beyond float64", prog: `{text: "x", key: (.body.id|tostring)}`, want: "9007199254740993"},
+		{name: "arithmetic", prog: `{text: "x", key: (.body.n + 1|tostring)}`, want: "3"},
+		{name: "comparison", prog: `{text: "x", key: (.body.n > 1|tostring)}`, want: "true"},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
+			p, err := Compile(tc.prog)
+			if err != nil {
+				t.Fatal(err)
+			}
+			got, err := p.Run(context.Background(), Input{Body: json.RawMessage(`{"id": 9007199254740993, "n": 2}`)}, limits(nil))
+			if err != nil {
+				t.Fatal(err)
+			}
+			if len(got) != 1 || got[0].Key != tc.want {
+				t.Errorf("payloads = %+v, want key %q", got, tc.want)
+			}
+		})
 	}
 }
 

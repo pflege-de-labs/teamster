@@ -46,7 +46,7 @@ func (s *Server) sealSecrets(endpointID string, secrets map[string][]string) ([]
 }
 
 func (s *Server) openSecrets(e models.UniversalEndpoint) (map[string][]string, error) {
-	if e.Secrets == nil {
+	if len(e.Secrets) == 0 {
 		return map[string][]string{}, nil
 	}
 	if s.inboundSealer == nil {

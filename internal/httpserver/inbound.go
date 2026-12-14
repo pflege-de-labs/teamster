@@ -25,7 +25,7 @@ const (
 )
 
 // hiddenHeaders carry credentials, so jq never sees them whatever the verifier.
-var hiddenHeaders = []string{"authorization", "cookie", "x-teamster-token"}
+var hiddenHeaders = []string{"authorization", "proxy-authorization", "cookie", "x-teamster-token"}
 
 // handleInbound is POST /webhook/universal/{endpoint}: verify a foreign sender,
 // transform its body with the endpoint's jq program, and deliver the results

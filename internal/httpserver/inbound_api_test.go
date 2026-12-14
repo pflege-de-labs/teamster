@@ -3,6 +3,8 @@ package httpserver
 import (
 	"encoding/base64"
 	"encoding/json"
+	"errors"
+	"fmt"
 	"net/http"
 	"strings"
 	"testing"
@@ -304,6 +306,67 @@ func TestEndpointAPIFollowsWebhookGrants(t *testing.T) {
 			rec := call(t, handler, http.MethodPost, "/api/universal-endpoints", `{"name":"granted","transform":".body","verifier":{"type":"bearer"}}`)
 			if rec.Code != tt.want {
 				t.Fatalf("create with a grant on %s = %d %s, want %d", tt.webhook, rec.Code, rec.Body.String(), tt.want)
+			}
+		})
+	}
+}
+
+// The preview answers where each payload would go only to a caller who may
+// look at routing, as POST /api/routing/match does; the payloads are theirs either way.
+func TestEndpointPreviewMatchesNeedRoutingView(t *testing.T) {
+	t.Parallel()
+
+	tests := []struct {
+		name        string
+		roles       []authz.Role
+		wantMatches bool
+	}{
+		{name: "editor", roles: []authz.Role{authz.RoleEditor}, wantMatches: true},
+		{name: "a webhook grant alone", wantMatches: false},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+
+			st := sessionAs(endpointStore(t, authz.RoleEditor), tt.roles...)
+			grantTo(st, models.PrincipalUser, "tester", "Webhook", authz.WebhookUniversal, "use")
+			rec := call(t, endpointAPIServer(t, st, validSecretKey()), http.MethodPost, "/api/universal-endpoints/mine/preview", `{"body":{"type":"x"}}`)
+			if rec.Code != http.StatusOK {
+				t.Fatalf("preview = %d %s, want 200", rec.Code, rec.Body.String())
+			}
+			var got map[string]json.RawMessage
+			if err := json.Unmarshal(rec.Body.Bytes(), &got); err != nil {
+				t.Fatalf("decode: %v", err)
+			}
+			if _, ok := got["matches"]; ok != tt.wantMatches {
+				t.Errorf("matches present = %v, want %v (%s)", ok, tt.wantMatches, rec.Body.String())
+			}
+			if len(got["payloads"]) < 3 {
+				t.Errorf("payloads = %s, want them either way", got["payloads"])
+			}
+		})
+	}
+}
+
+// A seal cannot be made to fail through the API (the sealer is concrete and
+// only fails without randomness), so the mapping is tested on its own.
+func TestApplyStatus(t *testing.T) {
+	t.Parallel()
+
+	tests := []struct {
+		name string
+		err  error
+		want int
+	}{
+		{name: "the caller's mistake", err: errEndpointRenamed, want: http.StatusBadRequest},
+		{name: "a failed seal", err: fmt.Errorf("%w: %w", errSealSecrets, errors.New("no randomness")), want: http.StatusInternalServerError},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+
+			if got := applyStatus(tt.err); got != tt.want {
+				t.Errorf("applyStatus(%v) = %d, want %d", tt.err, got, tt.want)
 			}
 		})
 	}

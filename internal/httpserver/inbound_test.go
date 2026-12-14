@@ -475,16 +475,18 @@ func TestInboundHeadersReachJq(t *testing.T) {
 		auth: (.headers.authorization // "none"),
 		cookie: (.headers.cookie // "none"),
 		sig: (.headers["webhook-signature"] // "none"),
-		token: (.headers["x-teamster-token"] // "none")
+		token: (.headers["x-teamster-token"] // "none"),
+		proxy: (.headers["proxy-authorization"] // "none")
 	}}`
 	f := inboundServer(t, signedEndpoint(t, transform), validSecretKey(), map[string]string{
-		"id": "msg_1", "custom": "yes", "auth": "none", "cookie": "none", "sig": "none", "token": "none",
+		"id": "msg_1", "custom": "yes", "auth": "none", "cookie": "none", "sig": "none", "token": "none", "proxy": "none",
 	})
 	req := signedRequest(t, inboundPath, inboundSecret, "msg_1", inboundBody)
 	req.Header.Set("X-Custom", "yes")
 	req.Header.Set("Authorization", "Bearer secret")
 	req.Header.Set("Cookie", "session=secret")
 	req.Header.Set("X-Teamster-Token", "secret")
+	req.Header.Set("Proxy-Authorization", "Basic secret")
 
 	rec := serve(f.handler, req)
 	if rec.Code != http.StatusOK {

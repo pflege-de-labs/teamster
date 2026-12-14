@@ -12,6 +12,7 @@ import (
 
 	"github.com/google/uuid"
 
+	"github.com/pflege-de-labs/teamster/internal/authz"
 	"github.com/pflege-de-labs/teamster/internal/inbound"
 	"github.com/pflege-de-labs/teamster/internal/models"
 	"github.com/pflege-de-labs/teamster/internal/store"
@@ -24,6 +25,8 @@ var (
 	errEndpointNotYours = errors.New("only its creator or a webhook admin may change an endpoint")
 	errEndpointRenamed  = errors.New("name: an endpoint keeps its name")
 	errEndpointTaken    = errors.New("name: an endpoint with that name already exists")
+	// errSealSecrets is the server's failure, not the caller's: it answers 500.
+	errSealSecrets = errors.New("seal endpoint secrets")
 )
 
 type endpointRequest struct {
@@ -56,14 +59,14 @@ type endpointPreviewRequest struct {
 
 type endpointPreviewResponse struct {
 	Payloads []models.UniversalWebhookPayload `json:"payloads"`
-	Matches  any                              `json:"matches"` // one POST /api/routing/match answer per payload
+	Matches  any                              `json:"matches,omitempty"` // one POST /api/routing/match answer per payload, for callers who may view routing
 	Note     string                           `json:"note"`
 }
 
 func (s *Server) endpointResponse(r *http.Request, e models.UniversalEndpoint) endpointResponse {
 	// Validation stores exactly the verifier's secrets, so the names need no key to read.
 	names := []string{}
-	if e.Secrets != nil {
+	if len(e.Secrets) > 0 {
 		names = inbound.SecretNames(e.Verifier.Type)
 	}
 	return endpointResponse{
@@ -103,7 +106,7 @@ func (s *Server) handleUniversalEndpoints(w http.ResponseWriter, r *http.Request
 		}
 		e := models.UniversalEndpoint{ID: uuid.NewString(), Name: req.Name, Enabled: req.Enabled == nil || *req.Enabled, CreatedBy: principalSubject(r)}
 		if err := s.applyEndpointRequest(&e, req, true); err != nil {
-			writeError(w, r, http.StatusBadRequest, err)
+			writeError(w, r, applyStatus(err), err)
 			return
 		}
 		created, err := s.store.CreateUniversalEndpoint(ctx, e)
@@ -170,7 +173,7 @@ func (s *Server) handleUniversalEndpointByID(w http.ResponseWriter, r *http.Requ
 			e.Enabled = *req.Enabled
 		}
 		if err := s.applyEndpointRequest(&e, req, false); err != nil {
-			writeError(w, r, http.StatusBadRequest, err)
+			writeError(w, r, applyStatus(err), err)
 			return
 		}
 		updated, err := s.store.UpdateUniversalEndpoint(ctx, e)
@@ -231,10 +234,18 @@ func (s *Server) applyEndpointRequest(e *models.UniversalEndpoint, req endpointR
 		return errors.New("secrets: webhook.secret-key must be set before an endpoint can hold secrets")
 	}
 	if err != nil {
-		return err
+		return fmt.Errorf("%w: %w", errSealSecrets, err)
 	}
 	e.Secrets = sealed
 	return nil
+}
+
+// applyStatus answers applyEndpointRequest's errors: the caller's to fix, except a failed seal.
+func applyStatus(err error) int {
+	if errors.Is(err, errSealSecrets) {
+		return http.StatusInternalServerError
+	}
+	return http.StatusBadRequest
 }
 
 func validateVerifier(v models.VerifierSpec) error {
@@ -323,18 +334,25 @@ func (s *Server) previewEndpoint(w http.ResponseWriter, r *http.Request, e model
 	}
 
 	resp := endpointPreviewResponse{Payloads: []models.UniversalWebhookPayload{}, Note: "the preview skips the verifier"}
+	// The answer names routes and destinations, so it takes what POST /api/routing/match takes.
+	viewRouting := s.allow(r, authz.ActionView, authz.Resource{Type: "Routing"})
 	matches := []map[string]any{}
 	for _, ev := range events {
 		labels := routedLabels(ev)
+		resp.Payloads = append(resp.Payloads, previewPayload(ev, labels))
+		if !viewRouting {
+			continue
+		}
 		answer, err := s.matchAnswer(ctx, labels)
 		if err != nil {
 			writeError(w, r, http.StatusInternalServerError, err)
 			return
 		}
 		matches = append(matches, answer)
-		resp.Payloads = append(resp.Payloads, previewPayload(ev, labels))
 	}
-	resp.Matches = matches
+	if viewRouting {
+		resp.Matches = matches
+	}
 	writeJSON(w, http.StatusOK, resp)
 }
 
