@@ -157,6 +157,15 @@ func TestEndpointAPI(t *testing.T) {
 				}
 			},
 		},
+		{
+			name: "update to bearer without secrets drops the old ones", method: http.MethodPut, path: "/api/universal-endpoints/mine",
+			body: `{"transform":".body","verifier":{"type":"bearer"}}`, want: http.StatusOK, wantBody: `"secret_names":[]`,
+			check: func(t *testing.T, st *fakeStore, _ []byte) {
+				if st.endpoints["mine"].Secrets != nil {
+					t.Error("the old verifier's secrets are still stored")
+				}
+			},
+		},
 		{name: "update renames", method: http.MethodPut, path: "/api/universal-endpoints/mine", body: `{"name":"other","transform":".","verifier":{"type":"standard-webhooks"}}`, want: http.StatusBadRequest, wantBody: "name"},
 		{name: "update changes the verifier without its secrets", method: http.MethodPut, path: "/api/universal-endpoints/mine", body: `{"transform":".","verifier":{"type":"hmac-sha256","header":"X-Sig"}}`, want: http.StatusBadRequest, wantBody: "secrets"},
 		{name: "update with a bad transform", method: http.MethodPut, path: "/api/universal-endpoints/mine", body: `{"transform":"{","verifier":{"type":"standard-webhooks"}}`, want: http.StatusBadRequest, wantBody: "jq"},
@@ -270,4 +279,32 @@ func TestEndpointAPIRoundTrip(t *testing.T) {
 func strconvQuote(s string) string {
 	b, _ := json.Marshal(s)
 	return string(b)
+}
+
+// Managing endpoints is a right to use the universal webhook, so a grant of
+// that use admits a viewer, and a grant on alertmanager does not.
+func TestEndpointAPIFollowsWebhookGrants(t *testing.T) {
+	t.Parallel()
+
+	tests := []struct {
+		name    string
+		webhook string
+		want    int
+	}{
+		{name: "universal", webhook: authz.WebhookUniversal, want: http.StatusCreated},
+		{name: "alertmanager", webhook: authz.WebhookAlertmanager, want: http.StatusForbidden},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+
+			st := endpointStore(t, authz.RoleViewer)
+			grantTo(st, models.PrincipalUser, "tester", "Webhook", tt.webhook, "use")
+			handler := endpointAPIServer(t, st, validSecretKey())
+			rec := call(t, handler, http.MethodPost, "/api/universal-endpoints", `{"name":"granted","transform":".body","verifier":{"type":"bearer"}}`)
+			if rec.Code != tt.want {
+				t.Fatalf("create with a grant on %s = %d %s, want %d", tt.webhook, rec.Code, rec.Body.String(), tt.want)
+			}
+		})
+	}
 }

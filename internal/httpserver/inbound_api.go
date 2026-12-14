@@ -210,7 +210,10 @@ func (s *Server) applyEndpointRequest(e *models.UniversalEndpoint, req endpointR
 		return err
 	}
 	if req.Secrets == nil && !create && req.Verifier.Type != e.Verifier.Type {
-		return errors.New("secrets: changing verifier.type needs the new verifier's secrets")
+		if len(inbound.SecretNames(req.Verifier.Type)) > 0 {
+			return errors.New("secrets: changing verifier.type needs the new verifier's secrets")
+		}
+		req.Secrets = map[string][]string{} // the stored ones belong to the old verifier
 	}
 	e.Transform, e.Verifier, e.Settings = req.Transform, req.Verifier, req.Settings
 	if req.Secrets == nil && !create {
