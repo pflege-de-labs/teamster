@@ -112,6 +112,9 @@ func alertmanagerEvent(payload models.AlertmanagerPayload) models.Event {
 // the server sets. Applied after the key, so keys derived from labels stay put.
 func routedLabels(ev models.Event) map[string]string {
 	labels := models.WithSourceLabel(ev.Labels, ev.Source)
+	if ev.Universal != nil && ev.Universal.Endpoint != "" {
+		labels[models.InboundLabel] = ev.Universal.Endpoint
+	}
 	if ev.Alertmanager == nil {
 		return labels
 	}

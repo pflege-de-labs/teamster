@@ -658,6 +658,8 @@ type UniversalEvent struct {
 	Recipients []string `json:"recipients"`
 	// Broadcast sends to everyone the bot can reach instead (ADR 0083).
 	Broadcast bool `json:"broadcast,omitempty"`
+	// Endpoint is the universal endpoint the event arrived at; the server sets it, never a body.
+	Endpoint string `json:"endpoint,omitempty"`
 }
 
 // AttributesOf returns the free-text map of whichever extension ev carries. It

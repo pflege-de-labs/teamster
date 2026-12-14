@@ -62,6 +62,7 @@ type telemetry interface {
 	RouteTag(next http.Handler) http.Handler
 	DeliveryRecorded(ctx context.Context, route, outcome string)
 	WebhookReceived(ctx context.Context, source, status string)
+	InboundReceived(ctx context.Context, endpoint, state string)
 	RenderFailed(ctx context.Context, templateID, stage string)
 	MCPToolCalled(ctx context.Context, tool, outcome string)
 	ClientTransport(base http.RoundTripper) http.RoundTripper
@@ -208,6 +209,8 @@ func NewServer(logger *slog.Logger, cfg config.Config, store store.Store, graphC
 	mux.HandleFunc("/readyz", api.handleReady)
 	mux.HandleFunc("/webhook/alertmanager", api.handleAlertmanager)
 	mux.HandleFunc("/webhook/universal", api.handleUniversal)
+	// A prefix, so the route label stays one string however many endpoints exist.
+	mux.HandleFunc("/webhook/universal/", api.handleInbound)
 	mux.HandleFunc("/webhook/broadcasts/", api.handleBroadcastStatus)
 	// The one wildcard pattern in this server. Everything else registers a
 	// prefix and trims it, but this path has two meaningful segments and a
