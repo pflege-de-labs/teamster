@@ -457,6 +457,12 @@ func validateWebhook(cfg WebhookConfig) error {
 	if cfg.FanoutConcurrency < 1 {
 		return fmt.Errorf("webhook-fanout-concurrency must be positive, not %d", cfg.FanoutConcurrency)
 	}
+	if cfg.TransformTimeout <= 0 {
+		return fmt.Errorf("webhook-transform-timeout must be positive, not %s", cfg.TransformTimeout)
+	}
+	if cfg.MaxTransformOutputs < 1 {
+		return fmt.Errorf("webhook-max-transform-outputs must be positive, not %d", cfg.MaxTransformOutputs)
+	}
 	if cfg.SecretKey != "" {
 		key, err := base64.StdEncoding.DecodeString(cfg.SecretKey)
 		if err != nil {

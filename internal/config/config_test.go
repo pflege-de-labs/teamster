@@ -281,7 +281,7 @@ func TestValidate(t *testing.T) {
 
 	valid := Config{
 		Database: DatabaseConfig{Driver: "sqlite", Path: "teamster.db"},
-		Webhook:  WebhookConfig{Token: "token", MaxRecipients: 100, FanoutConcurrency: 8},
+		Webhook:  WebhookConfig{Token: "token", MaxRecipients: 100, FanoutConcurrency: 8, TransformTimeout: time.Second, MaxTransformOutputs: 20},
 		Admin:    AdminConfig{Username: "admin", Password: "secret"},
 		Graph:    GraphConfig{TenantID: "tenant", ClientID: "client", ClientSecret: "secret"},
 	}
@@ -350,7 +350,7 @@ func TestParseEnvPrecedence(t *testing.T) {
 func completeConfig() Config {
 	return Config{
 		Database: DatabaseConfig{Driver: "sqlite", Path: "teamster.db"},
-		Webhook:  WebhookConfig{Token: "token", MaxRecipients: 100, FanoutConcurrency: 8},
+		Webhook:  WebhookConfig{Token: "token", MaxRecipients: 100, FanoutConcurrency: 8, TransformTimeout: time.Second, MaxTransformOutputs: 20},
 		Admin:    AdminConfig{Username: "admin", Password: "secret"},
 		Graph:    GraphConfig{TenantID: "tenant", ClientID: "client", ClientSecret: "secret"},
 		Auth: AuthConfig{
@@ -787,7 +787,7 @@ func TestValidateRequiresAnAbsoluteRedirectURL(t *testing.T) {
 
 	base := Config{
 		Database: DatabaseConfig{Driver: "sqlite", Path: "teamster.db"},
-		Webhook:  WebhookConfig{Token: "token", MaxRecipients: 100, FanoutConcurrency: 8},
+		Webhook:  WebhookConfig{Token: "token", MaxRecipients: 100, FanoutConcurrency: 8, TransformTimeout: time.Second, MaxTransformOutputs: 20},
 		Admin:    AdminConfig{Username: "admin", Password: "secret"},
 		Graph:    GraphConfig{TenantID: "tenant", ClientID: "client", ClientSecret: "secret"},
 		Auth: AuthConfig{
@@ -986,11 +986,13 @@ func TestValidateWebhookFanout(t *testing.T) {
 		webhook WebhookConfig
 		wantErr string
 	}{
-		{name: "defaults", webhook: WebhookConfig{MaxRecipients: 100, FanoutConcurrency: 8}},
-		{name: "the cap itself", webhook: WebhookConfig{MaxRecipients: 1000, FanoutConcurrency: 1}},
-		{name: "nobody", webhook: WebhookConfig{MaxRecipients: 0, FanoutConcurrency: 8}, wantErr: "webhook-max-recipients must be between"},
-		{name: "a broadcast", webhook: WebhookConfig{MaxRecipients: 1001, FanoutConcurrency: 8}, wantErr: "webhook-max-recipients must be between"},
+		{name: "defaults", webhook: WebhookConfig{MaxRecipients: 100, FanoutConcurrency: 8, TransformTimeout: time.Second, MaxTransformOutputs: 20}},
+		{name: "the cap itself", webhook: WebhookConfig{MaxRecipients: 1000, FanoutConcurrency: 1, TransformTimeout: time.Second, MaxTransformOutputs: 20}},
+		{name: "nobody", webhook: WebhookConfig{MaxRecipients: 0, FanoutConcurrency: 8, TransformTimeout: time.Second, MaxTransformOutputs: 20}, wantErr: "webhook-max-recipients must be between"},
+		{name: "a broadcast", webhook: WebhookConfig{MaxRecipients: 1001, FanoutConcurrency: 8, TransformTimeout: time.Second, MaxTransformOutputs: 20}, wantErr: "webhook-max-recipients must be between"},
 		{name: "no workers", webhook: WebhookConfig{MaxRecipients: 100}, wantErr: "webhook-fanout-concurrency must be positive"},
+		{name: "no transform time", webhook: WebhookConfig{MaxRecipients: 100, FanoutConcurrency: 8, MaxTransformOutputs: 20}, wantErr: "webhook-transform-timeout must be positive"},
+		{name: "no transform outputs", webhook: WebhookConfig{MaxRecipients: 100, FanoutConcurrency: 8, TransformTimeout: time.Second}, wantErr: "webhook-max-transform-outputs must be positive"},
 	}
 
 	for _, tt := range tests {
@@ -1031,7 +1033,7 @@ func TestValidateWebhookSecretKey(t *testing.T) {
 			t.Parallel()
 
 			cfg := completeConfig()
-			cfg.Webhook = WebhookConfig{MaxRecipients: 100, FanoutConcurrency: 8, Token: "token", SecretKey: tt.key}
+			cfg.Webhook = WebhookConfig{MaxRecipients: 100, FanoutConcurrency: 8, TransformTimeout: time.Second, MaxTransformOutputs: 20, Token: "token", SecretKey: tt.key}
 
 			err := Validate(cfg)
 			switch {

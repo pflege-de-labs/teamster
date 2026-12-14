@@ -296,6 +296,49 @@ func TestInboundPartlyDuplicate(t *testing.T) {
 	}
 }
 
+// Open and closed outputs are not claimed: processEvent tracks their card, so a
+// close or a retried open with the same key edits it instead of being a duplicate.
+func TestInboundLifecycleIsNotDeduplicated(t *testing.T) {
+	t.Parallel()
+
+	tests := []struct {
+		name        string
+		second      string
+		wantUpdates int
+		wantClosed  bool
+	}{
+		{name: "open then closed", second: `{"id":"K","state":"closed"}`, wantUpdates: 1, wantClosed: true},
+		// A repeated open edits its card, as on /webhook/universal: no second card.
+		{name: "open retried", second: `{"id":"K","state":"open"}`, wantUpdates: 1},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+
+			f := inboundServer(t, signedEndpoint(t, `{key: .body.id, state: .body.state, title: "x"}`), validSecretKey(), nil)
+			if rec := serve(f.handler, signedRequest(t, inboundPath, inboundSecret, "msg_1", `{"id":"K","state":"open"}`)); rec.Code != http.StatusOK {
+				t.Fatalf("open = %d, want 200 (%s)", rec.Code, rec.Body.String())
+			}
+			rec := serve(f.handler, signedRequest(t, inboundPath, inboundSecret, "msg_2", tt.second))
+			if rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), `"ok"`) {
+				t.Fatalf("second = %d %s, want 200 ok", rec.Code, rec.Body.String())
+			}
+			f.msg.mu.Lock()
+			posts, updates := len(f.msg.posts), len(f.msg.updates)
+			f.msg.mu.Unlock()
+			if posts != 1 || updates != tt.wantUpdates {
+				t.Errorf("posts = %d, updates = %d, want 1 and %d", posts, updates, tt.wantUpdates)
+			}
+			if open := len(f.st.activeEvents) == 1; open == tt.wantClosed {
+				t.Errorf("active events = %d, want closed %v", len(f.st.activeEvents), tt.wantClosed)
+			}
+			if len(f.st.deliveries) != 0 {
+				t.Errorf("claims = %+v, want none", f.st.deliveries)
+			}
+		})
+	}
+}
+
 func TestInboundReleasesClaimOnFailure(t *testing.T) {
 	t.Parallel()
 

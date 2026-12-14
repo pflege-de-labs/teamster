@@ -198,9 +198,9 @@ func jqHeaders(h http.Header, spec models.VerifierSpec) map[string]string {
 	return out
 }
 
-// deliverInbound delivers each event once. An event with a key is claimed
-// first, so a sender's retry of a delivered event is not posted again; one
-// without a key is delivered every time.
+// deliverInbound delivers each event once. A stateless event with a key is
+// claimed first, so a sender's retry of it is not posted again; one without a
+// key is delivered every time.
 func (s *Server) deliverInbound(w http.ResponseWriter, r *http.Request, e models.UniversalEndpoint, events []models.Event, log *slog.Logger) {
 	ctx := r.Context()
 	// The claim must settle even when the sender hangs up mid-delivery, or its retry waits out the takeover.
@@ -209,6 +209,10 @@ func (s *Server) deliverInbound(w http.ResponseWriter, r *http.Request, e models
 	duplicates := 0
 	for _, ev := range events {
 		key := ev.Key
+		// Open and closed share their key with later updates; processEvent's card claims de-duplicate them.
+		if ev.State != models.StateNone {
+			key = ""
+		}
 		if key != "" {
 			claim, err := s.store.ClaimInboundDelivery(ctx, e.ID, key, s.now())
 			switch {
