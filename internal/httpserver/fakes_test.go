@@ -1541,6 +1541,8 @@ type fakeMessenger struct {
 	// failure is staged.
 	postErrFor string
 	updateErr  error
+	// cancelOnPost is called by PostToChannel before it posts: a sender hanging up mid-delivery.
+	cancelOnPost context.CancelFunc
 
 	teams        []graph.Team
 	channels     map[string][]graph.Channel
@@ -1627,7 +1629,17 @@ func (f *fakeMessenger) UpdateMessage(teamID, channelID, messageID string, msg g
 
 // PostToChannel and UpdateInChannel make the fake the channel transport as
 // well, so a test reads posts and updates from one place.
-func (f *fakeMessenger) PostToChannel(_ context.Context, teamID, channelID string, msg graph.Message) (channelCard, error) {
+func (f *fakeMessenger) PostToChannel(ctx context.Context, teamID, channelID string, msg graph.Message) (channelCard, error) {
+	f.mu.Lock()
+	cancel := f.cancelOnPost
+	f.mu.Unlock()
+	if cancel != nil {
+		cancel()
+		// As a real transport would: a cancelled context ends the call.
+		if err := ctx.Err(); err != nil {
+			return channelCard{}, err
+		}
+	}
 	id, err := f.PostMessage(teamID, channelID, msg)
 	if err != nil {
 		return channelCard{}, err

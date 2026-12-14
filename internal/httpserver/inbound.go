@@ -238,9 +238,11 @@ func (s *Server) deliverInbound(w http.ResponseWriter, r *http.Request, e models
 		}
 
 		s.metrics.InboundReceived(ctx, e.Name, "received")
-		rep, err := s.processEvent(ctx, ev)
+		// On settle too: a post the sender's hang-up cut short would be repeated by its retry.
+		rep, err := s.processEvent(settle, ev)
 		total.add(rep)
-		if err != nil {
+		// Released only when nothing arrived: a retry would post again where it did.
+		if err != nil && rep.delivered == 0 {
 			if key != "" {
 				if rerr := s.store.ReleaseInboundDelivery(settle, e.ID, key); rerr != nil {
 					log.Error("release inbound delivery", "err", rerr)
@@ -254,6 +256,10 @@ func (s *Server) deliverInbound(w http.ResponseWriter, r *http.Request, e models
 			if ferr := s.store.FinishInboundDelivery(settle, e.ID, key); ferr != nil {
 				log.Error("finish inbound delivery", "err", ferr)
 			}
+		}
+		if err != nil {
+			writeReport(w, r, total, err)
+			return
 		}
 	}
 	if duplicates == len(events) {

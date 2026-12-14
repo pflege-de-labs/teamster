@@ -494,3 +494,57 @@ func TestInboundHeadersReachJq(t *testing.T) {
 		t.Errorf("posts = %d, want 1", len(posts))
 	}
 }
+
+// A sender that hangs up mid-delivery still gets its event delivered once: the
+// post and the claim run on a context the request cannot cancel.
+func TestInboundDeliveryOutlivesTheSender(t *testing.T) {
+	t.Parallel()
+
+	f := inboundServer(t, signedEndpoint(t, inboundJq), validSecretKey(), nil)
+	req := signedRequest(t, inboundPath, inboundSecret, "msg_1", inboundBody)
+	ctx, cancel := context.WithCancel(req.Context())
+	defer cancel()
+	f.msg.cancelOnPost = cancel
+	serve(f.handler, req.WithContext(ctx))
+
+	f.msg.mu.Lock()
+	f.msg.cancelOnPost = nil
+	f.msg.mu.Unlock()
+	rec := serve(f.handler, signedRequest(t, inboundPath, inboundSecret, "msg_1", inboundBody))
+	if rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), `"duplicate"`) {
+		t.Fatalf("retry = %d %s, want 200 duplicate", rec.Code, rec.Body.String())
+	}
+	if posts := f.posts(); len(posts) != 1 {
+		t.Errorf("posts = %d, want 1", len(posts))
+	}
+}
+
+// One destination refusing for good must not make the retry post again to the
+// one that already has the message: the claim is finished, not released.
+func TestInboundPartialDeliveryFinishesClaim(t *testing.T) {
+	t.Parallel()
+
+	f := inboundServer(t, signedEndpoint(t, inboundJq), validSecretKey(), nil)
+	f.st.destinations["broken"] = models.Destination{ID: "broken", TeamID: "team", ChannelID: "broken-channel"}
+	second := f.st.routes["in"]
+	second.ID, second.Name, second.DestinationID = "in-2", "in-2", "broken"
+	f.st.routes["in-2"] = second
+	f.msg.postErr, f.msg.postErrFor = errors.New("channel gone"), "broken-channel"
+
+	if rec := serve(f.handler, signedRequest(t, inboundPath, inboundSecret, "msg_1", inboundBody)); rec.Code != http.StatusBadGateway {
+		t.Fatalf("first POST = %d, want 502 (%s)", rec.Code, rec.Body.String())
+	}
+	rec := serve(f.handler, signedRequest(t, inboundPath, inboundSecret, "msg_1", inboundBody))
+	if rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), `"duplicate"`) {
+		t.Fatalf("retry = %d %s, want 200 duplicate", rec.Code, rec.Body.String())
+	}
+	healthy := 0
+	for _, p := range f.posts() {
+		if p.channelID == "inbound-channel" {
+			healthy++
+		}
+	}
+	if healthy != 1 {
+		t.Errorf("posts to the healthy channel = %d, want 1", healthy)
+	}
+}
