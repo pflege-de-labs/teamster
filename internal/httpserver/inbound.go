@@ -84,7 +84,7 @@ func (s *Server) handleInbound(w http.ResponseWriter, r *http.Request) {
 	switch {
 	case errors.Is(err, inbound.ErrTransform):
 		s.metrics.InboundReceived(ctx, e.Name, "invalid")
-		log.Debug("inbound transform failed", "err", err)
+		log.Debug("inbound transform failed") // the error can quote the body, so only the sender sees it
 		writeJSONError(w, http.StatusUnprocessableEntity, err.Error())
 		return
 	case err != nil && ctx.Err() != nil:

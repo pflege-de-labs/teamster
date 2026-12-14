@@ -1,6 +1,7 @@
 package httpserver
 
 import (
+	"context"
 	"errors"
 	"net/http"
 	"net/http/httptest"
@@ -345,6 +346,45 @@ func TestInboundStoreErrors(t *testing.T) {
 			}
 			if posts := f.posts(); len(posts) != 0 {
 				t.Errorf("posts = %+v, want none", posts)
+			}
+		})
+	}
+}
+
+// Neither a stored program that no longer compiles nor a sender that hung up is the sender's 422.
+func TestInboundAnswersNoTransformError(t *testing.T) {
+	t.Parallel()
+
+	tests := []struct {
+		name      string
+		transform string
+		cancel    bool
+		want      int
+	}{
+		{name: "stored program does not compile", transform: `{`, want: http.StatusInternalServerError},
+		// Nothing is written: the recorder keeps its default.
+		{name: "sender went away", transform: `last(range(1e12))`, cancel: true, want: http.StatusOK},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+
+			f := inboundServer(t, signedEndpoint(t, tt.transform), validSecretKey(), nil)
+			req := signedRequest(t, inboundPath, inboundSecret, "msg_1", inboundBody)
+			if tt.cancel {
+				ctx, cancel := context.WithCancel(req.Context())
+				cancel()
+				req = req.WithContext(ctx)
+			}
+			rec := serve(f.handler, req)
+			if rec.Code != tt.want || tt.cancel && rec.Body.Len() != 0 {
+				t.Fatalf("POST = %d %q, want %d", rec.Code, rec.Body.String(), tt.want)
+			}
+			if posts := f.posts(); len(posts) != 0 {
+				t.Errorf("posts = %+v, want none", posts)
+			}
+			if len(f.st.deliveries) != 0 {
+				t.Errorf("claims = %+v, want none", f.st.deliveries)
 			}
 		})
 	}
