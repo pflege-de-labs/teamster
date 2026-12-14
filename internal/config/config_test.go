@@ -115,7 +115,7 @@ func TestParseExampleConfig(t *testing.T) {
 			InlineInstallBudget: 5,
 			DirectoryTTL:        24 * time.Hour,
 		},
-		Webhook: WebhookConfig{MaxRecipients: 100, FanoutConcurrency: 8},
+		Webhook: WebhookConfig{MaxRecipients: 100, FanoutConcurrency: 8, TransformTimeout: 200 * time.Millisecond, MaxTransformOutputs: 20},
 		Samples: SamplesConfig{
 			Enabled:         true,
 			Retention:       720 * time.Hour,
@@ -1000,6 +1000,38 @@ func TestValidateWebhookFanout(t *testing.T) {
 			cfg := completeConfig()
 			cfg.Webhook = tt.webhook
 			cfg.Webhook.Token = "token"
+
+			err := Validate(cfg)
+			switch {
+			case tt.wantErr == "" && err != nil:
+				t.Errorf("Validate() = %v, want it accepted", err)
+			case tt.wantErr != "" && (err == nil || !strings.Contains(err.Error(), tt.wantErr)):
+				t.Errorf("Validate() = %v, want an error containing %q", err, tt.wantErr)
+			}
+		})
+	}
+}
+
+func TestValidateWebhookSecretKey(t *testing.T) {
+	t.Parallel()
+
+	tests := []struct {
+		name    string
+		key     string
+		wantErr string
+	}{
+		{name: "empty", key: ""},
+		{name: "32 bytes", key: base64.StdEncoding.EncodeToString(make([]byte, cryptutil.KeySize))},
+		{name: "not base64", key: "not base64!!", wantErr: "webhook-secret-key must be base64"},
+		{name: "wrong length", key: base64.StdEncoding.EncodeToString(make([]byte, 16)), wantErr: "must decode to 32 bytes"},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+
+			cfg := completeConfig()
+			cfg.Webhook = WebhookConfig{MaxRecipients: 100, FanoutConcurrency: 8, Token: "token", SecretKey: tt.key}
 
 			err := Validate(cfg)
 			switch {

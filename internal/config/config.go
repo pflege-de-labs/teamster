@@ -119,6 +119,10 @@ type WebhookConfig struct {
 	// Both bound one request's fan-out to people, which has to finish within server-write-timeout.
 	MaxRecipients     int `help:"Most people one message may address." name:"max-recipients" default:"100"`
 	FanoutConcurrency int `help:"How many people one message is delivered to at once." name:"fanout-concurrency" default:"8"`
+	// Universal endpoints (ADR 0113): the key seals sender secrets at rest, the other two bound one transform.
+	SecretKey           string        `help:"32-byte base64 key sealing endpoint secrets at rest." name:"secret-key"`
+	TransformTimeout    time.Duration `help:"Most time one jq transform may run." name:"transform-timeout" default:"200ms"`
+	MaxTransformOutputs int           `help:"Most events one transformed request may produce." name:"max-transform-outputs" default:"20"`
 }
 
 type AdminConfig struct {
@@ -452,6 +456,15 @@ func validateWebhook(cfg WebhookConfig) error {
 	}
 	if cfg.FanoutConcurrency < 1 {
 		return fmt.Errorf("webhook-fanout-concurrency must be positive, not %d", cfg.FanoutConcurrency)
+	}
+	if cfg.SecretKey != "" {
+		key, err := base64.StdEncoding.DecodeString(cfg.SecretKey)
+		if err != nil {
+			return fmt.Errorf("webhook-secret-key must be base64")
+		}
+		if len(key) != cryptutil.KeySize {
+			return fmt.Errorf("webhook-secret-key must decode to %d bytes, got %d", cryptutil.KeySize, len(key))
+		}
 	}
 	return nil
 }

@@ -101,6 +101,9 @@ type Server struct {
 	broker brokerGraph
 	sealer *cryptutil.Sealer
 
+	// inboundSealer seals universal-endpoint secrets; nil without webhook.secret-key.
+	inboundSealer *cryptutil.Sealer
+
 	// samples is nil when nothing samples, as in most tests.
 	samples sampler
 
@@ -163,29 +166,36 @@ func NewServer(logger *slog.Logger, cfg config.Config, store store.Store, graphC
 		brokerClient = graph.NewBrokerClient(cfg.Graph.BaseURL, cfg.Auth.OIDCClientID, cfg.Auth.OIDCClientSecret, tel, time.Duration(cfg.Graph.TimeoutSec)*time.Second)
 	}
 
+	inboundSealer, err := newInboundSealer(cfg.Webhook)
+	if err != nil {
+		return nil, err
+	}
+
 	if channels == nil {
 		channels = noChannels{}
 	}
 
 	api := &Server{
-		log:         logger,
-		cfg:         cfg,
-		store:       store,
-		graph:       graphClient,
-		bot:         botClient,
-		channels:    channels,
-		router:      routing.New(store),
-		engine:      engine,
-		metrics:     tel,
-		text:        text,
-		now:         func() time.Time { return time.Now().UTC() },
-		directory:   newDirectoryCache(directoryTTL),
-		installs:    newInstallCache(directoryTTL),
-		oidc:        &oidcProvider{},
-		broker:      brokerClient,
-		sealer:      sealer,
-		samples:     samples,
-		whoPageSize: usersPageSize,
+		log:       logger,
+		cfg:       cfg,
+		store:     store,
+		graph:     graphClient,
+		bot:       botClient,
+		channels:  channels,
+		router:    routing.New(store),
+		engine:    engine,
+		metrics:   tel,
+		text:      text,
+		now:       func() time.Time { return time.Now().UTC() },
+		directory: newDirectoryCache(directoryTTL),
+		installs:  newInstallCache(directoryTTL),
+		oidc:      &oidcProvider{},
+		broker:    brokerClient,
+		sealer:    sealer,
+
+		inboundSealer: inboundSealer,
+		samples:       samples,
+		whoPageSize:   usersPageSize,
 	}
 	for _, opt := range opts {
 		opt(api)
