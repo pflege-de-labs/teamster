@@ -160,6 +160,20 @@ Tokens, settings, the `/mcp` endpoint and the Claude Code plugin have shipped
   a client needs no pasted token.
 * Further tools: webhooks, sharing and grants, global defaults, import and export.
 
+## Milestone 28 — Universal endpoints, plugins and admin pages
+
+Endpoints with verifiers and jq transformers have shipped
+([ADR 0113](adr/0113-transform-foreign-senders-at-universal-endpoints.md)). Still to come, one pull
+request each. The design is in
+`docs/superpowers/specs/2026-12-14-universal-webhook-plugins-design.md`.
+
+* **Plugins.** A plugin is a named, versioned JSON document with a verifier, settings and a jq
+  program. Built-in plugins ship in the binary, with an Anthropic plugin first. Admins install more
+  at runtime through `/api/webhook-plugins`, and an endpoint pins one version.
+* **Admin UI, MCP and transfer.** Pages for plugins and inbound endpoints, with the preview. MCP
+  tools for plugins and endpoints that never return a secret. `teamster export` and `import` carry
+  endpoints without secrets.
+
 ## Follow-ups from shipped work
 
 Smaller items left open when a milestone shipped. Each is picked up on its own.

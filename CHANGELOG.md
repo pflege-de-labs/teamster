@@ -10,6 +10,17 @@ reasoning behind it in the [ADRs](docs/adr/).
 
 ## [Unreleased]
 
+### Added
+
+* `POST /webhook/universal/{endpoint}` takes the body of a sender that cannot be reshaped. The
+  endpoint verifies the sender (`bearer`, `standard-webhooks` or `hmac-sha256`), turns the body into
+  universal payloads with a jq program, and delivers them through the normal universal path. A retry
+  of a message without `state` is not posted twice. `/api/universal-endpoints` manages endpoints and
+  previews a program. Routes can select on the label `teamster_inbound`, and templates read the name
+  as `.Event.Universal.Endpoint`. New settings: `webhook.secret-key`, `webhook.transform-timeout`
+  and `webhook.max-transform-outputs`. See [ADR
+  0113](docs/adr/0113-transform-foreign-senders-at-universal-endpoints.md).
+
 ### Security
 
 * The image is built with Go 1.27.5, which fixes standard-library advisories in `encoding/json`,

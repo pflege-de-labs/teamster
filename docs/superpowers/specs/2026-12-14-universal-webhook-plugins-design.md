@@ -190,8 +190,10 @@ The program reads one input object:
 }
 ```
 
-* `headers` are lower-cased. `authorization`, `cookie` and the verifier's signature headers are
-  removed.
+* `headers` are lower-cased. `authorization`, `cookie`, `x-teamster-token` and the verifier's
+  signature headers are removed. For `standard-webhooks` that is `webhook-signature` only:
+  `webhook-id` and `webhook-timestamp` stay visible, so a program can use `.headers["webhook-id"]`
+  as the `key`.
 * `settings` holds only the non-secret values. A secret never reaches jq.
 
 The program emits zero, one or several objects:
@@ -283,7 +285,10 @@ times. A message without `state` is not tracked, so without this step a retry po
   is such a repeat, the answer is `200 {"status":"duplicate"}`.
 * If the row exists as `pending`, another request is delivering the same event. The answer is
   `409`, and the sender retries later.
-* Only outputs with a `key` take part. An output without `key` is delivered every time.
+* Only outputs with a `key` and no `state` take part. An output without `key` is delivered every
+  time. An output with `state` goes straight to the lifecycle tracking, which already makes a
+  retried `open` update its card. Claiming it as well made a later `closed` with the same key
+  answer "duplicate", so cards never closed.
 * Rows older than 24 hours are removed. A `pending` row older than 10 minutes counts as
   abandoned, for example after a pod crash, and the next claim takes it over.
 * Metric state `duplicate` in `teamster.webhook.receipts`.
