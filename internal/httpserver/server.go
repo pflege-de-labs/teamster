@@ -250,6 +250,8 @@ func NewServer(logger *slog.Logger, cfg config.Config, store store.Store, graphC
 	adminMux.HandleFunc("/api/webhooks/", api.handleWebhookEndpointByID)
 	adminMux.HandleFunc("/api/tokens", api.handleAccessTokens)
 	adminMux.HandleFunc("/api/tokens/", api.handleAccessTokenByID)
+	adminMux.HandleFunc("/api/universal-endpoints", api.handleUniversalEndpoints)
+	adminMux.HandleFunc("/api/universal-endpoints/", api.handleUniversalEndpointByID)
 	adminMux.HandleFunc("/api/templates/preview", api.handlePreview)
 	adminMux.HandleFunc("/api/templates/source-defaults", api.handleSourceDefaults)
 	adminMux.HandleFunc("/api/routing/graph", api.handleRoutingGraph)

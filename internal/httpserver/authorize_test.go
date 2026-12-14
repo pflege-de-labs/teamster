@@ -217,6 +217,8 @@ func TestRequestAuthorization(t *testing.T) {
 		{method: http.MethodPost, path: "/api/routing/match", wantAction: authz.ActionView, wantResource: "Routing"},
 		{method: http.MethodPost, path: "/api/templates/preview", wantAction: authz.ActionView, wantResource: "Template"},
 		{method: http.MethodPost, path: "/api/recipients/link", wantAction: authz.ActionLink, wantResource: "Recipient"},
+		{method: http.MethodGet, path: "/api/universal-endpoints", wantAction: authz.ActionUse, wantResource: "Webhook"},
+		{method: http.MethodPost, path: "/api/universal-endpoints/abc/preview", wantAction: authz.ActionUse, wantResource: "Webhook"},
 		// A GET is a read -- whether a chat is linked -- not a bigger ask than
 		// any other page, so it maps to view rather than link: a deployment's
 		// own read-only role permits the former and not the latter.

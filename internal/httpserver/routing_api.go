@@ -788,16 +788,24 @@ func (s *Server) handleRoutingMatch(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	result, err := s.router.Plan(ctx, req.Labels)
+	answer, err := s.matchAnswer(ctx, req.Labels)
 	if err != nil {
 		writeError(w, r, http.StatusInternalServerError, err)
 		return
 	}
+	writeJSON(w, http.StatusOK, answer)
+}
+
+// matchAnswer says which routes labels would take, and why; the endpoint preview reuses it.
+func (s *Server) matchAnswer(ctx context.Context, labels map[string]string) (map[string]any, error) {
+	result, err := s.router.Plan(ctx, labels)
+	if err != nil {
+		return nil, err
+	}
 
 	routes, err := s.store.ListRoutes(ctx)
 	if err != nil {
-		writeError(w, r, http.StatusInternalServerError, err)
-		return
+		return nil, err
 	}
 	byID := map[string]models.Route{}
 	for _, route := range routes {
@@ -808,7 +816,7 @@ func (s *Server) handleRoutingMatch(w http.ResponseWriter, r *http.Request) {
 		"reason":      result.Reason,
 		"explanation": explainResult(result, byID),
 		"deliveries":  deliveryAnswers(result, byID),
-		"nodes":       matchedNodes(result, req.Labels),
+		"nodes":       matchedNodes(result, labels),
 	}
 	// Every root whose selector matched, not just the first — nothing says two
 	// independent routes cannot both name `severity=critical`, and both fire.
@@ -821,7 +829,7 @@ func (s *Server) handleRoutingMatch(w http.ResponseWriter, r *http.Request) {
 		}
 		answer["routes"] = routes
 	}
-	writeJSON(w, http.StatusOK, answer)
+	return answer, nil
 }
 
 func routeAnswer(route models.Route) map[string]any {

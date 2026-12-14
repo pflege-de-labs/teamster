@@ -183,6 +183,22 @@ func TestWrapRecordsChanges(t *testing.T) {
 			},
 		},
 		{
+			name: "sealed endpoint secrets never reach the trail",
+			key:  "Secrets",
+			run: func(ctx context.Context, t *testing.T, st store.Store) {
+				ue, err := st.CreateUniversalEndpoint(ctx, models.UniversalEndpoint{Name: "in", Verifier: models.VerifierSpec{Type: "standard-webhooks"}, Secrets: []byte("sealed"), CreatedBy: "alice"})
+				must(t, err)
+				_, err = st.UpdateUniversalEndpoint(ctx, ue)
+				must(t, err)
+				must(t, st.DeleteUniversalEndpoint(ctx, ue.ID))
+			},
+			want: []step{
+				{"universal_endpoint.create", TypeUniversalEndpoint, nil, nil},
+				{"universal_endpoint.update", TypeUniversalEndpoint, nil, nil},
+				{"universal_endpoint.delete", TypeUniversalEndpoint, nil, nil},
+			},
+		},
+		{
 			name: "grants",
 			key:  "role",
 			run: func(ctx context.Context, t *testing.T, st store.Store) {

@@ -26,7 +26,7 @@ type UniversalEndpoint struct {
 	Transform                 string // inline jq
 	Verifier                  VerifierSpec
 	Settings                  map[string]string // non-secret
-	Secrets                   []byte            // sealed JSON map[string][]string, nil if none
+	Secrets                   []byte            `json:"-"` // sealed JSON map[string][]string, nil if none; kept out of audit snapshots
 	CreatedBy                 string
 	CreatedAt, UpdatedAt      time.Time
 }

@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"io"
 	"log/slog"
 	"net/http"
@@ -64,23 +65,7 @@ func (s *Server) handleInbound(w http.ResponseWriter, r *http.Request) {
 		writeJSONError(w, http.StatusBadRequest, "invalid JSON")
 		return
 	}
-	// shortcut: compiled per request, cache by ID and UpdatedAt once profiles show it matters.
-	prog, err := inbound.Compile(e.Transform)
-	if err != nil {
-		writeError(w, r, http.StatusInternalServerError, err) // validated on save, so a defect
-		return
-	}
-	payloads, err := prog.Run(ctx, inbound.Input{
-		Body:     json.RawMessage(body),
-		Headers:  jqHeaders(r.Header, e.Verifier),
-		Endpoint: map[string]string{"name": e.Name},
-		Settings: e.Settings,
-	}, inbound.Limits{
-		Timeout:    s.cfg.Webhook.TransformTimeout,
-		MaxOutputs: s.cfg.Webhook.MaxTransformOutputs,
-		MaxOutput:  maxTransformOutput,
-		MaxTotal:   maxTransformBytes,
-	})
+	events, err := s.transformInbound(ctx, e, body, r.Header)
 	switch {
 	case errors.Is(err, inbound.ErrTransform):
 		s.metrics.InboundReceived(ctx, e.Name, "invalid")
@@ -93,25 +78,47 @@ func (s *Server) handleInbound(w http.ResponseWriter, r *http.Request) {
 	case err != nil:
 		writeError(w, r, http.StatusInternalServerError, err)
 		return
-	case len(payloads) == 0:
+	case len(events) == 0:
 		s.metrics.InboundReceived(ctx, e.Name, "ignored")
 		writeJSON(w, http.StatusOK, map[string]string{"status": "ignored"})
 		return
 	}
+	s.deliverInbound(w, r, e, events, log)
+}
 
-	// Every output is checked before any is delivered, so a bad one costs nothing twice.
+// transformInbound runs e's program on a body and its headers, and checks every
+// output before any is delivered, so a bad one costs nothing twice. Output the
+// server refuses wraps inbound.ErrTransform, as the program's own errors do.
+func (s *Server) transformInbound(ctx context.Context, e models.UniversalEndpoint, body []byte, header http.Header) ([]models.Event, error) {
+	// shortcut: compiled per request, cache by ID and UpdatedAt once profiles show it matters.
+	prog, err := inbound.Compile(e.Transform)
+	if err != nil {
+		return nil, err // validated on save, so a defect
+	}
+	payloads, err := prog.Run(ctx, inbound.Input{
+		Body:     json.RawMessage(body),
+		Headers:  jqHeaders(header, e.Verifier),
+		Endpoint: map[string]string{"name": e.Name},
+		Settings: e.Settings,
+	}, inbound.Limits{
+		Timeout:    s.cfg.Webhook.TransformTimeout,
+		MaxOutputs: s.cfg.Webhook.MaxTransformOutputs,
+		MaxOutput:  maxTransformOutput,
+		MaxTotal:   maxTransformBytes,
+	})
+	if err != nil {
+		return nil, err
+	}
 	events := make([]models.Event, 0, len(payloads))
 	for _, pl := range payloads {
 		ev, err := s.universalEvent(pl)
 		if err != nil {
-			s.metrics.InboundReceived(ctx, e.Name, "invalid")
-			writeJSONError(w, http.StatusUnprocessableEntity, err.Error())
-			return
+			return nil, fmt.Errorf("%w: %w", inbound.ErrTransform, err)
 		}
 		ev.Universal.Endpoint = e.Name
 		events = append(events, ev)
 	}
-	s.deliverInbound(w, r, e, events, log)
+	return events, nil
 }
 
 // inboundEndpoint answers an unknown or disabled endpoint alike, so names cannot be probed.
