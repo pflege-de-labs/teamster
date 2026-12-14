@@ -169,10 +169,10 @@ request each. The design is in
 
 * **Plugins.** A plugin is a named, versioned JSON document with a verifier, settings and a jq
   program. Built-in plugins ship in the binary, with an Anthropic plugin first. Admins install more
-  at runtime through `/api/webhook-plugins`, and an endpoint pins one version.
-* **Admin UI, MCP and transfer.** Pages for plugins and inbound endpoints, with the preview. MCP
-  tools for plugins and endpoints that never return a secret. `teamster export` and `import` carry
-  endpoints without secrets.
+  at runtime through `/api/webhook-plugins`, and an endpoint pins one version. `teamster export`
+  and `import` carry plugins and endpoints without secrets.
+* **Admin UI and MCP.** Pages for plugins and inbound endpoints, with the preview. MCP tools for
+  plugins and endpoints that never return a secret.
 
 ## Follow-ups from shipped work
 

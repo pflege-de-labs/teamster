@@ -54,9 +54,11 @@ checks `use` on `Webhook::"universal"` for that creator on every request (`403` 
 ### De-duplication
 
 Senders retry after a failed answer. Only outputs without `state` are claimed in the table
-`inbound_deliveries`, by (endpoint, `key`). Outputs with `state` go straight to the lifecycle
-tracking, which makes a retried `open` update its card. Claiming them as well was wrong: a later
-`closed` with the same key answered "duplicate", so cards never closed.
+`inbound_deliveries`, by (endpoint, `key`). Teamster puts the endpoint name in front of every key a
+program sets (`shop:K`) and hashes it into derived keys, so two endpoints never share a card or a
+claim. Outputs with `state` go straight to the lifecycle tracking, which makes a retried `open`
+update its card. Claiming them as well was wrong: a later `closed` with the same key answered
+"duplicate", so cards never closed.
 
 | Claim for an output with `key` and no `state` | Result |
 | --- | --- |
@@ -64,7 +66,8 @@ tracking, which makes a retried `open` update its card. Claiming them as well wa
 | `done` | Skip it. If every output is a repeat, answer `200 {"status":"duplicate"}` |
 | `pending`, younger than 10 minutes | Another request is delivering: `409`, the sender retries |
 | `pending`, older than 10 minutes | Abandoned (a pod crash): one replica takes it over |
-| Delivery fails (`502`) | Delete the row, so the retry delivers |
+| Delivery fails (`502`), no destination received it | Delete the row, so the retry delivers |
+| Delivery fails (`502`), a destination received it | Set `done`: a retry would post there again |
 
 An output without `key` is delivered every time. A sweep deletes rows older than 24 hours once an
 hour.
@@ -82,9 +85,9 @@ hour.
   access.
 * The `422` body carries the transform error. The jq input holds no secrets, but `settings` are
   visible to the program, so settings must never hold secrets.
-* A `413` or `400` comes before the signature check, because verifying needs the body. A caller can
-  therefore learn that an enabled endpoint of that name exists. Unknown and disabled endpoints
-  answer the same `404`.
+* A `413`, and the `400` for an unreadable body, come before the signature check, because verifying
+  needs the body. A caller can therefore learn that an enabled endpoint of that name exists, as a
+  `401` instead of a `404` already shows. Unknown and disabled endpoints answer the same `404`.
 * The verifiers ignore empty secret values, and the API refuses them when it saves.
 * Later work builds on this record without changing it: plugins as packages, the admin UI, MCP
   tools and an Anthropic plugin.

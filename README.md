@@ -532,9 +532,9 @@ use the universal webhook.
 {"body": {}, "headers": {"webhook-id": "msg_1"}, "endpoint": {"name": "anthropic"}, "settings": {}}
 ```
 
-- `headers` are lower-cased. `authorization`, `cookie`, `x-teamster-token` and the verifier's
-  signature headers are removed. For `standard-webhooks` only `webhook-signature` goes, so
-  `.headers["webhook-id"]` can serve as the `key`.
+- `headers` are lower-cased. `authorization`, `proxy-authorization`, `cookie`, `x-teamster-token`
+  and the verifier's signature headers are removed. For `standard-webhooks` only
+  `webhook-signature` goes, so `.headers["webhook-id"]` can serve as the `key`.
 - `settings` are the endpoint's non-secret values. Never put a secret there: the program sees them
   and the `422` answer can quote them.
 - Zero outputs answer `200 {"status":"ignored"}`. This is how a program drops events it does not
@@ -542,6 +542,9 @@ use the universal webhook.
 - An output must not set `recipients`, `broadcast` or the label `teamster_recipient`, and label
   values must be strings. Teamster sets the label `teamster_inbound` to the endpoint name, so a
   route can select on it. Templates see the name as `.Event.Universal.Endpoint`.
+- An output's `key` reaches templates as `.Event.Key` with the endpoint name in front:
+  `{key: "K"}` at endpoint `shop` is `shop:K`. An output without `key` gets a derived key that also
+  includes the endpoint. Two endpoints therefore never share a card.
 
 **Limits.** The body is at most 1 MiB. A program runs for at most `webhook.transform-timeout`
 (default `200ms`) and emits at most `webhook.max-transform-outputs` (default `20`) outputs, each at
@@ -551,10 +554,12 @@ separate from the broker key. Without it an endpoint cannot hold secrets: the AP
 and a stored one answers `503`.
 
 **Duplicates.** A sender that signs its requests retries. An output with a `key` and no `state` is
-claimed per endpoint and `key`, so a retry is not posted twice. If the delivery fails, the claim is
-released and the retry delivers. An output with `state` is tracked as `open` and `closed` events
-are, so a retried `open` updates its card. An output with no `key` is delivered every time.
-Claims are kept for 24 hours.
+claimed per endpoint and `key`, so a retry is not posted twice. If the delivery fails and no
+destination received the output, the claim is released and the retry delivers. If at least one
+destination received it, the claim stays: a retry would post a second copy there. The answer is
+`502` in both cases. Two outputs with the same `key` in one request count as one: the second is a
+duplicate. An output with `state` is tracked as `open` and `closed` events are, so a retried `open`
+updates its card. An output with no `key` is delivered every time. Claims are kept for 24 hours.
 
 **Answers.**
 
@@ -570,8 +575,9 @@ Claims are kept for 24 hours.
 | `422` | The program failed, or an output is not valid. The body names the error |
 | `503` | The endpoint has secrets and `webhook.secret-key` is not set |
 
-Delivery errors answer as on `/webhook/universal`, for example `502`. `413` and `400` come before
-the signature check, because verifying needs the body.
+Delivery errors answer as on `/webhook/universal`, for example `502`. `413` and the `400` for an
+unreadable body come before the signature check, because verifying needs the body. A `401` instead
+of a `404` already shows that an enabled endpoint of that name exists.
 
 **Example.** An endpoint `shop` with `hmac-sha256` over `X-Signature` and `sha256=` in hex, and the
 program `{key: .body.id, title: .body.event, labels: {event: .body.event}}`:
@@ -584,8 +590,8 @@ curl -X POST https://teamster.example.com/webhook/universal/shop \
 ```
 
 `POST /api/universal-endpoints/{id}/preview` takes `{"body": …, "headers": {…}}`, runs the program
-and answers the payloads with one `/api/routing/match` answer each. It skips the verifier and
-delivers nothing.
+and answers the payloads with one `/api/routing/match` answer each in `matches`. `matches` is left
+out for a caller who may not view routing. The preview skips the verifier and delivers nothing.
 
 ### Messages to individual people
 

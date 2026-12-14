@@ -44,8 +44,8 @@ table-driven and call `t.Parallel()`. Commits are Conventional Commits, made wit
    `500`. (Task 3)
 4. A missing `webhook.secret-key` at runtime must answer `503` for an endpoint with secrets, and
    creating such an endpoint must answer `400`, never panic. (Tasks 5 and 7)
-5. A delivery that fails with `502` must release its de-duplication claim, so the sender's retry is
-   delivered. (Task 5)
+5. A delivery that fails with `502` must release its de-duplication claim when no destination
+   received it, so the sender's retry is delivered. When one did, the claim is finished. (Task 5)
 
 ---
 
@@ -395,10 +395,11 @@ Flow, in this order (spec, Request flow):
    `snapshot.AllowFor(creator, authz.ActionUse, authz.WebhookResource(authz.WebhookUniversal))`.
    Refused: `403`.
 5. Parse the body as JSON (failure: `400`).
-6. Take the compiled program from a cache keyed by `ID` and `UpdatedAt`, and call `Run`.
+6. Compile the program (per request in PR 1, a shortcut with no cache), and call `Run`.
    `ErrTransform`: `422` with the message. Zero outputs: `200 {"status":"ignored"}`.
 7. For each payload, call `universalEvent`, then set `Labels[InboundLabel] = e.Name`.
-8. Claim each event, call `processEvent`, then `Finish` on success or `Release` on error.
+8. Claim each event, call `processEvent`, then `Finish` on success or partial delivery, `Release`
+   when nothing was delivered.
 9. Answer with `writeReport`.
 
 - [ ] **Step 1: Write the failing tests** in `inbound_test.go`, using `seededServer` and a route

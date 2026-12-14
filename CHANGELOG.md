@@ -17,8 +17,8 @@ reasoning behind it in the [ADRs](docs/adr/).
   universal payloads with a jq program, and delivers them through the normal universal path. A retry
   of a message without `state` is not posted twice. `/api/universal-endpoints` manages endpoints and
   previews a program. Routes can select on the label `teamster_inbound`, and templates read the name
-  as `.Event.Universal.Endpoint`. New settings: `webhook.secret-key`, `webhook.transform-timeout`
-  and `webhook.max-transform-outputs`. See [ADR
+  as `.Event.Universal.Endpoint` and the key as `.Event.Key`, `<endpoint>:<key>`. New settings:
+  `webhook.secret-key`, `webhook.transform-timeout` and `webhook.max-transform-outputs`. See [ADR
   0113](docs/adr/0113-transform-foreign-senders-at-universal-endpoints.md).
 
 ### Security

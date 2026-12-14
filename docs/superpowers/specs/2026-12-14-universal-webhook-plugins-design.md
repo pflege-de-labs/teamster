@@ -190,10 +190,10 @@ The program reads one input object:
 }
 ```
 
-* `headers` are lower-cased. `authorization`, `cookie`, `x-teamster-token` and the verifier's
-  signature headers are removed. For `standard-webhooks` that is `webhook-signature` only:
-  `webhook-id` and `webhook-timestamp` stay visible, so a program can use `.headers["webhook-id"]`
-  as the `key`.
+* `headers` are lower-cased. `authorization`, `proxy-authorization`, `cookie`, `x-teamster-token`
+  and the verifier's signature headers are removed. For `standard-webhooks` that is
+  `webhook-signature` only: `webhook-id` and `webhook-timestamp` stay visible, so a program can use
+  `.headers["webhook-id"]` as the `key`.
 * `settings` holds only the non-secret values. A secret never reaches jq.
 
 The program emits zero, one or several objects:
@@ -214,7 +214,8 @@ gojq runs in-process. Teamster must:
 * Provide no module loader, so `import` and `include` fail and no program reads a file.
 * Run with `RunWithContext` and the time limit, and stop reading outputs at the output limit.
 * When an admin saves an endpoint or a plugin, compile its program, and refuse a program that does
-  not compile. Each replica caches compiled programs by endpoint ID and `updated_at`.
+  not compile. PR 1 compiles the program on every request and has no cache (a shortcut). A cache
+  per replica by endpoint ID and `updated_at` follows once profiles show that compiling costs.
 * Make sure that `debug`, `stderr` and `input_filename` write nothing to the process output. If the
   library writes there, replace them with functions that do nothing.
 * Limit each output to 256 KiB once encoded as JSON, and all outputs of one request to 1 MiB. A
@@ -247,7 +248,7 @@ One additive migration per dialect:
   Primary key (`name`, `version`).
 * `universal_endpoints`: `id`, `name` (unique), `enabled`, `plugin_name` and `plugin_version`
   (empty for inline), `transform` (inline jq, empty for a plugin), `verifier` (JSON: type and
-  options), `settings` (JSON, non-secret), `secret` (sealed bytes), `created_by`, `created_at`,
+  options), `settings` (JSON, non-secret), `secrets` (sealed bytes), `created_by`, `created_at`,
   `updated_at`.
 
 Built-in plugins are not rows: they are embedded in the binary and listed next to the installed
@@ -259,7 +260,7 @@ Teams V2 table `webhook_endpoints` and to `routes.webhook_endpoint_id`. The rese
 
 ### Secrets
 
-* `secret` holds the values of the settings that the plugin marks `secret: true`, sealed as one
+* `secrets` holds the values of the settings that the plugin marks `secret: true`, sealed as one
   JSON object. Each such setting has a list of up to two values: the current one and, during a
   rotation at the sender, the previous one. A verifier accepts a signature that matches either.
   When the rotation is done, the admin removes the old one.
@@ -280,7 +281,13 @@ times. A message without `state` is not tracked, so without this step a retry po
   `received_at`. Primary key (`endpoint_id`, `key`). It lives in the database, so both replicas
   see it.
 * Before `processEvent`, Teamster inserts the row as `pending`. On success it sets `done`. When
-  `processEvent` fails, it deletes the row, so the sender's retry can deliver.
+  `processEvent` fails and no destination received the event, it deletes the row, so the sender's
+  retry can deliver. When at least one destination received it, the row is set `done` and the
+  answer is still `502`: a retry would post a second copy to that destination.
+* `processEvent` runs on a context the sender cannot cancel, so a sender that hangs up does not cut
+  a post short and leave the claim to be released.
+* The `key` is scoped to the endpoint: a key the program sets becomes `<endpoint>:<key>`, and a
+  derived key hashes the endpoint name. Two endpoints never share a claim or a card.
 * If the row exists as `done`, the event is not delivered again. If every event of the request
   is such a repeat, the answer is `200 {"status":"duplicate"}`.
 * If the row exists as `pending`, another request is delivering the same event. The answer is
@@ -344,7 +351,8 @@ times. A message without `state` is not tracked, so without this step a retry po
 * Sidebar entry **Inbound endpoints**, next to Teams V2 webhooks: create from a plugin or inline,
   enter settings and the secret, enable and disable. The page shows the URL to give to the sender.
 * Preview on the endpoint page: sample body and headers in (prefilled from the plugin's samples),
-  universal output and `match_route` result out. The preview skips the verifier and says so.
+  universal output and `match_route` result out. The preview skips the verifier and says so. The
+  `match_route` result is left out for a caller who may not view routing.
 * API: `/api/webhook-plugins` and `/api/universal-endpoints` (CRUD) and
   `POST /api/universal-endpoints/{id}/preview`.
 * MCP tools: `list_plugins`, `get_plugin`, `install_plugin`, `list_endpoints`, `get_endpoint`,
