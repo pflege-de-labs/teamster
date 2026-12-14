@@ -18,6 +18,7 @@ require (
 	github.com/modelcontextprotocol/go-sdk v1.9.0
 	github.com/nats-io/nats.go v1.56.0
 	github.com/pressly/goose/v3 v3.30.2
+	github.com/standard-webhooks/standard-webhooks/libraries v0.0.1
 	github.com/yuin/goldmark/v2 v2.1.16
 	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.72.0
 	golang.org/x/net v0.63.0
