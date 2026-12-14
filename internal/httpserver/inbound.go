@@ -116,6 +116,10 @@ func (s *Server) transformInbound(ctx context.Context, e models.UniversalEndpoin
 			return nil, fmt.Errorf("%w: %w", inbound.ErrTransform, err)
 		}
 		ev.Universal.Endpoint = e.Name
+		// Scoped, so two senders that pick the same key never share a card; deriveKey scopes keyless ones.
+		if ev.Key != "" {
+			ev.Key = e.Name + ":" + ev.Key
+		}
 		events = append(events, ev)
 	}
 	return events, nil

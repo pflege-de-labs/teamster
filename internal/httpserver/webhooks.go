@@ -1254,5 +1254,9 @@ func deriveKey(ev models.Event) string {
 		sort.Strings(recipients)
 		_, _ = h.Write([]byte("recipients=" + strings.Join(recipients, ",")))
 	}
+	// Hashed before routedLabels adds teamster_inbound, so the endpoint is named here.
+	if ev.Universal != nil && ev.Universal.Endpoint != "" {
+		_, _ = h.Write([]byte("endpoint=" + ev.Universal.Endpoint))
+	}
 	return hex.EncodeToString(h.Sum(nil))
 }

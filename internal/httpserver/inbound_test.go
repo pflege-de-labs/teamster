@@ -286,7 +286,7 @@ func TestInboundPartlyDuplicate(t *testing.T) {
 	t.Parallel()
 
 	f := inboundServer(t, signedEndpoint(t, `{key: "a", title: "a"}, {key: "b", title: "b"}`), validSecretKey(), nil)
-	f.st.deliveries["ep-1/a"] = fakeDelivery{done: true, receivedAt: time.Now()}
+	f.st.deliveries["ep-1/"+inboundName+":a"] = fakeDelivery{done: true, receivedAt: time.Now()}
 	rec := serve(f.handler, signedRequest(t, inboundPath, inboundSecret, "msg_1", inboundBody))
 	if rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), `"ok"`) {
 		t.Fatalf("POST = %d %s, want 200 ok", rec.Code, rec.Body.String())
@@ -357,7 +357,7 @@ func TestInboundReleasesClaimOnFailure(t *testing.T) {
 	if posts := f.posts(); len(posts) != 2 {
 		t.Errorf("post attempts = %d, want 2 (one failed, one delivered)", len(posts))
 	}
-	if d := f.st.deliveries["ep-1/msg_1"]; !d.done {
+	if d := f.st.deliveries["ep-1/"+inboundName+":msg_1"]; !d.done {
 		t.Errorf("claim = %+v, want done", d)
 	}
 }
@@ -366,7 +366,7 @@ func TestInboundInFlight(t *testing.T) {
 	t.Parallel()
 
 	f := inboundServer(t, signedEndpoint(t, inboundJq), validSecretKey(), nil)
-	f.st.deliveries["ep-1/msg_1"] = fakeDelivery{receivedAt: time.Now()}
+	f.st.deliveries["ep-1/"+inboundName+":msg_1"] = fakeDelivery{receivedAt: time.Now()}
 	if rec := serve(f.handler, signedRequest(t, inboundPath, inboundSecret, "msg_1", inboundBody)); rec.Code != http.StatusConflict {
 		t.Fatalf("POST = %d, want 409 (%s)", rec.Code, rec.Body.String())
 	}
@@ -546,5 +546,64 @@ func TestInboundPartialDeliveryFinishesClaim(t *testing.T) {
 	}
 	if healthy != 1 {
 		t.Errorf("posts to the healthy channel = %d, want 1", healthy)
+	}
+}
+
+// Keys are scoped to their endpoint: two senders that happen to pick the same
+// key, or none, each get their own card in a shared channel, and a close on
+// one leaves the other's card open.
+func TestInboundKeysAreScopedToTheEndpoint(t *testing.T) {
+	t.Parallel()
+
+	tests := []struct {
+		name      string
+		transform string
+	}{
+		{name: "program key", transform: `{key: .body.id, state: .body.state, title: "x"}`},
+		{name: "derived key", transform: `{state: .body.state, title: "x"}`},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+
+			f := inboundServer(t, signedEndpoint(t, tt.transform), validSecretKey(), nil)
+			sealed, err := secretsServer(t, validSecretKey()).sealSecrets("ep-2", map[string][]string{"signing_secret": {inboundSecret}})
+			if err != nil {
+				t.Fatalf("sealSecrets: %v", err)
+			}
+			f.st.endpoints["ep-2"] = models.UniversalEndpoint{
+				ID: "ep-2", Name: "other-test", Enabled: true, Transform: tt.transform,
+				Verifier: models.VerifierSpec{Type: "standard-webhooks"}, Secrets: sealed, CreatedBy: "admin",
+			}
+			// Same channel, so only the key can tell the two cards apart.
+			f.st.routes["in-b"] = models.Route{ID: "in-b", Name: "in-b", DestinationID: "in", TemplateID: "tmpl", LabelSelector: map[string]string{
+				models.InboundLabel: "other-test", models.SourceLabel: models.SourceUniversal,
+			}}
+
+			steps := []struct{ path, id, body string }{
+				{inboundPath, "msg_1", `{"id":"K","state":"open"}`},
+				{"/webhook/universal/other-test", "msg_2", `{"id":"K","state":"open"}`},
+				{"/webhook/universal/other-test", "msg_3", `{"id":"K","state":"closed"}`},
+			}
+			for _, step := range steps {
+				if rec := serve(f.handler, signedRequest(t, step.path, inboundSecret, step.id, step.body)); rec.Code != http.StatusOK {
+					t.Fatalf("%s %s = %d, want 200 (%s)", step.path, step.body, rec.Code, rec.Body.String())
+				}
+			}
+			f.msg.mu.Lock()
+			posts, updates := len(f.msg.posts), len(f.msg.updates)
+			f.msg.mu.Unlock()
+			if posts != 2 || updates != 1 {
+				t.Errorf("posts = %d, updates = %d, want two cards and the close editing one", posts, updates)
+			}
+			if len(f.st.activeEvents) != 1 {
+				t.Errorf("active events = %+v, want the first endpoint's card still open", f.st.activeEvents)
+			}
+			for _, a := range f.st.activeEvents {
+				if tt.name == "program key" && a.Key != inboundName+":K" {
+					t.Errorf("open card key = %q, want %q", a.Key, inboundName+":K")
+				}
+			}
+		})
 	}
 }
