@@ -112,11 +112,11 @@ func SecretNames(verifierType string) []string {
 	return nil
 }
 
-// SignatureHeaders is what the handler removes before jq sees the headers.
+// SignatureHeaders are the headers that carry signature material, removed before jq.
 func SignatureHeaders(spec models.VerifierSpec) []string {
 	switch spec.Type {
 	case "standard-webhooks":
-		return []string{"webhook-id", "webhook-timestamp", "webhook-signature"}
+		return []string{"webhook-signature"}
 	case "hmac-sha256":
 		if spec.Header == "" {
 			return nil

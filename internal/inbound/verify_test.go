@@ -210,7 +210,7 @@ func TestSignatureHeaders(t *testing.T) {
 		spec models.VerifierSpec
 		want []string
 	}{
-		{"standard", models.VerifierSpec{Type: "standard-webhooks"}, []string{"webhook-id", "webhook-timestamp", "webhook-signature"}},
+		{"standard", models.VerifierSpec{Type: "standard-webhooks"}, []string{"webhook-signature"}},
 		{"hmac", models.VerifierSpec{Type: "hmac-sha256", Header: "X-Sig"}, []string{"x-sig"}},
 		{"hmac empty header", models.VerifierSpec{Type: "hmac-sha256"}, nil},
 		{"bearer", models.VerifierSpec{Type: "bearer"}, []string{"authorization"}},
