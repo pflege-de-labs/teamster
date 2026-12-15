@@ -488,3 +488,83 @@ func TestPublicAssetsDoNotExposeTheAdminPages(t *testing.T) {
 		}
 	}
 }
+
+// A signed-out visitor lands on the page they asked for after sign-in (#373).
+func TestSignInReturnsToTheRequestedPage(t *testing.T) {
+	t.Parallel()
+
+	handler := authServer(t, newFakeStore(), config.AuthConfig{})
+
+	req := httptest.NewRequest(http.MethodGet, "/admin/destinations/d1?edit", nil)
+	rec := httptest.NewRecorder()
+	handler.ServeHTTP(rec, req)
+	var remembered *http.Cookie
+	for _, c := range rec.Result().Cookies() {
+		if c.Name == returnCookie {
+			remembered = c
+		}
+	}
+	if remembered == nil || !remembered.HttpOnly || remembered.Path != "/admin" || remembered.MaxAge <= 0 {
+		t.Fatalf("return cookie = %+v, want an HttpOnly cookie on /admin that expires", remembered)
+	}
+
+	login := httptest.NewRequest(http.MethodPost, "/admin/login", strings.NewReader(url.Values{"username": {"admin"}, "password": {"pass"}}.Encode()))
+	login.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+	login.AddCookie(remembered)
+	rec = httptest.NewRecorder()
+	handler.ServeHTTP(rec, login)
+	if got := rec.Header().Get("Location"); got != "/admin/destinations/d1?edit" {
+		t.Errorf("Location = %q, want the remembered page", got)
+	}
+	for _, c := range rec.Result().Cookies() {
+		if c.Name == returnCookie && c.MaxAge >= 0 {
+			t.Errorf("the return cookie was not cleared: %+v", c)
+		}
+	}
+}
+
+func TestOnlyAPageRequestIsRemembered(t *testing.T) {
+	t.Parallel()
+
+	handler := authServer(t, newFakeStore(), config.AuthConfig{})
+	rec := httptest.NewRecorder()
+	handler.ServeHTTP(rec, httptest.NewRequest(http.MethodPost, "/admin/destinations", nil))
+	for _, c := range rec.Result().Cookies() {
+		if c.Name == returnCookie {
+			t.Errorf("a POST was remembered: %+v", c)
+		}
+	}
+}
+
+func TestSignInNeverReturnsToAnotherHost(t *testing.T) {
+	t.Parallel()
+
+	handler := authServer(t, newFakeStore(), config.AuthConfig{})
+	tests := []struct {
+		name, value, want string
+	}{
+		{"a local page", url.QueryEscape("/admin/routes?tab=1"), "/admin/routes?tab=1"},
+		{"no cookie", "", "/admin"},
+		{"another host", url.QueryEscape("https://evil.example/"), "/admin"},
+		{"scheme-relative", url.QueryEscape("//evil.example/"), "/admin"},
+		{"backslash", url.QueryEscape(`/\evil.example/`), "/admin"},
+		{"tab", url.QueryEscape("/\t/evil.example/"), "/admin"},
+		{"not escaped", "%zz", "/admin"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+
+			req := httptest.NewRequest(http.MethodPost, "/admin/login", strings.NewReader(url.Values{"username": {"admin"}, "password": {"pass"}}.Encode()))
+			req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+			if tt.value != "" {
+				req.AddCookie(&http.Cookie{Name: returnCookie, Value: tt.value})
+			}
+			rec := httptest.NewRecorder()
+			handler.ServeHTTP(rec, req)
+			if got := rec.Header().Get("Location"); got != tt.want {
+				t.Errorf("Location = %q, want %q", got, tt.want)
+			}
+		})
+	}
+}

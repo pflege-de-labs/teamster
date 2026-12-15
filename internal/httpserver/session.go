@@ -16,6 +16,9 @@ import (
 
 const sessionCookie = "teamster_session"
 
+// returnCookie remembers the page a signed-out visitor asked for, so that sign-in lands there.
+const returnCookie = "teamster_return"
+
 func newToken() (string, error) {
 	raw := make([]byte, 32)
 	if _, err := rand.Read(raw); err != nil {
@@ -149,7 +152,48 @@ func (s *Server) requireSession(next http.Handler) http.Handler {
 			next.ServeHTTP(w, r.WithContext(withPrincipal(r.Context(), session.Subject, session.Name, models.ViaSession, rolesOf(session), session.Identity.Groups)))
 			return
 		}
+		if r.Method == http.MethodGet {
+			setReturnCookie(w, r, url.QueryEscape(r.URL.RequestURI()), int(loginFlowTTL.Seconds()))
+		}
 		http.Redirect(w, r, "/admin/login", http.StatusFound)
+	})
+}
+
+// afterSignIn is where a new session lands: the page remembered by requireSession, or /admin.
+func afterSignIn(w http.ResponseWriter, r *http.Request) string {
+	cookie, err := r.Cookie(returnCookie)
+	if err != nil {
+		return "/admin"
+	}
+	setReturnCookie(w, r, "", -1)
+	if target, ok := localPath(cookie.Value); ok {
+		return target
+	}
+	return "/admin"
+}
+
+// localPath unescapes a remembered page and accepts it only as a path on this server, never another host.
+func localPath(escaped string) (string, bool) {
+	target, err := url.QueryUnescape(escaped)
+	if err != nil || !strings.HasPrefix(target, "/") || strings.HasPrefix(target, "//") {
+		return "", false
+	}
+	// Browsers drop tabs and newlines and read a backslash as a slash, so "/\\host" would leave this server.
+	if strings.ContainsFunc(target, func(c rune) bool { return c == '\\' || c < 0x20 || c == 0x7f }) {
+		return "", false
+	}
+	return target, true
+}
+
+func setReturnCookie(w http.ResponseWriter, r *http.Request, value string, maxAge int) {
+	http.SetCookie(w, &http.Cookie{
+		Name:     returnCookie,
+		Value:    value,
+		Path:     "/admin",
+		HttpOnly: true,
+		Secure:   isTLS(r),
+		SameSite: http.SameSiteLaxMode,
+		MaxAge:   maxAge,
 	})
 }
 

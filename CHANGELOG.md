@@ -10,6 +10,12 @@ reasoning behind it in the [ADRs](docs/adr/).
 
 ## [Unreleased]
 
+### Fixed
+
+* Signing in, through the identity provider or with the local login, now lands on the page that
+  asked for it, not on the routing page. See [ADR
+  0115](docs/adr/0115-return-to-the-requested-page-after-sign-in.md).
+
 ## [0.23.0] — 2026-12-15
 
 ### Added

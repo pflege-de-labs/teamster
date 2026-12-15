@@ -125,3 +125,4 @@ Architectural decisions are recorded here, one file per decision, in
 | [0112](0112-renovate-runs-self-hosted.md) | Renovate runs self-hosted and regenerates committed output | Accepted |
 | [0113](0113-transform-foreign-senders-at-universal-endpoints.md) | Transform foreign senders at universal endpoints | Accepted |
 | [0114](0114-a-record-grant-shows-the-record-past-the-role-scope.md) | Show a record past the role's channel scope when a grant names the record | Accepted |
+| [0115](0115-return-to-the-requested-page-after-sign-in.md) | Return to the requested page after sign-in | Accepted |
