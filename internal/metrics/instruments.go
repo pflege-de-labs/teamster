@@ -252,6 +252,16 @@ func (m *Metrics) WebhookReceived(ctx context.Context, source, state string) {
 	))
 }
 
+// InboundReceived counts a request to a universal endpoint by what became of
+// it: received, refused, forbidden, invalid, ignored, duplicate or inflight.
+func (m *Metrics) InboundReceived(ctx context.Context, endpoint, state string) {
+	m.receipts.Add(ctx, 1, metric.WithAttributes(
+		attribute.String("source", "universal"),
+		attribute.String("endpoint", endpoint),
+		attribute.String("state", state),
+	))
+}
+
 // MCPToolCalled counts one MCP tool call; outcome is ok, refused, invalid or failed.
 func (m *Metrics) MCPToolCalled(ctx context.Context, tool, outcome string) {
 	m.toolCalls.Add(ctx, 1, metric.WithAttributes(

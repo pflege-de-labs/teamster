@@ -112,6 +112,9 @@ func alertmanagerEvent(payload models.AlertmanagerPayload) models.Event {
 // the server sets. Applied after the key, so keys derived from labels stay put.
 func routedLabels(ev models.Event) map[string]string {
 	labels := models.WithSourceLabel(ev.Labels, ev.Source)
+	if ev.Universal != nil && ev.Universal.Endpoint != "" {
+		labels[models.InboundLabel] = ev.Universal.Endpoint
+	}
 	if ev.Alertmanager == nil {
 		return labels
 	}
@@ -225,11 +228,32 @@ func (s *Server) handleUniversal(w http.ResponseWriter, r *http.Request) {
 		writeJSONError(w, http.StatusBadRequest, "invalid JSON")
 		return
 	}
+	ev, err := s.universalEvent(payload)
+	if err != nil {
+		writeJSONError(w, http.StatusBadRequest, err.Error())
+		return
+	}
+
+	if s.refuseAddresses(w, r, from, models.SourceUniversal, s.authorizeAddresses(ctx, from, []models.Event{ev})) {
+		return
+	}
+
+	s.metrics.WebhookReceived(ctx, ev.Source, string(ev.State))
+	if payload.Broadcast {
+		s.handleBroadcast(w, r, from, ev)
+		return
+	}
+	rep, err := s.processEvent(ctx, ev)
+	writeReport(w, r, rep, err)
+}
+
+// universalEvent checks a decoded universal payload and builds its event; both
+// universal handlers answer its error as the sender's fault.
+func (s *Server) universalEvent(payload models.UniversalWebhookPayload) (models.Event, error) {
 	// Refused rather than delivered once, so a sender still speaking the old
 	// firing/resolved vocabulary finds out instead of losing its updates.
 	if !payload.State.Valid() {
-		writeJSONError(w, http.StatusBadRequest, fmt.Sprintf("unknown state %q; want open, closed or none", payload.State))
-		return
+		return models.Event{}, fmt.Errorf("unknown state %q; want open, closed or none", payload.State)
 	}
 
 	ev := models.Event{
@@ -250,22 +274,10 @@ func (s *Server) handleUniversal(w http.ResponseWriter, r *http.Request) {
 	}
 	if payload.Broadcast {
 		if err := checkBroadcast(ev); err != nil {
-			writeJSONError(w, http.StatusBadRequest, err.Error())
-			return
+			return models.Event{}, err
 		}
 	}
-
-	if s.refuseAddresses(w, r, from, models.SourceUniversal, s.authorizeAddresses(ctx, from, []models.Event{ev})) {
-		return
-	}
-
-	s.metrics.WebhookReceived(ctx, ev.Source, string(ev.State))
-	if payload.Broadcast {
-		s.handleBroadcast(w, r, from, ev)
-		return
-	}
-	rep, err := s.processEvent(ctx, ev)
-	writeReport(w, r, rep, err)
+	return ev, nil
 }
 
 // alertmanagerState maps Alertmanager's vocabulary onto the event lifecycle.
@@ -1241,6 +1253,10 @@ func deriveKey(ev models.Event) string {
 		}
 		sort.Strings(recipients)
 		_, _ = h.Write([]byte("recipients=" + strings.Join(recipients, ",")))
+	}
+	// Hashed before routedLabels adds teamster_inbound, so the endpoint is named here.
+	if ev.Universal != nil && ev.Universal.Endpoint != "" {
+		_, _ = h.Write([]byte("endpoint=" + ev.Universal.Endpoint))
 	}
 	return hex.EncodeToString(h.Sum(nil))
 }

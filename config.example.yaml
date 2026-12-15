@@ -231,6 +231,11 @@ bot:
 webhook:
   max-recipients: 100
   fanout-concurrency: 8
+  # Universal endpoints (ADR 0113). secret-key is 32 bytes, base64; without it an
+  # endpoint cannot hold secrets. Prefer TEAMSTER_WEBHOOK_SECRET_KEY.
+  # secret-key: ""
+  transform-timeout: "200ms"
+  max-transform-outputs: 20
 
 graph:
   tenant-id: "your-tenant-id"

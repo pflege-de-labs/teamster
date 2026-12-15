@@ -249,6 +249,24 @@ type Store interface {
 	// DeleteMCPToken reports ErrNotFound when there is no such token.
 	DeleteMCPToken(ctx context.Context, id string) error
 
+	ListUniversalEndpoints(ctx context.Context) ([]models.UniversalEndpoint, error)
+	GetUniversalEndpoint(ctx context.Context, id string) (models.UniversalEndpoint, error)
+	// GetUniversalEndpointByName serves an unauthenticated inbound request.
+	GetUniversalEndpointByName(ctx context.Context, name string) (models.UniversalEndpoint, error)
+	// CreateUniversalEndpoint reports ErrConflict when the name is taken.
+	CreateUniversalEndpoint(ctx context.Context, e models.UniversalEndpoint) (models.UniversalEndpoint, error)
+	// UpdateUniversalEndpoint leaves the name alone and reports ErrNotFound when there is no such endpoint.
+	UpdateUniversalEndpoint(ctx context.Context, e models.UniversalEndpoint) (models.UniversalEndpoint, error)
+	DeleteUniversalEndpoint(ctx context.Context, id string) error
+
+	// ClaimInboundDelivery reserves a sender's retry key. A pending claim older
+	// than ten minutes is abandoned and taken over.
+	ClaimInboundDelivery(ctx context.Context, endpointID, key string, now time.Time) (models.DeliveryClaim, error)
+	FinishInboundDelivery(ctx context.Context, endpointID, key string) error
+	// ReleaseInboundDelivery drops a pending claim so the sender's retry is delivered.
+	ReleaseInboundDelivery(ctx context.Context, endpointID, key string) error
+	DeleteInboundDeliveriesBefore(ctx context.Context, before time.Time) error
+
 	CreateLinkFlow(ctx context.Context, f models.LinkFlow) error
 	// TakeLinkFlow redeems a code once, whether or not it had expired.
 	TakeLinkFlow(ctx context.Context, code string) (models.LinkFlow, error)

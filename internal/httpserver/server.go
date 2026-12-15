@@ -62,6 +62,7 @@ type telemetry interface {
 	RouteTag(next http.Handler) http.Handler
 	DeliveryRecorded(ctx context.Context, route, outcome string)
 	WebhookReceived(ctx context.Context, source, status string)
+	InboundReceived(ctx context.Context, endpoint, state string)
 	RenderFailed(ctx context.Context, templateID, stage string)
 	MCPToolCalled(ctx context.Context, tool, outcome string)
 	ClientTransport(base http.RoundTripper) http.RoundTripper
@@ -100,6 +101,9 @@ type Server struct {
 	// path that would use them checks the config flag first. See broker.go.
 	broker brokerGraph
 	sealer *cryptutil.Sealer
+
+	// inboundSealer seals universal-endpoint secrets; nil without webhook.secret-key.
+	inboundSealer *cryptutil.Sealer
 
 	// samples is nil when nothing samples, as in most tests.
 	samples sampler
@@ -163,29 +167,36 @@ func NewServer(logger *slog.Logger, cfg config.Config, store store.Store, graphC
 		brokerClient = graph.NewBrokerClient(cfg.Graph.BaseURL, cfg.Auth.OIDCClientID, cfg.Auth.OIDCClientSecret, tel, time.Duration(cfg.Graph.TimeoutSec)*time.Second)
 	}
 
+	inboundSealer, err := newInboundSealer(cfg.Webhook)
+	if err != nil {
+		return nil, err
+	}
+
 	if channels == nil {
 		channels = noChannels{}
 	}
 
 	api := &Server{
-		log:         logger,
-		cfg:         cfg,
-		store:       store,
-		graph:       graphClient,
-		bot:         botClient,
-		channels:    channels,
-		router:      routing.New(store),
-		engine:      engine,
-		metrics:     tel,
-		text:        text,
-		now:         func() time.Time { return time.Now().UTC() },
-		directory:   newDirectoryCache(directoryTTL),
-		installs:    newInstallCache(directoryTTL),
-		oidc:        &oidcProvider{},
-		broker:      brokerClient,
-		sealer:      sealer,
-		samples:     samples,
-		whoPageSize: usersPageSize,
+		log:       logger,
+		cfg:       cfg,
+		store:     store,
+		graph:     graphClient,
+		bot:       botClient,
+		channels:  channels,
+		router:    routing.New(store),
+		engine:    engine,
+		metrics:   tel,
+		text:      text,
+		now:       func() time.Time { return time.Now().UTC() },
+		directory: newDirectoryCache(directoryTTL),
+		installs:  newInstallCache(directoryTTL),
+		oidc:      &oidcProvider{},
+		broker:    brokerClient,
+		sealer:    sealer,
+
+		inboundSealer: inboundSealer,
+		samples:       samples,
+		whoPageSize:   usersPageSize,
 	}
 	for _, opt := range opts {
 		opt(api)
@@ -198,6 +209,8 @@ func NewServer(logger *slog.Logger, cfg config.Config, store store.Store, graphC
 	mux.HandleFunc("/readyz", api.handleReady)
 	mux.HandleFunc("/webhook/alertmanager", api.handleAlertmanager)
 	mux.HandleFunc("/webhook/universal", api.handleUniversal)
+	// A prefix, so the route label stays one string however many endpoints exist.
+	mux.HandleFunc("/webhook/universal/", api.handleInbound)
 	mux.HandleFunc("/webhook/broadcasts/", api.handleBroadcastStatus)
 	// The one wildcard pattern in this server. Everything else registers a
 	// prefix and trims it, but this path has two meaningful segments and a
@@ -237,6 +250,8 @@ func NewServer(logger *slog.Logger, cfg config.Config, store store.Store, graphC
 	adminMux.HandleFunc("/api/webhooks/", api.handleWebhookEndpointByID)
 	adminMux.HandleFunc("/api/tokens", api.handleAccessTokens)
 	adminMux.HandleFunc("/api/tokens/", api.handleAccessTokenByID)
+	adminMux.HandleFunc("/api/universal-endpoints", api.handleUniversalEndpoints)
+	adminMux.HandleFunc("/api/universal-endpoints/", api.handleUniversalEndpointByID)
 	adminMux.HandleFunc("/api/templates/preview", api.handlePreview)
 	adminMux.HandleFunc("/api/templates/source-defaults", api.handleSourceDefaults)
 	adminMux.HandleFunc("/api/routing/graph", api.handleRoutingGraph)

@@ -25,7 +25,7 @@ func validConfig(t *testing.T) *config.Config {
 	return &config.Config{
 		Server:   config.ServerConfig{Addr: "127.0.0.1:0", ShutdownTimeout: 5 * time.Second},
 		Database: config.DatabaseConfig{Path: filepath.Join(t.TempDir(), "serve.db")},
-		Webhook:  config.WebhookConfig{Token: "token", MaxRecipients: 100, FanoutConcurrency: 8},
+		Webhook:  config.WebhookConfig{Token: "token", MaxRecipients: 100, FanoutConcurrency: 8, TransformTimeout: time.Second, MaxTransformOutputs: 20},
 		Admin:    config.AdminConfig{Username: "admin", Password: "pass"},
 		Audit:    config.AuditConfig{Database: true, PruneInterval: time.Hour, QueueSize: 16},
 		Graph: config.GraphConfig{
@@ -430,5 +430,40 @@ func TestSeedPresets(t *testing.T) {
 	_ = st.Close()
 	if err := seedPresets(t.Context(), logger, st); err == nil {
 		t.Error("seedPresets on a closed store reported no error")
+	}
+}
+
+type fakeInboundSweeper struct{ cutoffs chan time.Time }
+
+func (f fakeInboundSweeper) DeleteInboundDeliveriesBefore(_ context.Context, before time.Time) error {
+	f.cutoffs <- before
+	return nil
+}
+
+func TestSweepInboundDeliveriesDeletesOlderThanADay(t *testing.T) {
+	t.Parallel()
+
+	sw := fakeInboundSweeper{cutoffs: make(chan time.Time, 1)}
+	ctx, cancel := context.WithCancel(context.Background())
+	done := make(chan struct{})
+	go func() {
+		defer close(done)
+		sweepInboundDeliveries(ctx, slog.New(slog.NewTextHandler(io.Discard, nil)), sw)
+	}()
+
+	select {
+	case got := <-sw.cutoffs:
+		if d := time.Since(got) - 24*time.Hour; d < -time.Minute || d > time.Minute {
+			t.Errorf("cutoff %v is not 24h before now", got)
+		}
+	case <-time.After(5 * time.Second):
+		t.Fatal("no sweep ran")
+	}
+
+	cancel()
+	select {
+	case <-done:
+	case <-time.After(5 * time.Second):
+		t.Fatal("sweeper did not return after cancel")
 	}
 }

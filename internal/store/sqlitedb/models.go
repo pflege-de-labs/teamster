@@ -172,6 +172,13 @@ type Grant struct {
 	UpdatedAt time.Time
 }
 
+type InboundDelivery struct {
+	EndpointID string
+	Key        string
+	State      string
+	ReceivedAt time.Time
+}
+
 type LinkFlow struct {
 	Code      string
 	Subject   string
@@ -266,6 +273,21 @@ type Template struct {
 	CreatedAt   time.Time
 	UpdatedAt   time.Time
 	Sources     string
+}
+
+type UniversalEndpoint struct {
+	ID            string
+	Name          string
+	Enabled       bool
+	PluginName    string
+	PluginVersion string
+	Transform     string
+	Verifier      string
+	Settings      string
+	Secrets       []byte
+	CreatedBy     string
+	CreatedAt     time.Time
+	UpdatedAt     time.Time
 }
 
 type User struct {

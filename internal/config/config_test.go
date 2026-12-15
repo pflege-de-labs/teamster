@@ -115,7 +115,7 @@ func TestParseExampleConfig(t *testing.T) {
 			InlineInstallBudget: 5,
 			DirectoryTTL:        24 * time.Hour,
 		},
-		Webhook: WebhookConfig{MaxRecipients: 100, FanoutConcurrency: 8},
+		Webhook: WebhookConfig{MaxRecipients: 100, FanoutConcurrency: 8, TransformTimeout: 200 * time.Millisecond, MaxTransformOutputs: 20},
 		Samples: SamplesConfig{
 			Enabled:         true,
 			Retention:       720 * time.Hour,
@@ -281,7 +281,7 @@ func TestValidate(t *testing.T) {
 
 	valid := Config{
 		Database: DatabaseConfig{Driver: "sqlite", Path: "teamster.db"},
-		Webhook:  WebhookConfig{Token: "token", MaxRecipients: 100, FanoutConcurrency: 8},
+		Webhook:  WebhookConfig{Token: "token", MaxRecipients: 100, FanoutConcurrency: 8, TransformTimeout: time.Second, MaxTransformOutputs: 20},
 		Admin:    AdminConfig{Username: "admin", Password: "secret"},
 		Graph:    GraphConfig{TenantID: "tenant", ClientID: "client", ClientSecret: "secret"},
 	}
@@ -350,7 +350,7 @@ func TestParseEnvPrecedence(t *testing.T) {
 func completeConfig() Config {
 	return Config{
 		Database: DatabaseConfig{Driver: "sqlite", Path: "teamster.db"},
-		Webhook:  WebhookConfig{Token: "token", MaxRecipients: 100, FanoutConcurrency: 8},
+		Webhook:  WebhookConfig{Token: "token", MaxRecipients: 100, FanoutConcurrency: 8, TransformTimeout: time.Second, MaxTransformOutputs: 20},
 		Admin:    AdminConfig{Username: "admin", Password: "secret"},
 		Graph:    GraphConfig{TenantID: "tenant", ClientID: "client", ClientSecret: "secret"},
 		Auth: AuthConfig{
@@ -787,7 +787,7 @@ func TestValidateRequiresAnAbsoluteRedirectURL(t *testing.T) {
 
 	base := Config{
 		Database: DatabaseConfig{Driver: "sqlite", Path: "teamster.db"},
-		Webhook:  WebhookConfig{Token: "token", MaxRecipients: 100, FanoutConcurrency: 8},
+		Webhook:  WebhookConfig{Token: "token", MaxRecipients: 100, FanoutConcurrency: 8, TransformTimeout: time.Second, MaxTransformOutputs: 20},
 		Admin:    AdminConfig{Username: "admin", Password: "secret"},
 		Graph:    GraphConfig{TenantID: "tenant", ClientID: "client", ClientSecret: "secret"},
 		Auth: AuthConfig{
@@ -986,11 +986,13 @@ func TestValidateWebhookFanout(t *testing.T) {
 		webhook WebhookConfig
 		wantErr string
 	}{
-		{name: "defaults", webhook: WebhookConfig{MaxRecipients: 100, FanoutConcurrency: 8}},
-		{name: "the cap itself", webhook: WebhookConfig{MaxRecipients: 1000, FanoutConcurrency: 1}},
-		{name: "nobody", webhook: WebhookConfig{MaxRecipients: 0, FanoutConcurrency: 8}, wantErr: "webhook-max-recipients must be between"},
-		{name: "a broadcast", webhook: WebhookConfig{MaxRecipients: 1001, FanoutConcurrency: 8}, wantErr: "webhook-max-recipients must be between"},
+		{name: "defaults", webhook: WebhookConfig{MaxRecipients: 100, FanoutConcurrency: 8, TransformTimeout: time.Second, MaxTransformOutputs: 20}},
+		{name: "the cap itself", webhook: WebhookConfig{MaxRecipients: 1000, FanoutConcurrency: 1, TransformTimeout: time.Second, MaxTransformOutputs: 20}},
+		{name: "nobody", webhook: WebhookConfig{MaxRecipients: 0, FanoutConcurrency: 8, TransformTimeout: time.Second, MaxTransformOutputs: 20}, wantErr: "webhook-max-recipients must be between"},
+		{name: "a broadcast", webhook: WebhookConfig{MaxRecipients: 1001, FanoutConcurrency: 8, TransformTimeout: time.Second, MaxTransformOutputs: 20}, wantErr: "webhook-max-recipients must be between"},
 		{name: "no workers", webhook: WebhookConfig{MaxRecipients: 100}, wantErr: "webhook-fanout-concurrency must be positive"},
+		{name: "no transform time", webhook: WebhookConfig{MaxRecipients: 100, FanoutConcurrency: 8, MaxTransformOutputs: 20}, wantErr: "webhook-transform-timeout must be positive"},
+		{name: "no transform outputs", webhook: WebhookConfig{MaxRecipients: 100, FanoutConcurrency: 8, TransformTimeout: time.Second}, wantErr: "webhook-max-transform-outputs must be positive"},
 	}
 
 	for _, tt := range tests {
@@ -1000,6 +1002,38 @@ func TestValidateWebhookFanout(t *testing.T) {
 			cfg := completeConfig()
 			cfg.Webhook = tt.webhook
 			cfg.Webhook.Token = "token"
+
+			err := Validate(cfg)
+			switch {
+			case tt.wantErr == "" && err != nil:
+				t.Errorf("Validate() = %v, want it accepted", err)
+			case tt.wantErr != "" && (err == nil || !strings.Contains(err.Error(), tt.wantErr)):
+				t.Errorf("Validate() = %v, want an error containing %q", err, tt.wantErr)
+			}
+		})
+	}
+}
+
+func TestValidateWebhookSecretKey(t *testing.T) {
+	t.Parallel()
+
+	tests := []struct {
+		name    string
+		key     string
+		wantErr string
+	}{
+		{name: "empty", key: ""},
+		{name: "32 bytes", key: base64.StdEncoding.EncodeToString(make([]byte, cryptutil.KeySize))},
+		{name: "not base64", key: "not base64!!", wantErr: "webhook-secret-key must be base64"},
+		{name: "wrong length", key: base64.StdEncoding.EncodeToString(make([]byte, 16)), wantErr: "must decode to 32 bytes"},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+
+			cfg := completeConfig()
+			cfg.Webhook = WebhookConfig{MaxRecipients: 100, FanoutConcurrency: 8, TransformTimeout: time.Second, MaxTransformOutputs: 20, Token: "token", SecretKey: tt.key}
 
 			err := Validate(cfg)
 			switch {

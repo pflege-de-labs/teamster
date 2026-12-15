@@ -13,19 +13,20 @@ import (
 
 // Resource types, as Cedar names them, and the settings that are not records.
 const (
-	TypeTemplate        = "Template"
-	TypeDestination     = "Destination"
-	TypeRoute           = "Route"
-	TypeWebhookEndpoint = "WebhookEndpoint"
-	TypeAccessToken     = "AccessToken"
-	TypeMCPToken        = "MCPToken"
-	TypeGrant           = "Grant"
-	TypeRecipient       = "Recipient"
-	TypeSetting         = "Setting"
-	TypeDirectoryRun    = "DirectoryRun"
-	TypeConfig          = "Config"
-	TypeUser            = "User"
-	TypeGroup           = "Group"
+	TypeTemplate          = "Template"
+	TypeDestination       = "Destination"
+	TypeRoute             = "Route"
+	TypeWebhookEndpoint   = "WebhookEndpoint"
+	TypeAccessToken       = "AccessToken"
+	TypeMCPToken          = "MCPToken"
+	TypeUniversalEndpoint = "UniversalEndpoint"
+	TypeGrant             = "Grant"
+	TypeRecipient         = "Recipient"
+	TypeSetting           = "Setting"
+	TypeDirectoryRun      = "DirectoryRun"
+	TypeConfig            = "Config"
+	TypeUser              = "User"
+	TypeGroup             = "Group"
 )
 
 // Setting ids in the trail; stable names rather than the store's keys.
@@ -337,6 +338,34 @@ func (s *auditedStore) DeleteWebhookEndpoint(ctx context.Context, id string) err
 	err := s.Store.DeleteWebhookEndpoint(ctx, id)
 	if err == nil && !before.missing {
 		s.emit(ctx, event("webhook_endpoint.delete", TypeWebhookEndpoint, id, before.raw, nil))
+	}
+	return err
+}
+
+// Universal endpoints. The model's tags keep the sealed secrets out of the snapshot.
+
+func (s *auditedStore) CreateUniversalEndpoint(ctx context.Context, e models.UniversalEndpoint) (models.UniversalEndpoint, error) {
+	created, err := s.Store.CreateUniversalEndpoint(ctx, e)
+	if err == nil {
+		s.emit(ctx, event("universal_endpoint.create", TypeUniversalEndpoint, created.ID, nil, snapshot(created)))
+	}
+	return created, err
+}
+
+func (s *auditedStore) UpdateUniversalEndpoint(ctx context.Context, e models.UniversalEndpoint) (models.UniversalEndpoint, error) {
+	before := lookup(s.GetUniversalEndpoint(ctx, e.ID))
+	updated, err := s.Store.UpdateUniversalEndpoint(ctx, e)
+	if err == nil && !before.missing {
+		s.emit(ctx, event("universal_endpoint.update", TypeUniversalEndpoint, updated.ID, before.raw, snapshot(updated)))
+	}
+	return updated, err
+}
+
+func (s *auditedStore) DeleteUniversalEndpoint(ctx context.Context, id string) error {
+	before := lookup(s.GetUniversalEndpoint(ctx, id))
+	err := s.Store.DeleteUniversalEndpoint(ctx, id)
+	if err == nil && !before.missing {
+		s.emit(ctx, event("universal_endpoint.delete", TypeUniversalEndpoint, id, before.raw, nil))
 	}
 	return err
 }

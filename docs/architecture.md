@@ -253,6 +253,8 @@ Handler errors map to these statuses:
 * `503` when the token lookup itself fails.
 * `502` when routing, rendering, the store or the Bot Connector fails.
 
+`POST /webhook/universal/{endpoint}` answers more: see [Universal endpoints](#universal-endpoints).
+
 ### Addressed messages
 
 A route that delivers to the people a message names produces one unexpanded `addressed` delivery
@@ -303,7 +305,8 @@ knows sits in a typed extension that is nil for every other source:
 * `Alertmanager *AlertmanagerEvent`: the notification's `Alerts`, `Receiver`, `GroupKey`,
   `GroupLabels`, `CommonLabels`, `CommonAnnotations` and `ExternalURL`. `Annotations`, `StartsAt`,
   `EndsAt` and `GeneratorURL` are filled only for a group of one alert.
-* `Universal *UniversalEvent`: `Attributes`, `Time` and `URL`.
+* `Universal *UniversalEvent`: `Attributes`, `Time`, `URL` and `Endpoint`. `Endpoint` is the
+  universal endpoint the event arrived at, set by the server and never by a body.
 * Teams V2 has no extension. Its raw body is `.Payload`.
 
 `State` is `open`, `closed` or empty. The Alertmanager handler turns one notification into one
@@ -502,6 +505,69 @@ per endpoint, and Teamster stores only its SHA-256 digest. Teamster shows the to
 answer to the post that generated it. Rotating the token is its own form. The URL starts with
 `server.webhook-url`, or with the scheme and host of the request. See [ADR
 0030](adr/0030-teams-v2-compatible-webhooks.md).
+
+### Universal endpoints
+
+`POST /webhook/universal/{endpoint}` puts two steps in front of the universal path: a verifier and a
+jq transformer. A foreign sender that signs its body and cannot send `Authorization: Bearer` can
+use it ([ADR 0113](adr/0113-transform-foreign-senders-at-universal-endpoints.md)). `handleInbound`
+in `internal/httpserver/inbound.go` runs these steps:
+
+1. Look up the endpoint by name. An unknown, invalid or disabled name answers the same `404`.
+2. Read at most `maxTransformBytes` (1 MiB): `413` if more.
+3. Verify the raw bytes, before any parse (`internal/inbound/verify.go`). `bearer` runs the
+   existing token check. `standard-webhooks` uses the Standard Webhooks reference library, and
+   `hmac-sha256` compares one header in constant time. A failure answers `401` and a missing
+   `webhook.secret-key` for an endpoint with secrets answers `503`. A signed sender has no token,
+   so `use` on `Webhook::"universal"` is checked for the endpoint's creator on every request: `403`.
+4. Parse the body (`400` if it is not JSON) and run the program (`internal/inbound/transform.go`).
+   The input is `body`, lower-cased `headers`, `endpoint.name` and `settings`. Removed headers are
+   `authorization`, `proxy-authorization`, `cookie`, `x-teamster-token` and the verifier's
+   signature headers. The body is decoded with `UseNumber`, so numbers past 2^53 keep their digits.
+5. Check every output before delivering any: strict decode into `UniversalWebhookPayload`, no
+   `recipients`, `broadcast` or `teamster_recipient`, string label values, at most
+   `webhook.max-transform-outputs`, 256 KiB each and 1 MiB together. A refusal answers `422` with
+   the error.
+6. Build each event as `handleUniversal` does (the step both handlers share is `universalEvent`),
+   set `UniversalEvent.Endpoint`, and deliver through `processEvent`. `processEvent` turns the
+   endpoint into the label `teamster_inbound`. `models.WithSourceLabel` strips that label from
+   sender labels. A key the program sets becomes `<endpoint>:<key>` in `.Event.Key`, and
+   `deriveKey` hashes the endpoint into the key of an output without one, so two endpoints never
+   share a card or a claim.
+
+gojq runs in-process with no environment, no `input`, no module loader and a timeout of
+`webhook.transform-timeout`. It has no memory cap, so the program authors are trusted: endpoint
+managers write them, and `POST /api/universal-endpoints/{id}/preview` runs one on demand.
+
+De-duplication claims only outputs with a `key` and no `state`, in `inbound_deliveries`
+(`endpoint_id`, `key`, `state` `pending` or `done`, `received_at`). A `done` row skips the output,
+and when every output is skipped the answer is `200 {"status":"duplicate"}`. A `pending` row
+younger than 10 minutes answers `409`. An older one is abandoned, and one replica takes it over.
+A delivery that fails (`502`) deletes its row when no destination received the output, and sets
+it `done` when one did, because a retry would post there again. `processEvent` runs on a context
+the sender cannot cancel, so a hang-up does not cut a post short. Outputs with `state` skip the
+table: the card claims of `processEvent` already make a retry an update. `sweepInboundDeliveries` in
+`internal/cli/serve.go` deletes rows older than 24 hours once an hour.
+
+Statuses: `200` (delivered, `ignored` for zero outputs, `duplicate`), `400`, `401`, `403`, `404`,
+`409`, `413`, `422`, `503`, and the delivery errors of `handleUniversal` such as `502`.
+`teamster.webhook.receipts` counts with `source=universal`, the `endpoint` and a state. `refused`,
+`forbidden`, `invalid`, `ignored` and `inflight` count the request. `received` and `duplicate`
+count each output, so one request can add to both.
+
+The admin API manages the endpoints. `GET` and `POST /api/universal-endpoints`, and `GET`, `PUT` and
+`DELETE /api/universal-endpoints/{id}`, answer in snake_case JSON. A secret is write-only: the
+response lists `secret_names`. `PUT` replaces `settings` and `transform`, keeps the stored secrets
+when `secrets` is omitted, and drops them when the verifier becomes `bearer`. `name` cannot change.
+`POST /api/universal-endpoints/{id}/preview` takes a sample `body` and `headers`, runs the program
+without a delivery, a claim or a signature check, and answers `payloads` and `matches`, one
+`POST /api/routing/match` answer per output. `matches` is left out unless the caller may `view`
+`Routing`, the check `POST /api/routing/match` itself takes. `authorize` maps every one of these
+paths to `use` on `Webhook::"universal"`, and the handlers show and change only the endpoints of the
+caller, as for access tokens, or all of them for a webhook admin.
+
+`webhook.secret-key` seals the secrets with `internal/cryptutil`, with the endpoint ID as AAD. It is
+separate from the broker key, so the broker can be off while endpoints work.
 
 ## Authorization
 
@@ -1204,6 +1270,11 @@ SQLite and `0028` in Postgres ([ADR 0086](adr/0086-a-personal-message-names-only
 It holds `models.Profile` as JSON: job, organisation, business address, phones and language from
 Graph. Nothing filters on it. The previous release neither reads nor writes it.
 
+`universal_endpoints` and `inbound_deliveries` came with universal endpoints, by `0035` in SQLite
+and `0032` in Postgres ([ADR 0113](adr/0113-transform-foreign-senders-at-universal-endpoints.md)).
+`universal_endpoints.name` is unique, and `secrets` holds the sealed secrets. `inbound_deliveries`
+is keyed on `(endpoint_id, key)`. The previous release ignores both.
+
 `database.migrate` decides what opening the store does about a schema that is behind. `auto` applies
 what is missing. `verify` refuses and names `teamster migrate up`. `off` asks nothing.
 `teamster export` always verifies, because reading a database must not migrate it. A migration must
@@ -1429,8 +1500,8 @@ After a map that it lists in `labelMaps` or `attributeMaps`, the editor complete
 events actually carried. Label maps are every `map[string]string` field that ends in `Labels`, so
 `.Event.Labels` and `.Event.Alertmanager.GroupLabels`/`CommonLabels`. Attribute maps are those that
 end in `Annotations` and `Attributes`: `.Event.Alertmanager.Annotations`/`CommonAnnotations` and
-`.Event.Universal.Attributes`. The editor offers extension fields even though they are nil on the
-zero event.
+`.Event.Universal.Attributes`. The editor offers extension fields, `.Event.Universal.Endpoint`
+included, even though they are nil on the zero event.
 
 The editor parses the JSON of a card around the actions and not through them, and nothing lints it.
 Outside actions it completes Adaptive Card element types, property names and enum values. It reads

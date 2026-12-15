@@ -306,6 +306,10 @@ func requestAuthorization(r *http.Request) (string, authz.Resource) {
 	case path == "/api/tokens", strings.HasPrefix(path, "/api/tokens/"),
 		path == "/admin/tokens", strings.HasPrefix(path, "/admin/tokens/"):
 		resource.Type = "AccessToken"
+	// An endpoint sends to the universal webhook as its creator, so whoever may
+	// use that webhook manages their own; the handlers scope them by owner.
+	case path == "/api/universal-endpoints", strings.HasPrefix(path, "/api/universal-endpoints/"):
+		return authz.ActionUse, authz.WebhookResource(authz.WebhookUniversal)
 	// Broadcasts are listed to whoever sent them, and all of them to admins
 	// (ADR 0083): the handler decides whose a caller sees.
 	case path == "/admin/broadcasts", path == "/api/broadcasts":

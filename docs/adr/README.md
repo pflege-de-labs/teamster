@@ -123,3 +123,4 @@ Architectural decisions are recorded here, one file per decision, in
 | [0110](0110-answer-access-questions-with-the-authorizer.md) | Answer access questions with the authorizer | Accepted |
 | [0111](0111-look-up-principals-past-the-first-page.md) | Look up principals past the first page of users | Accepted |
 | [0112](0112-renovate-runs-self-hosted.md) | Renovate runs self-hosted and regenerates committed output | Accepted |
+| [0113](0113-transform-foreign-senders-at-universal-endpoints.md) | Transform foreign senders at universal endpoints | Accepted |

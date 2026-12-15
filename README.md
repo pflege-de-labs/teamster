@@ -502,6 +502,97 @@ contract that the Teams V2 webhook below has, but Teamster routes and templates 
 Any other `state` is refused with `400`. Alertmanager's `firing` and `resolved` arrive as `open` and
 `closed`. See [ADR 0056](docs/adr/0056-events-not-alerts.md).
 
+### Universal endpoints
+
+`POST /webhook/universal/{endpoint}` takes the body of a sender that cannot be reshaped, such as a
+provider that signs its requests and allows no custom headers. The endpoint verifies the sender,
+turns the body into universal payloads with a jq program, and delivers them as `/webhook/universal`
+does, so routes and templates stay the same ([ADR
+0113](docs/adr/0113-transform-foreign-senders-at-universal-endpoints.md)). Manage endpoints with
+`/api/universal-endpoints`. Whoever may use the universal webhook manages their own endpoints, and
+webhook admins manage all of them. A name is lower case letters, digits and inner hyphens, at most
+63 characters, and cannot change.
+
+**Verifiers.** Each endpoint has one:
+
+| `verifier.type` | Checks | Secrets |
+| --- | --- | --- |
+| `bearer` | `Authorization: Bearer` against the access tokens, as on `/webhook/universal`. The token's creator is the sender | none |
+| `standard-webhooks` | The [Standard Webhooks](https://www.standardwebhooks.com/) signature in `webhook-id`, `webhook-timestamp` and `webhook-signature`, within 5 minutes | `signing_secret` (`whsec_` and a base64 key) |
+| `hmac-sha256` | HMAC-SHA256 of the raw body in the header `verifier.header`, with an optional `verifier.prefix` such as `sha256=` and `verifier.encoding` `hex` (default) or `base64` | `secret` |
+
+A secret takes one or two values, the current one and the next during a rotation at the sender.
+Secrets are write-only: the API answers with their names only. A signed sender has no token. It
+speaks for the endpoint's creator, and Teamster checks on every request that the creator may still
+use the universal webhook.
+
+**jq input.** The program reads one object and emits zero, one or several universal payloads:
+
+```json
+{"body": {}, "headers": {"webhook-id": "msg_1"}, "endpoint": {"name": "anthropic"}, "settings": {}}
+```
+
+- `headers` are lower-cased. `authorization`, `proxy-authorization`, `cookie`, `x-teamster-token`
+  and the verifier's signature headers are removed. For `standard-webhooks` only
+  `webhook-signature` goes, so `.headers["webhook-id"]` can serve as the `key`.
+- `settings` are the endpoint's non-secret values. Never put a secret there: the program sees them
+  and the `422` answer can quote them.
+- Zero outputs answer `200 {"status":"ignored"}`. This is how a program drops events it does not
+  want.
+- An output must not set `recipients`, `broadcast` or the label `teamster_recipient`, and label
+  values must be strings. Teamster sets the label `teamster_inbound` to the endpoint name, so a
+  route can select on it. Templates see the name as `.Event.Universal.Endpoint`.
+- An output's `key` reaches templates as `.Event.Key` with the endpoint name in front:
+  `{key: "K"}` at endpoint `shop` is `shop:K`. An output without `key` gets a derived key that also
+  includes the endpoint. Two endpoints therefore never share a card.
+
+**Limits.** The body is at most 1 MiB. A program runs for at most `webhook.transform-timeout`
+(default `200ms`) and emits at most `webhook.max-transform-outputs` (default `20`) outputs, each at
+most 256 KiB and 1 MiB together. The programs have no environment, no `input` and no modules.
+`webhook.secret-key` (`TEAMSTER_WEBHOOK_SECRET_KEY`, 32 bytes, base64) seals the secrets. It is
+separate from the broker key. Without it an endpoint cannot hold secrets: the API answers `400`
+and a stored one answers `503`.
+
+**Duplicates.** A sender that signs its requests retries. An output with a `key` and no `state` is
+claimed per endpoint and `key`, so a retry is not posted twice. If the delivery fails and no
+destination received the output, the claim is released and the retry delivers. If at least one
+destination received it, the claim stays: a retry would post a second copy there. The answer is
+`502` in both cases. Two outputs with the same `key` in one request count as one: the second is a
+duplicate. An output with `state` is tracked as `open` and `closed` events are, so a retried `open`
+updates its card. An output with no `key` is delivered every time. Claims are kept for 24 hours.
+
+**Answers.**
+
+| Status | Meaning |
+| --- | --- |
+| `200` | Delivered, `{"status":"ignored"}` (no output) or `{"status":"duplicate"}` (every output was a repeat) |
+| `400` | Body is not JSON or cannot be read |
+| `401` | Signature or token not verified |
+| `403` | The creator of the endpoint, or of the token, may not use the universal webhook |
+| `404` | No such endpoint, or it is disabled |
+| `409` | Another request is delivering the same event: retry later |
+| `413` | Body larger than 1 MiB |
+| `422` | The program failed, or an output is not valid. The body names the error |
+| `503` | The endpoint has secrets and `webhook.secret-key` is not set |
+
+Delivery errors answer as on `/webhook/universal`, for example `502`. `413` and the `400` for an
+unreadable body come before the signature check, because verifying needs the body. A `401` instead
+of a `404` already shows that an enabled endpoint of that name exists.
+
+**Example.** An endpoint `shop` with `hmac-sha256` over `X-Signature` and `sha256=` in hex, and the
+program `{key: .body.id, title: .body.event, labels: {event: .body.event}}`:
+
+```sh
+body='{"id":"evt_1","event":"order.paid"}'
+sig=$(printf '%s' "$body" | openssl dgst -sha256 -hmac "$SECRET" -hex | sed 's/^.* //')
+curl -X POST https://teamster.example.com/webhook/universal/shop \
+  -H "X-Signature: sha256=$sig" -H 'Content-Type: application/json' -d "$body"
+```
+
+`POST /api/universal-endpoints/{id}/preview` takes `{"body": …, "headers": {…}}`, runs the program
+and answers the payloads with one `/api/routing/match` answer each in `matches`. `matches` is left
+out for a caller who may not view routing. The preview skips the verifier and delivers nothing.
+
 ### Messages to individual people
 
 A message names the people it is for in a top-level `recipients` list: UPNs, mail addresses or Entra
@@ -995,7 +1086,7 @@ What only one webhook knows lives in that webhook's extension:
 | Extension | Fields |
 | --- | --- |
 | `.Event.Alertmanager` | The group's `Alerts`, `Receiver`, `GroupKey`, `GroupLabels`, `CommonLabels`, `CommonAnnotations`, `ExternalURL`, and for a group of one alert its `Annotations`, `StartsAt`, `EndsAt`, `GeneratorURL` |
-| `.Event.Universal` | `Attributes`, `Time`, `URL`, `Recipients` |
+| `.Event.Universal` | `Attributes`, `Time`, `URL`, `Recipients`, `Endpoint` |
 
 An extension is nil for every other webhook, and a template that reaches into a nil one fails to
 render. A template that handles one webhook only can read its extension directly —
