@@ -271,7 +271,9 @@ limited.
 
 Grants apply to what a session can **see** as well as where it can deliver. The Team and channel
 pickers offer only what is granted. A destination outside the grants is absent from the lists and
-the API. Teamster refuses a write or a route pointing outside them with `403`.
+the API, unless a grant on that destination names the person. That grant shows the one record and
+allows the actions it holds. [Ownership](../../concepts/ownership/) lists them. Teamster refuses
+any other write, and a route pointing outside the grants, with `403`.
 
 Scripts use `PUT /api/grants/role`, which replaces a role's grants like the page does:
 

@@ -37,7 +37,8 @@ Ein Administrator kann einschränken, wohin eine Rolle zustellen darf, indem er 
 oder Kanäle freigibt. Eine Rolle ohne Freigabe erreicht jedes Team und jeden Kanal. Sobald eine
 Freigabe eine Rolle nennt, erreicht sie nur noch das, was ihre Freigaben nennen. Freigaben
 begrenzen auch, was die Rolle sieht: Auswahllisten und Übersichten zeigen nur freigegebene Teams
-und Kanäle. Administratoren werden nie eingeschränkt.
+und Kanäle. Ein Datensatz, der mit der Person geteilt ist, bildet die Ausnahme, siehe
+[Teilen ergänzt Rollen](#owning-and-sharing-records). Administratoren werden nie eingeschränkt.
 
 ## Datensätze besitzen und teilen {#owning-and-sharing-records}
 
@@ -66,6 +67,23 @@ Teilen ergänzt Rollen, es ersetzt sie nicht. Bearbeiter dürfen weiterhin alles
 keine Rolle hat, aber einen geteilten Datensatz, landet auf **Konfiguration → Vorlagen** und sieht
 nur das Geteilte. Seiten, die aus der gesamten Konfiguration entstehen, bleiben für diese Person
 geschlossen: das Routing-Bild, Vorschauen und der Export.
+
+Die Einschränkung einer Rolle auf Teams und Kanäle verbirgt keinen Datensatz, der mit der Person
+geteilt ist. Eine Freigabe am Datensatz selbst öffnet genau dieses eine Ziel oder diesen einen
+Webhook-Endpunkt außerhalb der Einschränkung. Sie kann den Benutzer, eine Gruppe, eine
+Anbietergruppe oder die Rolle nennen. Eine Freigabe an der ganzen Sammlung zählt nicht. Die Person
+erhält nur die Aktionen, die diese Freigabe enthält. Die eigenen Aktionen der Rolle zählen dort
+nicht:
+
+* `read` zeigt den Datensatz in den Übersichten, auf seiner Seite und in der API.
+* `update` lässt sie ein Ziel ändern, aber nicht in einen anderen Kanal verschieben. Das
+  Verschieben braucht den Kanalbereich der Rolle.
+* `delete` lässt sie ein Ziel löschen. Die Datensatzseite zeigt **Bearbeiten** und **Löschen**
+  nur, wenn sie diese nutzen können.
+* `attach` bleibt durch den Kanalbereich der Rolle eingeschränkt. Sie können das Ziel öffnen,
+  aber nicht dorthin routen.
+* Eine Freigabe an einem Ziel zeigt die Webhook-Endpunkte dahin nicht. Jeder Schreibzugriff auf
+  einen Webhook-Endpunkt bleibt durch den Kanalbereich der Rolle eingeschränkt.
 
 ## Gruppen {#groups}
 
