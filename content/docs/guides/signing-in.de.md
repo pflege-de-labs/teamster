@@ -92,6 +92,12 @@ wer angemeldet ist und mit welcher Teamster-Rolle. **Benutzerinfo** im Menü unt
 alles, was der Anbieter gesendet hat. Es zeigt jede Rolle, die gewährten Scopes, die Gruppen und das
 Token, in dem jede Angabe gefunden wurde.
 
+Wenn Sie abgemeldet einen Link zu einer Seite der Verwaltung öffnen, bringt Teamster Sie nach der
+Anmeldung auf diese Seite, bei der lokalen Anmeldung wie beim Anbieter. Teamster merkt sich die
+Seite 10 Minuten lang und nur, wenn sie auf dem Teamster-Host liegt. Sonst landen Sie auf
+**/admin**. Die Redirect-URI beim Anbieter bleibt `/admin/auth/callback`, Sie müssen also nichts
+neu registrieren.
+
 {{% /steps %}}
 
 Die Rolle wird bei der Anmeldung festgelegt und reist mit der Sitzung. Eine Änderung beim Anbieter
