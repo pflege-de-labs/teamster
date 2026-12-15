@@ -8,6 +8,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.22.1] — 2026-12-15
+
+App version 0.23.1: signing in returns to the admin page that asked for it. See the [service
+changelog](../../CHANGELOG.md).
+
 ## [0.22.0] — 2026-12-15
 
 App version 0.23.0: universal endpoints at `/webhook/universal/{endpoint}` with sender verifiers,
@@ -253,7 +258,8 @@ an Ingress or HTTPRoute, configuration and credentials from values, `extraObject
 an optional startupProbe, and `helm test`
 ([ADR 0016](../../docs/adr/0016-helm-chart.md)).
 
-[Unreleased]: https://github.com/pflege-de-labs/teamster/compare/teamster-0.22.0...HEAD
+[Unreleased]: https://github.com/pflege-de-labs/teamster/compare/teamster-0.22.1...HEAD
+[0.22.1]: https://github.com/pflege-de-labs/teamster/compare/teamster-0.22.0...teamster-0.22.1
 [0.22.0]: https://github.com/pflege-de-labs/teamster/compare/teamster-0.21.0...teamster-0.22.0
 [0.21.0]: https://github.com/pflege-de-labs/teamster/compare/teamster-0.20.1...teamster-0.21.0
 [0.20.1]: https://github.com/pflege-de-labs/teamster/compare/teamster-0.20.0...teamster-0.20.1
