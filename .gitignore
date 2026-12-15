@@ -16,3 +16,4 @@ manifest/teamster-bot*.zip
 manifest/manifest.json
 manifest/preview/teamster-bot*.zip
 manifest/preview/manifest.json
+.playwright-mcp/
