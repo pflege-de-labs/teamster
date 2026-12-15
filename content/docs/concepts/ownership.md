@@ -35,7 +35,8 @@ or its claim is wrong.
 An admin can limit where a role can deliver, by granting it specific Teams or channels. A role with
 no grant reaches every Team and channel. As soon as one grant names a role, it reaches only what its
 grants name. Grants also limit what that role sees: the pickers and lists show only granted Teams
-and channels. Admins are never limited.
+and channels. A record shared with the person is the exception, see
+[Sharing adds to roles](#owning-and-sharing-records). Admins are never limited.
 
 ## Owning and sharing records
 
@@ -62,6 +63,21 @@ others shared with you, and through whom.
 Sharing adds to roles. It does not replace them. Editors keep editing everything. Someone with no
 role but a shared record lands on **Configuration → Templates** and sees only what was shared. Pages
 built from the whole configuration stay closed to them: the routing graph, previews and the export.
+
+A role's Team and channel limit does not hide a record that is shared with the person. A grant on
+the record itself opens that one destination or webhook endpoint outside the limit. It can name the
+user, a group, a provider group or the role. A grant on the whole collection does not count. The
+person gets only the actions that grant holds. The role's own actions do not count there:
+
+* `read` shows the record in the lists, on its page and in the API.
+* `update` lets them change a destination, but not move it to another channel. Moving needs the
+  role's channel scope.
+* `delete` lets them delete a destination. The record page shows **Edit** and **Delete** only
+  when they can use them.
+* `attach` stays limited by the role's channel scope. They can open the destination, but cannot
+  route into it.
+* A grant on a destination does not show the webhook endpoints into it. Every write to a webhook
+  endpoint stays limited by the role's channel scope.
 
 ## Groups
 

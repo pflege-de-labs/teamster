@@ -301,8 +301,10 @@ Berechtigung. Administratoren werden nie eingeschränkt.
 
 Berechtigungen bestimmen, was eine Sitzung **sehen** darf, und ebenso, wohin sie zustellen darf. Die
 Auswahllisten für Team und Kanal bieten nur Berechtigtes an. Ein Ziel außerhalb der Berechtigungen
-fehlt in den Listen und in der API. Einen Schreibzugriff oder eine Route, die darüber hinaus zeigt,
-lehnt Teamster mit `403` ab.
+fehlt in den Listen und in der API, es sei denn, eine Berechtigung an diesem Ziel nennt die Person.
+Diese Berechtigung zeigt den einen Datensatz und erlaubt die Aktionen, die sie enthält.
+[Rollen und Eigentum](../../concepts/ownership/) listet sie auf. Jeden anderen Schreibzugriff und
+jede Route, die über die Berechtigungen hinaus zeigt, lehnt Teamster mit `403` ab.
 
 Skripte verwenden `PUT /api/grants/role`, das die Berechtigungen einer Rolle wie die Seite ersetzt:
 
