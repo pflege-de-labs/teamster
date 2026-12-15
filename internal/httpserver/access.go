@@ -40,6 +40,21 @@ func (s *Server) can(r *http.Request, action, typ, id string) bool {
 	return s.allow(r, action, authz.Resource{Type: typ, ID: id})
 }
 
+// recordGranted says whether a grant on this very record, not a role or a
+// collection grant, lets the request take action on it (ADR 0114).
+func (s *Server) recordGranted(r *http.Request, action, typ, id string) bool {
+	explained := s.policies(r).Explain(principalFor(r), action, authz.Resource{Type: typ, ID: id})
+	if !explained.Allowed {
+		return false
+	}
+	for _, policy := range explained.Policies {
+		if policy.Grant != nil && policy.Grant.ResourceType == typ && policy.Grant.ResourceID == id {
+			return true
+		}
+	}
+	return false
+}
+
 // mayRecord is can as an error a form shows and the API answers with 403.
 func (s *Server) mayRecord(r *http.Request, action, typ, id string) error {
 	if s.can(r, action, typ, id) {
@@ -179,13 +194,13 @@ func (s *Server) createDestination(r *http.Request, d models.Destination) (model
 // channel: their grant is the scope. Moving it takes the delivery scope.
 func (s *Server) mayRepointDestination(r *http.Request, d models.Destination) (bool, error) {
 	// Moving an out-of-scope destination into scope is reaching it, not creating one.
-	if _, err := s.destinationInScope(r, d.ID); err != nil {
+	if _, err := s.destinationInScope(r, d.ID, authz.ActionUpdate); err != nil {
 		if errors.Is(err, store.ErrNotFound) {
 			return false, nil
 		}
 		return false, err
 	}
-	if !s.allow(r, authz.ActionEdit, authz.Resource{Type: typeDestination}) {
+	if s.recordGranted(r, authz.ActionUpdate, typeDestination, d.ID) {
 		existing, err := s.store.GetDestination(r.Context(), d.ID)
 		if err != nil && !errors.Is(err, store.ErrNotFound) {
 			return false, err
@@ -198,8 +213,9 @@ func (s *Server) mayRepointDestination(r *http.Request, d models.Destination) (b
 }
 
 // destinationInScope loads a destination and treats one outside the role's
-// channel scoping as missing, so an id reveals no more than the list does.
-func (s *Server) destinationInScope(r *http.Request, id string) (models.Destination, error) {
+// channel scoping as missing, so an id reveals no more than the list does,
+// unless a grant on the record allows action (ADR 0114).
+func (s *Server) destinationInScope(r *http.Request, id, action string) (models.Destination, error) {
 	d, err := s.store.GetDestination(r.Context(), id)
 	if err != nil {
 		return models.Destination{}, err
@@ -212,15 +228,24 @@ func (s *Server) destinationInScope(r *http.Request, id string) (models.Destinat
 	if err != nil {
 		return models.Destination{}, err
 	}
-	if len(visible) == 0 {
+	if len(visible) == 0 && !s.recordGranted(r, action, typeDestination, id) {
 		return models.Destination{}, store.ErrNotFound
 	}
 	return d, nil
 }
 
+// mayDestination is can with the role's channel scope applied, as destinationInScope applies it.
+func (s *Server) mayDestination(r *http.Request, action, id string) bool {
+	if !s.can(r, action, typeDestination, id) {
+		return false
+	}
+	_, err := s.destinationInScope(r, id, action)
+	return err == nil
+}
+
 // endpointInScope is destinationInScope for webhook endpoints: one posting into a channel a role's scope
 // hides reads as missing.
-func (s *Server) endpointInScope(r *http.Request, id string) (models.WebhookEndpoint, error) {
+func (s *Server) endpointInScope(r *http.Request, id, action string) (models.WebhookEndpoint, error) {
 	e, err := s.store.GetWebhookEndpoint(r.Context(), id)
 	if err != nil {
 		return models.WebhookEndpoint{}, err
@@ -233,7 +258,7 @@ func (s *Server) endpointInScope(r *http.Request, id string) (models.WebhookEndp
 	if err != nil {
 		return models.WebhookEndpoint{}, err
 	}
-	if len(visible) == 0 {
+	if len(visible) == 0 && !s.recordGranted(r, action, typeWebhookEndpoint, id) {
 		return models.WebhookEndpoint{}, store.ErrNotFound
 	}
 	return e, nil
@@ -244,16 +269,42 @@ func (s *Server) endpointInScope(r *http.Request, id string) (models.WebhookEndp
 func (s *Server) listDestinations(r *http.Request, items []models.Destination) ([]models.Destination, error) {
 	markChecked(r)
 	if s.allow(r, authz.ActionRead, authz.Resource{Type: typeDestination}) {
-		return s.visibleDestinations(r, items)
+		visible, err := s.visibleDestinations(r, items)
+		if err != nil {
+			return nil, err
+		}
+		return withRecordGrants(s, r, typeDestination, items, visible, destinationID), nil
 	}
 	return readable(s, r, typeDestination, items, destinationID), nil
+}
+
+// withRecordGrants adds back to a scoped list the records that a grant on the record lets the request read (ADR 0114).
+func withRecordGrants[T any](s *Server, r *http.Request, typ string, items, visible []T, id func(T) string) []T {
+	if len(visible) == len(items) {
+		return visible
+	}
+	shown := make(map[string]bool, len(visible))
+	for _, item := range visible {
+		shown[id(item)] = true
+	}
+	out := make([]T, 0, len(items))
+	for _, item := range items {
+		if shown[id(item)] || s.recordGranted(r, authz.ActionRead, typ, id(item)) {
+			out = append(out, item)
+		}
+	}
+	return out
 }
 
 // listEndpoints is listDestinations for webhook endpoints.
 func (s *Server) listEndpoints(r *http.Request, items []models.WebhookEndpoint) ([]models.WebhookEndpoint, error) {
 	markChecked(r)
 	if s.allow(r, authz.ActionRead, authz.Resource{Type: typeWebhookEndpoint}) {
-		return s.visibleWebhookEndpoints(r, items)
+		visible, err := s.visibleWebhookEndpoints(r, items)
+		if err != nil {
+			return nil, err
+		}
+		return withRecordGrants(s, r, typeWebhookEndpoint, items, visible, endpointID), nil
 	}
 	return readable(s, r, typeWebhookEndpoint, items, endpointID), nil
 }

@@ -101,8 +101,8 @@ func (s *Server) destinationRecord(r *http.Request, d models.Destination) views.
 		Viewer: s.viewerFor(r), Notice: q.Get("notice"), Error: q.Get("error"),
 		Destination: d, Form: d, BrokerAvailable: brokerAvailable,
 		InstallState:   s.installStates(ctx, []string{d.TeamID})[d.TeamID],
-		CanUpdate:      s.can(r, authz.ActionUpdate, typeDestination, id),
-		CanDelete:      s.can(r, authz.ActionDelete, typeDestination, id),
+		CanUpdate:      s.mayDestination(r, authz.ActionUpdate, id),
+		CanDelete:      s.mayDestination(r, authz.ActionDelete, id),
 		CanMakeDefault: !d.IsDefault && s.allow(r, authz.ActionAdminister, authz.Resource{Type: typeDestination}),
 	}
 	_, edit := q["edit"]

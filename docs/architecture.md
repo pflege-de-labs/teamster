@@ -690,6 +690,13 @@ Enforcement is at the writes and at the reads that list the directory. The write
 moving a destination, and pointing a route at one. `internal/httpserver/grants.go` holds both. It
 reads the scope once per response and not once per entry.
 
+A grant on a single destination or webhook endpoint opens that record to a role holder outside the
+scope, for the actions of the grant alone. `read` shows it in lists, on its page and in the API.
+`update` saves it without moving it, and `delete` deletes it. `recordGranted` tells such a grant
+from the role's own policies, and `destinationInScope` and `endpointInScope` apply it per action.
+Pointing a route at the record, and every write to an endpoint, stays scoped ([ADR
+0114](adr/0114-a-record-grant-shows-the-record-past-the-role-scope.md)).
+
 Grants do not scope the chat of a person. Who the chat belongs to scopes it. `deliverToRecipient`
 takes the subject of the recipient as a `User` resource. It is permitted when the subject is the
 principal itself, and admins pass through the blanket policy. `internal/httpserver/route_targets.go`

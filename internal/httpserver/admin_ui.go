@@ -553,6 +553,9 @@ func (s *Server) deleteDestination(r *http.Request) (string, error) {
 	if err := s.mayRecord(r, authz.ActionDelete, typeDestination, id); err != nil {
 		return "", err
 	}
+	if _, err := s.destinationInScope(r, id, authz.ActionDelete); err != nil {
+		return "", err
+	}
 	if err := s.deleteOwned(r.Context(), typeDestination, id, func(ctx context.Context, tx store.Store) error {
 		return tx.DeleteDestination(ctx, id)
 	}); err != nil {

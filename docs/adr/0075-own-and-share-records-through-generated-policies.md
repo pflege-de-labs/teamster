@@ -1,6 +1,7 @@
 # 0075. Own and share records through generated Cedar policies
 
-* Status: Accepted
+* Status: Accepted, amended by [0114](0114-a-record-grant-shows-the-record-past-the-role-scope.md):
+  a grant on a record shows it to a role holder outside the role's channel scope
 * Date: 2026-10-01
 
 ## Context

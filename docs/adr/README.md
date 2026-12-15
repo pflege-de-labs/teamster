@@ -89,7 +89,7 @@ Architectural decisions are recorded here, one file per decision, in
 | [0072](0072-remember-who-signed-in.md) | Remember who signed in, and let an admin disable them | Accepted |
 | [0073](0073-authorize-from-a-versioned-policy-snapshot.md) | Authorize from a versioned policy snapshot | Accepted |
 | [0074](0074-local-groups-and-provider-groups.md) | Local groups, with provider groups as members | Accepted |
-| [0075](0075-own-and-share-records-through-generated-policies.md) | Own and share records through generated Cedar policies | Accepted |
+| [0075](0075-own-and-share-records-through-generated-policies.md) | Own and share records through generated Cedar policies | Accepted, amended by [0114](0114-a-record-grant-shows-the-record-past-the-role-scope.md) |
 | [0076](0076-webhook-permissions-and-access-overviews.md) | Webhook permissions, and overviews of who may do what | Accepted |
 | [0077](0077-scoped-tokens-answer-to-their-creator.md) | Scoped tokens answer to their creator, on every use | Accepted |
 | [0078](0078-the-trail-buffers-the-nats-export.md) | The database trail can buffer the NATS export | Accepted |
@@ -124,3 +124,4 @@ Architectural decisions are recorded here, one file per decision, in
 | [0111](0111-look-up-principals-past-the-first-page.md) | Look up principals past the first page of users | Accepted |
 | [0112](0112-renovate-runs-self-hosted.md) | Renovate runs self-hosted and regenerates committed output | Accepted |
 | [0113](0113-transform-foreign-senders-at-universal-endpoints.md) | Transform foreign senders at universal endpoints | Accepted |
+| [0114](0114-a-record-grant-shows-the-record-past-the-role-scope.md) | Show a record past the role's channel scope when a grant names the record | Accepted |

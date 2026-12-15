@@ -162,7 +162,7 @@ func (s *Server) handleDestinationByID(w http.ResponseWriter, r *http.Request) {
 		writeRecordError(w, r, err)
 		return
 	}
-	item, err := s.destinationInScope(r, id)
+	item, err := s.destinationInScope(r, id, recordAction(r.Method))
 	if err != nil {
 		status := http.StatusInternalServerError
 		if errors.Is(err, store.ErrNotFound) {
