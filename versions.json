@@ -1,6 +1,7 @@
 [
   {"version": "dev", "path": "dev/", "latest": false},
-  {"version": "v0.22", "path": "v0.22/", "latest": true},
+  {"version": "v0.23", "path": "v0.23/", "latest": true},
+  {"version": "v0.22", "path": "v0.22/", "latest": false},
   {"version": "v0.21", "path": "v0.21/", "latest": false},
   {"version": "v0.20", "path": "v0.20/", "latest": false},
   {"version": "v0.19", "path": "v0.19/", "latest": false},
