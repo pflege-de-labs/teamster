@@ -412,6 +412,7 @@ config:
 #   TEAMSTER_AUTH_OIDC_CLIENT_SECRET   (optional)
 #   TEAMSTER_BOT_CLIENT_SECRET         (optional)
 #   TEAMSTER_AUTH_BROKER_TOKEN_ENCRYPTION_KEY   (optional)
+#   TEAMSTER_WEBHOOK_SECRET_KEY        (optional, seals universal endpoint secrets)
 credentials:
   existingSecret: ""
   # Optional deployment-wide token for /webhook/*, sent as Authorization: Bearer.
