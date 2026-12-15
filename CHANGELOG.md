@@ -10,19 +10,6 @@ reasoning behind it in the [ADRs](docs/adr/).
 
 ## [Unreleased]
 
-### Fixed
-
-* A destination or webhook endpoint shared with an Editor or Viewer whose role is limited to other
-  Teams no longer answers `404`. The record now shows in the list, on its page and in the API. The
-  grant decides what else the holder can do: an owner can rename or delete the destination. Routing
-  into it still needs the role's delivery permission. See [ADR
-  0114](docs/adr/0114-a-record-grant-shows-the-record-past-the-role-scope.md).
-
-### Security
-
-* An Editor whose role is limited to some Teams was able to delete any destination outside them
-  through the form `POST /admin/destinations/delete`. The form now checks the scope like the API.
-
 ## [0.23.0] — 2026-12-15
 
 ### Added
@@ -36,8 +23,18 @@ reasoning behind it in the [ADRs](docs/adr/).
   `webhook.secret-key`, `webhook.transform-timeout` and `webhook.max-transform-outputs`. See [ADR
   0113](docs/adr/0113-transform-foreign-senders-at-universal-endpoints.md).
 
+### Fixed
+
+* A destination or webhook endpoint shared with an Editor or Viewer whose role is limited to other
+  Teams no longer answers `404`. The record now shows in the list, on its page and in the API. The
+  grant decides what else the holder can do: an owner can rename or delete the destination. Routing
+  into it still needs the role's delivery permission. See [ADR
+  0114](docs/adr/0114-a-record-grant-shows-the-record-past-the-role-scope.md).
+
 ### Security
 
+* An Editor whose role is limited to some Teams was able to delete any destination outside them
+  through the form `POST /admin/destinations/delete`. The form now checks the scope like the API.
 * The image is built with Go 1.27.5, which fixes standard-library advisories in `encoding/json`,
   `encoding/json/v2`, `mime`, `mime/multipart` and `net/http`.
 
