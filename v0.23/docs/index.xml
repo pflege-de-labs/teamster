@@ -8131,6 +8131,10 @@ administrator for a role. Use this when everyone in the realm can reach the clie
 &lt;a href="#sign-in" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Open &lt;strong&gt;/admin&lt;/strong&gt; and choose &lt;strong&gt;Sign in with your identity provider&lt;/strong&gt;. The header names who is signed
 in and their Teamster role. &lt;strong&gt;User info&lt;/strong&gt;, in the menu under the name, lists everything the provider
 sent. It shows every role, the granted scopes, the groups and the token each was found in.&lt;/p&gt;
+&lt;p&gt;If you open a link to an admin page while signed out, Teamster takes you to that page after you sign
+in, with the local login or the provider. It remembers the page for 10 minutes and only for a page
+on the Teamster host. Otherwise you land on &lt;strong&gt;/admin&lt;/strong&gt;. The redirect URI at the provider stays
+&lt;code&gt;/admin/auth/callback&lt;/code&gt;, so you register nothing new.&lt;/p&gt;
 &lt;/div&gt;
 &lt;p&gt;A role is decided at sign-in and travels with the session. A change at the provider applies the
 next time that person signs in, or when the session expires after &lt;code&gt;auth.session-ttl&lt;/code&gt;.&lt;/p&gt;
