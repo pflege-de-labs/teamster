@@ -176,10 +176,11 @@ func afterSignIn(w http.ResponseWriter, r *http.Request) string {
 // localPath unescapes a remembered page and accepts it only as a path on this server, never another host.
 func localPath(escaped string) (string, bool) {
 	target, err := url.QueryUnescape(escaped)
-	if err != nil || !strings.HasPrefix(target, "/") || strings.HasPrefix(target, "//") {
+	// Browsers read "//host" and "/\host" as another host.
+	if err != nil || !strings.HasPrefix(target, "/") || (len(target) > 1 && (target[1] == '/' || target[1] == '\\')) {
 		return "", false
 	}
-	// Browsers drop tabs and newlines and read a backslash as a slash, so "/\\host" would leave this server.
+	// Browsers also drop tabs and newlines and read any backslash as a slash, so "/\t/host" leaves too.
 	if strings.ContainsFunc(target, func(c rune) bool { return c == '\\' || c < 0x20 || c == 0x7f }) {
 		return "", false
 	}
