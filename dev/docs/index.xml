@@ -2661,7 +2661,8 @@ or its claim is wrong.&lt;/p&gt;
 &lt;a href="#narrowing-a-role-to-teams-and-channels" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;An admin can limit where a role can deliver, by granting it specific Teams or channels. A role with
 no grant reaches every Team and channel. As soon as one grant names a role, it reaches only what its
 grants name. Grants also limit what that role sees: the pickers and lists show only granted Teams
-and channels. Admins are never limited.&lt;/p&gt;
+and channels. A record shared with the person is the exception, see
+&lt;a href="#owning-and-sharing-records"&gt;Sharing adds to roles&lt;/a&gt;. Admins are never limited.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="owning-and-sharing-records"&gt;Owning and sharing records&lt;span class="hx:absolute hx:-mt-20" id="owning-and-sharing-records"&gt;&lt;/span&gt;
 &lt;a href="#owning-and-sharing-records" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Whoever creates a template, destination, route, webhook endpoint or group &lt;strong&gt;owns&lt;/strong&gt; it. The owner,
 or anyone holding &lt;code&gt;share&lt;/code&gt; on it, can give a user, a group, a provider group or a role actions on
@@ -2708,6 +2709,21 @@ others shared with you, and through whom.&lt;/p&gt;
 &lt;p&gt;Sharing adds to roles. It does not replace them. Editors keep editing everything. Someone with no
 role but a shared record lands on &lt;strong&gt;Configuration → Templates&lt;/strong&gt; and sees only what was shared. Pages
 built from the whole configuration stay closed to them: the routing graph, previews and the export.&lt;/p&gt;
+&lt;p&gt;A role&amp;rsquo;s Team and channel limit does not hide a record that is shared with the person. A grant on
+the record itself opens that one destination or webhook endpoint outside the limit. It can name the
+user, a group, a provider group or the role. A grant on the whole collection does not count. The
+person gets only the actions that grant holds. The role&amp;rsquo;s own actions do not count there:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;read&lt;/code&gt; shows the record in the lists, on its page and in the API.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;update&lt;/code&gt; lets them change a destination, but not move it to another channel. Moving needs the
+role&amp;rsquo;s channel scope.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;delete&lt;/code&gt; lets them delete a destination. The record page shows &lt;strong&gt;Edit&lt;/strong&gt; and &lt;strong&gt;Delete&lt;/strong&gt; only
+when they can use them.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;attach&lt;/code&gt; stays limited by the role&amp;rsquo;s channel scope. They can open the destination, but cannot
+route into it.&lt;/li&gt;
+&lt;li&gt;A grant on a destination does not show the webhook endpoints into it. Every write to a webhook
+endpoint stays limited by the role&amp;rsquo;s channel scope.&lt;/li&gt;
+&lt;/ul&gt;
 &lt;h2 data-hextra-search-id="groups"&gt;Groups&lt;span class="hx:absolute hx:-mt-20" id="groups"&gt;&lt;/span&gt;
 &lt;a href="#groups" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;A group collects users, other groups, and the groups your identity provider sends in
 &lt;code&gt;auth.groups-claim&lt;/code&gt;. You grant permissions on a record to a group the same way as to a user, so
@@ -9129,7 +9145,9 @@ limited.&lt;/div&gt;
 &lt;/div&gt;
 &lt;p&gt;Grants apply to what a session can &lt;strong&gt;see&lt;/strong&gt; as well as where it can deliver. The Team and channel
 pickers offer only what is granted. A destination outside the grants is absent from the lists and
-the API. Teamster refuses a write or a route pointing outside them with &lt;code&gt;403&lt;/code&gt;.&lt;/p&gt;
+the API, unless a grant on that destination names the person. That grant shows the one record and
+allows the actions it holds. &lt;a href="../../concepts/ownership/"&gt;Ownership&lt;/a&gt; lists them. Teamster refuses
+any other write, and a route pointing outside the grants, with &lt;code&gt;403&lt;/code&gt;.&lt;/p&gt;
 &lt;p&gt;Scripts use &lt;code&gt;PUT /api/grants/role&lt;/code&gt;, which replaces a role&amp;rsquo;s grants like the page does:&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;curl -u &amp;lt;admin-user&amp;gt;:&amp;lt;admin-password&amp;gt; -X PUT http://localhost:8080/api/grants/role &lt;span class="se"&gt;\

@@ -3979,7 +3979,9 @@ limited.&lt;/div&gt;
 &lt;/div&gt;
 &lt;p&gt;Grants apply to what a session can &lt;strong&gt;see&lt;/strong&gt; as well as where it can deliver. The Team and channel
 pickers offer only what is granted. A destination outside the grants is absent from the lists and
-the API. Teamster refuses a write or a route pointing outside them with &lt;code&gt;403&lt;/code&gt;.&lt;/p&gt;
+the API, unless a grant on that destination names the person. That grant shows the one record and
+allows the actions it holds. &lt;a href="../../concepts/ownership/"&gt;Ownership&lt;/a&gt; lists them. Teamster refuses
+any other write, and a route pointing outside the grants, with &lt;code&gt;403&lt;/code&gt;.&lt;/p&gt;
 &lt;p&gt;Scripts use &lt;code&gt;PUT /api/grants/role&lt;/code&gt;, which replaces a role&amp;rsquo;s grants like the page does:&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;curl -u &amp;lt;admin-user&amp;gt;:&amp;lt;admin-password&amp;gt; -X PUT http://localhost:8080/api/grants/role &lt;span class="se"&gt;\

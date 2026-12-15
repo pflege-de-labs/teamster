@@ -4151,8 +4151,10 @@ Berechtigung. Administratoren werden nie eingeschränkt.&lt;/div&gt;
 &lt;/div&gt;
 &lt;p&gt;Berechtigungen bestimmen, was eine Sitzung &lt;strong&gt;sehen&lt;/strong&gt; darf, und ebenso, wohin sie zustellen darf. Die
 Auswahllisten für Team und Kanal bieten nur Berechtigtes an. Ein Ziel außerhalb der Berechtigungen
-fehlt in den Listen und in der API. Einen Schreibzugriff oder eine Route, die darüber hinaus zeigt,
-lehnt Teamster mit &lt;code&gt;403&lt;/code&gt; ab.&lt;/p&gt;
+fehlt in den Listen und in der API, es sei denn, eine Berechtigung an diesem Ziel nennt die Person.
+Diese Berechtigung zeigt den einen Datensatz und erlaubt die Aktionen, die sie enthält.
+&lt;a href="../../concepts/ownership/"&gt;Rollen und Eigentum&lt;/a&gt; listet sie auf. Jeden anderen Schreibzugriff und
+jede Route, die über die Berechtigungen hinaus zeigt, lehnt Teamster mit &lt;code&gt;403&lt;/code&gt; ab.&lt;/p&gt;
 &lt;p&gt;Skripte verwenden &lt;code&gt;PUT /api/grants/role&lt;/code&gt;, das die Berechtigungen einer Rolle wie die Seite ersetzt:&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;curl -u &amp;lt;admin-user&amp;gt;:&amp;lt;admin-password&amp;gt; -X PUT http://localhost:8080/api/grants/role &lt;span class="se"&gt;\

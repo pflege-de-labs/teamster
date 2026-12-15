@@ -349,7 +349,8 @@ Identitätsanbieter ausgefallen oder sein Claim falsch ist.&lt;/p&gt;
 oder Kanäle freigibt. Eine Rolle ohne Freigabe erreicht jedes Team und jeden Kanal. Sobald eine
 Freigabe eine Rolle nennt, erreicht sie nur noch das, was ihre Freigaben nennen. Freigaben
 begrenzen auch, was die Rolle sieht: Auswahllisten und Übersichten zeigen nur freigegebene Teams
-und Kanäle. Administratoren werden nie eingeschränkt.&lt;/p&gt;
+und Kanäle. Ein Datensatz, der mit der Person geteilt ist, bildet die Ausnahme, siehe
+&lt;a href="#owning-and-sharing-records"&gt;Teilen ergänzt Rollen&lt;/a&gt;. Administratoren werden nie eingeschränkt.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="owning-and-sharing-records"&gt;Datensätze besitzen und teilen&lt;span class="hx:absolute hx:-mt-20" id="owning-and-sharing-records"&gt;&lt;/span&gt;
 &lt;a href="#owning-and-sharing-records" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Wer eine Vorlage, ein Ziel, eine Route, einen Webhook-Endpunkt oder eine Gruppe anlegt, &lt;strong&gt;besitzt&lt;/strong&gt;
 sie. Der Eigentümer oder jeder, der &lt;code&gt;share&lt;/code&gt; daran hält, kann einem Benutzer, einer Gruppe, einer
@@ -398,6 +399,23 @@ Zugriff&lt;/strong&gt; (&lt;code&gt;/admin/me&lt;/code&gt;) listet, was mit Ihne
 keine Rolle hat, aber einen geteilten Datensatz, landet auf &lt;strong&gt;Konfiguration → Vorlagen&lt;/strong&gt; und sieht
 nur das Geteilte. Seiten, die aus der gesamten Konfiguration entstehen, bleiben für diese Person
 geschlossen: das Routing-Bild, Vorschauen und der Export.&lt;/p&gt;
+&lt;p&gt;Die Einschränkung einer Rolle auf Teams und Kanäle verbirgt keinen Datensatz, der mit der Person
+geteilt ist. Eine Freigabe am Datensatz selbst öffnet genau dieses eine Ziel oder diesen einen
+Webhook-Endpunkt außerhalb der Einschränkung. Sie kann den Benutzer, eine Gruppe, eine
+Anbietergruppe oder die Rolle nennen. Eine Freigabe an der ganzen Sammlung zählt nicht. Die Person
+erhält nur die Aktionen, die diese Freigabe enthält. Die eigenen Aktionen der Rolle zählen dort
+nicht:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;read&lt;/code&gt; zeigt den Datensatz in den Übersichten, auf seiner Seite und in der API.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;update&lt;/code&gt; lässt sie ein Ziel ändern, aber nicht in einen anderen Kanal verschieben. Das
+Verschieben braucht den Kanalbereich der Rolle.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;delete&lt;/code&gt; lässt sie ein Ziel löschen. Die Datensatzseite zeigt &lt;strong&gt;Bearbeiten&lt;/strong&gt; und &lt;strong&gt;Löschen&lt;/strong&gt;
+nur, wenn sie diese nutzen können.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;attach&lt;/code&gt; bleibt durch den Kanalbereich der Rolle eingeschränkt. Sie können das Ziel öffnen,
+aber nicht dorthin routen.&lt;/li&gt;
+&lt;li&gt;Eine Freigabe an einem Ziel zeigt die Webhook-Endpunkte dahin nicht. Jeder Schreibzugriff auf
+einen Webhook-Endpunkt bleibt durch den Kanalbereich der Rolle eingeschränkt.&lt;/li&gt;
+&lt;/ul&gt;
 &lt;h2 data-hextra-search-id="groups"&gt;Gruppen&lt;span class="hx:absolute hx:-mt-20" id="groups"&gt;&lt;/span&gt;
 &lt;a href="#groups" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Eine Gruppe fasst Benutzer, andere Gruppen und die Gruppen zusammen, die Ihr Identitätsanbieter in
 &lt;code&gt;auth.groups-claim&lt;/code&gt; sendet. Berechtigungen an einem Datensatz vergeben Sie an eine Gruppe genauso
