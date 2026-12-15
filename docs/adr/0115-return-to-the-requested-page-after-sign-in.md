@@ -17,8 +17,10 @@ URI registered for the client, and the token exchange sends it again.
 
 We will keep the requested page in a short-lived cookie, `teamster_return`.
 
-* `requireSession` sets it when it turns away a `GET`: the path and query of the request,
-  `HttpOnly`, `SameSite=Lax`, on `/admin`, for ten minutes, as long as a login flow lives.
+* `requireSession` sets it when it turns away a page load, a `GET` whose `Sec-Fetch-Dest` is
+  `document` or missing. An icon fetched without a session does not overwrite it. The cookie holds
+  the path and query of the request. It is `HttpOnly`, `SameSite=Lax`, on `/admin`, and lasts ten
+  minutes, as long as a login flow lives.
 * After a successful sign-in, through the provider or the local login, Teamster clears the cookie
   and redirects to the page.
 * Teamster accepts only a path on this server: it starts with one `/`, and it holds no backslash

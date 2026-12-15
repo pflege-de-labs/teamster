@@ -523,16 +523,38 @@ func TestSignInReturnsToTheRequestedPage(t *testing.T) {
 	}
 }
 
-func TestOnlyAPageRequestIsRemembered(t *testing.T) {
+func TestOnlyAPageLoadIsRemembered(t *testing.T) {
 	t.Parallel()
 
 	handler := authServer(t, newFakeStore(), config.AuthConfig{})
-	rec := httptest.NewRecorder()
-	handler.ServeHTTP(rec, httptest.NewRequest(http.MethodPost, "/admin/destinations", nil))
-	for _, c := range rec.Result().Cookies() {
-		if c.Name == returnCookie {
-			t.Errorf("a POST was remembered: %+v", c)
-		}
+	tests := []struct {
+		name, method, dest string
+		want               bool
+	}{
+		{"page load", http.MethodGet, "document", true},
+		{"no fetch metadata", http.MethodGet, "", true},
+		{"an icon", http.MethodGet, "image", false},
+		{"a script fetch", http.MethodGet, "empty", false},
+		{"a post", http.MethodPost, "document", false},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+
+			req := httptest.NewRequest(tt.method, "/admin/destinations", nil)
+			if tt.dest != "" {
+				req.Header.Set("Sec-Fetch-Dest", tt.dest)
+			}
+			rec := httptest.NewRecorder()
+			handler.ServeHTTP(rec, req)
+			got := false
+			for _, c := range rec.Result().Cookies() {
+				got = got || c.Name == returnCookie
+			}
+			if got != tt.want {
+				t.Errorf("remembered = %v, want %v", got, tt.want)
+			}
+		})
 	}
 }
 

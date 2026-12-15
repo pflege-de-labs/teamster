@@ -152,7 +152,8 @@ func (s *Server) requireSession(next http.Handler) http.Handler {
 			next.ServeHTTP(w, r.WithContext(withPrincipal(r.Context(), session.Subject, session.Name, models.ViaSession, rolesOf(session), session.Identity.Groups)))
 			return
 		}
-		if r.Method == http.MethodGet {
+		// Only a page load: an icon or script fetched without a session would overwrite the page.
+		if dest := r.Header.Get("Sec-Fetch-Dest"); r.Method == http.MethodGet && (dest == "" || dest == "document") {
 			setReturnCookie(w, r, url.QueryEscape(r.URL.RequestURI()), int(loginFlowTTL.Seconds()))
 		}
 		http.Redirect(w, r, "/admin/login", http.StatusFound)

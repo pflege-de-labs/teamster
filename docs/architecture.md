@@ -1364,11 +1364,12 @@ the request arrived over TLS or carried `X-Forwarded-Proto: https`:
   way back in when the provider is unreachable or the claim is misconfigured.
 
 Both ways land on the page that sent the visitor to sign in. When `requireSession` turns away a
-`GET`, it keeps the requested path and query in the cookie `teamster_return`: `HttpOnly`,
-`SameSite=Lax`, on `/admin`, for ten minutes. After sign-in, `afterSignIn` clears the cookie and
-redirects to that path, or to `/admin` when there is none. A value that does not start with one `/`,
-or that holds a backslash or a control character, also lands on `/admin`, so the cookie can never
-send someone to another host. The provider's `redirect_uri` stays the one fixed callback ([ADR
+page load (a `GET` whose `Sec-Fetch-Dest` is `document` or missing), it keeps the requested path and
+query in the cookie `teamster_return`: `HttpOnly`, `SameSite=Lax`, on `/admin`, for ten minutes.
+After sign-in, `afterSignIn` clears the cookie and redirects to that path, or to `/admin` when there
+is none. A value that does not start with one `/`, or that holds a backslash or a control character,
+also lands on `/admin`, so the cookie can never send someone to another host. The provider's
+`redirect_uri` stays the one fixed callback ([ADR
 0115](adr/0115-return-to-the-requested-page-after-sign-in.md)).
 
 An OIDC session also keeps a small identity record, stored as JSON in `sessions.identity`. It holds
