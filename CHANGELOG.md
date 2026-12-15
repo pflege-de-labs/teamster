@@ -10,6 +10,8 @@ reasoning behind it in the [ADRs](docs/adr/).
 
 ## [Unreleased]
 
+## [0.23.1] — 2026-12-15
+
 ### Fixed
 
 * Signing in, through the identity provider or with the local login, now lands on the page that
@@ -718,7 +720,8 @@ Adaptive Cards posted to Teams channels, alert state in SQLite so a resolve upda
 an admin UI for templates, destinations and routes. Released as a signed container image and
 binaries with SBOMs ([ADR 0006](docs/adr/0006-release-rebuild-sbom-signing.md)).
 
-[Unreleased]: https://github.com/pflege-de-labs/teamster/compare/v0.23.0...HEAD
+[Unreleased]: https://github.com/pflege-de-labs/teamster/compare/v0.23.1...HEAD
+[0.23.1]: https://github.com/pflege-de-labs/teamster/compare/v0.23.0...v0.23.1
 [0.23.0]: https://github.com/pflege-de-labs/teamster/compare/v0.22.0...v0.23.0
 [0.22.0]: https://github.com/pflege-de-labs/teamster/compare/v0.21.1...v0.22.0
 [0.21.1]: https://github.com/pflege-de-labs/teamster/compare/v0.21.0...v0.21.1
