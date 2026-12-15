@@ -286,7 +286,7 @@ func (s *Server) visibleChannels(r *http.Request, teamID string, channels []grap
 
 // visibleDestinations hides the destinations a session may not see, so a viewer
 // limited to one Team reads a configuration about that Team rather than one
-// full of channels they cannot reach.
+// full of channels they cannot reach. A grant on the record itself shows it anyway (ADR 0114).
 func (s *Server) visibleDestinations(r *http.Request, destinations []models.Destination) ([]models.Destination, error) {
 	scope, err := s.scopeOf(r)
 	if err != nil {
@@ -299,7 +299,7 @@ func (s *Server) visibleDestinations(r *http.Request, destinations []models.Dest
 	visible := make([]models.Destination, 0, len(destinations))
 	for _, destination := range destinations {
 		resource := authz.ChannelResource(destination.TeamID, destination.ChannelID)
-		if s.allowScoped(r, authz.ActionViewChannel, resource, scope) {
+		if s.allowScoped(r, authz.ActionViewChannel, resource, scope) || s.recordGranted(r, authz.ActionRead, typeDestination, destination.ID) {
 			visible = append(visible, destination)
 		}
 	}

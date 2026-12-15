@@ -409,6 +409,72 @@ func TestDestinationPagesKeepOutOfScopeOut(t *testing.T) {
 	}
 }
 
+// A grant on the record itself beats the role's channel scope for reading, but not for routing (ADR 0114).
+func TestRecordGrantShowsAnOutOfScopeRecord(t *testing.T) {
+	t.Parallel()
+
+	owner := func(st *fakeStore) {
+		grantTo(st, models.PrincipalUser, "tester", "Destination", "outside", "own")
+	}
+	viaGroup := func(st *fakeStore) {
+		st.groups["g-ops"] = models.Group{ID: "g-ops", Name: "Ops"}
+		st.members = append(st.members, models.GroupMember{GroupID: "g-ops", Type: models.MemberUser, ID: "tester"})
+		grantTo(st, models.PrincipalGroup, "g-ops", "Destination", "outside", "read")
+	}
+	viaRole := func(st *fakeStore) {
+		grantTo(st, models.PrincipalRole, string(authz.RoleEditor), "Destination", "outside", "read")
+	}
+	endpoint := func(st *fakeStore) {
+		st.webhooks["e1"] = models.WebhookEndpoint{ID: "e1", TeamSlug: "payments", ChannelSlug: "alerts", DestinationID: "outside"}
+		grantTo(st, models.PrincipalUser, "tester", "WebhookEndpoint", "e1", "read")
+	}
+	tests := []struct {
+		name   string
+		grant  func(*fakeStore)
+		method string
+		path   string
+		body   string
+		want   int
+	}{
+		{"owner reads its page", owner, http.MethodGet, "/admin/destinations/outside", "", http.StatusOK},
+		{"owner reads it in the API", owner, http.MethodGet, "/api/destinations/outside", "", http.StatusOK},
+		{"group member reads its page", viaGroup, http.MethodGet, "/admin/destinations/outside", "", http.StatusOK},
+		{"a record grant to the role counts", viaRole, http.MethodGet, "/admin/destinations/outside", "", http.StatusOK},
+		{"owner renames it in place", owner, http.MethodPut, "/api/destinations/outside", `{"name":"Renamed","team_id":"payments","channel_id":"alerts"}`, http.StatusOK},
+		{"owner may not move it elsewhere", owner, http.MethodPut, "/api/destinations/outside", `{"name":"Moved","team_id":"payments","channel_id":"other"}`, http.StatusForbidden},
+		{"owner may not route into it", owner, http.MethodPost, "/api/routes", `{"name":"mine","destination_id":"outside","is_default":true}`, http.StatusForbidden},
+		{"owner deletes it", owner, http.MethodDelete, "/api/destinations/outside", "", http.StatusOK},
+		{"endpoint grant reads the endpoint", endpoint, http.MethodGet, "/admin/webhooks/e1", "", http.StatusOK},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+
+			st := scopedStore(t, authz.RoleEditor)
+			tt.grant(st)
+			rec := call(t, newTestServer(t, st, &fakeMessenger{}).Handler, tt.method, tt.path, tt.body)
+			if rec.Code != tt.want {
+				t.Fatalf("%s %s = %d %s, want %d", tt.method, tt.path, rec.Code, rec.Body.String(), tt.want)
+			}
+		})
+	}
+}
+
+func TestRecordGrantListsAnOutOfScopeDestination(t *testing.T) {
+	t.Parallel()
+
+	st := scopedStore(t, authz.RoleEditor)
+	grantTo(st, models.PrincipalUser, "tester", "Destination", "outside", "own")
+	st.destinations["other"] = models.Destination{ID: "other", Name: "Billing alerts", TeamID: "billing", ChannelID: "alerts"}
+
+	body := asRole(t, newTestServer(t, st, &fakeMessenger{}).Handler, http.MethodGet, "/admin/destinations", "").Body.String()
+	for name, want := range map[string]bool{"Platform alerts": true, "Payments alerts": true, "Billing alerts": false} {
+		if strings.Contains(body, name) != want {
+			t.Errorf("list shows %q = %v, want %v", name, !want, want)
+		}
+	}
+}
+
 // The 422 is served at the list URL, so the page must carry the record's own.
 func TestDestinationFailedSaveCarriesTheRecordURL(t *testing.T) {
 	t.Parallel()

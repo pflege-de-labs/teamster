@@ -40,6 +40,21 @@ func (s *Server) can(r *http.Request, action, typ, id string) bool {
 	return s.allow(r, action, authz.Resource{Type: typ, ID: id})
 }
 
+// recordGranted says whether a grant on this very record, not a role or a
+// collection grant, lets the request take action on it (ADR 0114).
+func (s *Server) recordGranted(r *http.Request, action, typ, id string) bool {
+	explained := s.policies(r).Explain(principalFor(r), action, authz.Resource{Type: typ, ID: id})
+	if !explained.Allowed {
+		return false
+	}
+	for _, policy := range explained.Policies {
+		if policy.Grant != nil && policy.Grant.ResourceType == typ && policy.Grant.ResourceID == id {
+			return true
+		}
+	}
+	return false
+}
+
 // mayRecord is can as an error a form shows and the API answers with 403.
 func (s *Server) mayRecord(r *http.Request, action, typ, id string) error {
 	if s.can(r, action, typ, id) {
@@ -185,7 +200,7 @@ func (s *Server) mayRepointDestination(r *http.Request, d models.Destination) (b
 		}
 		return false, err
 	}
-	if !s.allow(r, authz.ActionEdit, authz.Resource{Type: typeDestination}) {
+	if s.recordGranted(r, authz.ActionUpdate, typeDestination, d.ID) {
 		existing, err := s.store.GetDestination(r.Context(), d.ID)
 		if err != nil && !errors.Is(err, store.ErrNotFound) {
 			return false, err

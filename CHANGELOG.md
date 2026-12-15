@@ -10,6 +10,13 @@ reasoning behind it in the [ADRs](docs/adr/).
 
 ## [Unreleased]
 
+### Fixed
+
+* A destination or webhook endpoint shared with an Editor or Viewer whose role is limited to other
+  Teams no longer answers `404`. The record now shows in the list, on its page and in the API, and
+  its owner can rename or delete it. Routing into it still needs the role's delivery permission. See
+  [ADR 0114](docs/adr/0114-a-record-grant-shows-the-record-past-the-role-scope.md).
+
 ## [0.23.0] — 2026-12-15
 
 ### Added
