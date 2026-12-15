@@ -89,6 +89,11 @@ Open **/admin** and choose **Sign in with your identity provider**. The header n
 in and their Teamster role. **User info**, in the menu under the name, lists everything the provider
 sent. It shows every role, the granted scopes, the groups and the token each was found in.
 
+If you open a link to an admin page while signed out, Teamster takes you to that page after you sign
+in, with the local login or the provider. It remembers the page for 10 minutes and only for a page
+on the Teamster host. Otherwise you land on **/admin**. The redirect URI at the provider stays
+`/admin/auth/callback`, so you register nothing new.
+
 {{% /steps %}}
 
 A role is decided at sign-in and travels with the session. A change at the provider applies the
