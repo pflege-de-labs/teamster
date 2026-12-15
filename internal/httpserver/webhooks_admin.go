@@ -193,9 +193,6 @@ func (s *Server) visibleWebhookEndpoints(r *http.Request, endpoints []models.Web
 }
 
 func (s *Server) mayViewWebhookEndpoint(ctx context.Context, r *http.Request, endpoint models.WebhookEndpoint) (bool, error) {
-	if s.recordGranted(r, authz.ActionRead, typeWebhookEndpoint, endpoint.ID) {
-		return true, nil
-	}
 	destination, err := s.store.GetDestination(ctx, endpoint.DestinationID)
 	if err != nil {
 		// An endpoint pointing at a destination that is gone is broken, and

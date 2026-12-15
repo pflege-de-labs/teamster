@@ -409,25 +409,31 @@ func TestDestinationPagesKeepOutOfScopeOut(t *testing.T) {
 	}
 }
 
-// A grant on the record itself beats the role's channel scope for reading, but not for routing (ADR 0114).
+// A grant on the record itself opens it past the role's channel scope, for the actions it grants (ADR 0114).
 func TestRecordGrantShowsAnOutOfScopeRecord(t *testing.T) {
 	t.Parallel()
 
-	owner := func(st *fakeStore) {
-		grantTo(st, models.PrincipalUser, "tester", "Destination", "outside", "own")
+	grant := func(kind models.PrincipalType, principal, typ, id string, actions ...string) func(*fakeStore) {
+		return func(st *fakeStore) { grantTo(st, kind, principal, typ, id, actions...) }
 	}
+	owner := grant(models.PrincipalUser, "tester", "Destination", "outside", "own")
+	reader := grant(models.PrincipalUser, "tester", "Destination", "outside", "read")
+	none := func(*fakeStore) {}
 	viaGroup := func(st *fakeStore) {
 		st.groups["g-ops"] = models.Group{ID: "g-ops", Name: "Ops"}
 		st.members = append(st.members, models.GroupMember{GroupID: "g-ops", Type: models.MemberUser, ID: "tester"})
 		grantTo(st, models.PrincipalGroup, "g-ops", "Destination", "outside", "read")
 	}
-	viaRole := func(st *fakeStore) {
-		grantTo(st, models.PrincipalRole, string(authz.RoleEditor), "Destination", "outside", "read")
+	withEndpoint := func(grants ...func(*fakeStore)) func(*fakeStore) {
+		return func(st *fakeStore) {
+			st.webhooks["e1"] = models.WebhookEndpoint{ID: "e1", TeamSlug: "payments", ChannelSlug: "alerts", DestinationID: "outside"}
+			for _, g := range grants {
+				g(st)
+			}
+		}
 	}
-	endpoint := func(st *fakeStore) {
-		st.webhooks["e1"] = models.WebhookEndpoint{ID: "e1", TeamSlug: "payments", ChannelSlug: "alerts", DestinationID: "outside"}
-		grantTo(st, models.PrincipalUser, "tester", "WebhookEndpoint", "e1", "read")
-	}
+	endpointReader := withEndpoint(grant(models.PrincipalUser, "tester", "WebhookEndpoint", "e1", "read"))
+	endpointOwner := withEndpoint(grant(models.PrincipalUser, "tester", "WebhookEndpoint", "e1", "own"))
 	tests := []struct {
 		name   string
 		grant  func(*fakeStore)
@@ -435,16 +441,27 @@ func TestRecordGrantShowsAnOutOfScopeRecord(t *testing.T) {
 		path   string
 		body   string
 		want   int
+		kept   bool // the destination is still there, unchanged
 	}{
-		{"owner reads its page", owner, http.MethodGet, "/admin/destinations/outside", "", http.StatusOK},
-		{"owner reads it in the API", owner, http.MethodGet, "/api/destinations/outside", "", http.StatusOK},
-		{"group member reads its page", viaGroup, http.MethodGet, "/admin/destinations/outside", "", http.StatusOK},
-		{"a record grant to the role counts", viaRole, http.MethodGet, "/admin/destinations/outside", "", http.StatusOK},
-		{"owner renames it in place", owner, http.MethodPut, "/api/destinations/outside", `{"name":"Renamed","team_id":"payments","channel_id":"alerts"}`, http.StatusOK},
-		{"owner may not move it elsewhere", owner, http.MethodPut, "/api/destinations/outside", `{"name":"Moved","team_id":"payments","channel_id":"other"}`, http.StatusForbidden},
-		{"owner may not route into it", owner, http.MethodPost, "/api/routes", `{"name":"mine","destination_id":"outside","is_default":true}`, http.StatusForbidden},
-		{"owner deletes it", owner, http.MethodDelete, "/api/destinations/outside", "", http.StatusOK},
-		{"endpoint grant reads the endpoint", endpoint, http.MethodGet, "/admin/webhooks/e1", "", http.StatusOK},
+		{"owner reads its page", owner, http.MethodGet, "/admin/destinations/outside", "", http.StatusOK, true},
+		{"owner reads it in the API", owner, http.MethodGet, "/api/destinations/outside", "", http.StatusOK, true},
+		{"reader reads its page", reader, http.MethodGet, "/admin/destinations/outside", "", http.StatusOK, true},
+		{"group member reads its page", viaGroup, http.MethodGet, "/admin/destinations/outside", "", http.StatusOK, true},
+		{"a record grant to the role counts", grant(models.PrincipalRole, string(authz.RoleEditor), "Destination", "outside", "read"), http.MethodGet, "/admin/destinations/outside", "", http.StatusOK, true},
+		{"owner renames it in place", owner, http.MethodPut, "/api/destinations/outside", `{"name":"Renamed","team_id":"payments","channel_id":"alerts"}`, http.StatusOK, false},
+		{"owner may not move it elsewhere", owner, http.MethodPut, "/api/destinations/outside", `{"name":"Moved","team_id":"payments","channel_id":"other"}`, http.StatusForbidden, true},
+		{"owner deletes it", owner, http.MethodDelete, "/api/destinations/outside", "", http.StatusOK, false},
+		{"reader may not rename it", reader, http.MethodPut, "/api/destinations/outside", `{"name":"Renamed","team_id":"payments","channel_id":"alerts"}`, http.StatusNotFound, true},
+		{"reader may not delete it", reader, http.MethodDelete, "/api/destinations/outside", "", http.StatusNotFound, true},
+		{"owner may not route into it", owner, http.MethodPost, "/api/routes", `{"name":"mine","destination_id":"outside","is_default":true}`, http.StatusForbidden, true},
+		{"anyone may route inside", owner, http.MethodPost, "/api/routes", `{"name":"mine","destination_id":"inside","is_default":true}`, http.StatusCreated, true},
+		{"endpoint reader reads the endpoint", endpointReader, http.MethodGet, "/admin/webhooks/e1", "", http.StatusOK, true},
+		{"endpoint reader may not rotate it", endpointReader, http.MethodPost, "/api/webhooks/e1/rotate", "", http.StatusNotFound, true},
+		{"endpoint owner may not rotate into the channel", endpointOwner, http.MethodPost, "/api/webhooks/e1/rotate", "", http.StatusForbidden, true},
+		{"endpoint owner may not delete it", endpointOwner, http.MethodDelete, "/api/webhooks/e1", "", http.StatusForbidden, true},
+		{"a destination grant does not open its endpoints", withEndpoint(owner), http.MethodGet, "/admin/webhooks/e1", "", http.StatusNotFound, true},
+		{"nor rotate them", withEndpoint(owner), http.MethodPost, "/api/webhooks/e1/rotate", "", http.StatusNotFound, true},
+		{"no grant, no API delete", none, http.MethodDelete, "/api/destinations/outside", "", http.StatusNotFound, true},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -455,6 +472,46 @@ func TestRecordGrantShowsAnOutOfScopeRecord(t *testing.T) {
 			rec := call(t, newTestServer(t, st, &fakeMessenger{}).Handler, tt.method, tt.path, tt.body)
 			if rec.Code != tt.want {
 				t.Fatalf("%s %s = %d %s, want %d", tt.method, tt.path, rec.Code, rec.Body.String(), tt.want)
+			}
+			if got, ok := st.destinations["outside"]; tt.kept && (!ok || got.Name != "Payments alerts") {
+				t.Errorf("the destination was changed: %+v, %v", got, ok)
+			}
+		})
+	}
+}
+
+// The form delete and the record page's buttons follow the same rule as the API.
+func TestRecordGrantFormsFollowTheScope(t *testing.T) {
+	t.Parallel()
+
+	tests := []struct {
+		name    string
+		actions []string
+		deleted bool
+		buttons bool
+	}{
+		{"no grant", nil, false, false},
+		{"read only", []string{"read"}, false, false},
+		{"owner", []string{"own"}, true, true},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+
+			st := scopedStore(t, authz.RoleEditor)
+			if tt.actions != nil {
+				grantTo(st, models.PrincipalUser, "tester", "Destination", "outside", tt.actions...)
+			}
+			h := newTestServer(t, st, &fakeMessenger{}).Handler
+			if tt.actions != nil {
+				page := asRole(t, h, http.MethodGet, "/admin/destinations/outside", "").Body.String()
+				if got := strings.Contains(page, `action="/admin/destinations/delete"`); got != tt.buttons {
+					t.Errorf("record page offers delete = %v, want %v", got, tt.buttons)
+				}
+			}
+			sessionPost(t, h, "/admin/destinations/delete", url.Values{"id": {"outside"}})
+			if _, ok := st.destinations["outside"]; ok == tt.deleted {
+				t.Errorf("deleted = %v, want %v", !ok, tt.deleted)
 			}
 		})
 	}

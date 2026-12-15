@@ -19,19 +19,28 @@ open, rename or delete what they owned.
 
 ## Decision
 
-A grant that names the record itself shows that record to a role holder, even outside the role's
-channel scope. The grant can name the principal directly, through a group, through a provider
-group, or through the role. A grant on the collection does not count.
+A grant that names the record itself opens that record to a role holder outside the role's channel
+scope, for the actions that the grant holds. The role's actions do not count there. The grant can
+name the principal directly, through a group, through a provider group, or through the role. A grant
+on the collection does not count.
 
-* Lists, the record page and the API show the destination or webhook endpoint.
-* A holder of `update` can save the destination without moving it. Moving it to another channel
-  still needs the delivery scope.
+* With `read`, lists, the record page and the API show the destination or webhook endpoint.
+* With `update`, the holder can save the destination without moving it. Moving it to another
+  channel still needs the delivery scope.
+* With `delete`, the holder can delete the destination. The form and the API check the same rule.
+  The record page offers Edit and Delete only when the rule allows them.
 * `attach` stays scoped for role holders, as ADR 0075 decided: an Editor routes only into channels
   that the role reaches. The grant opens the record, not the channel.
+* A grant on a destination does not open the webhook endpoints into it. Every write to an endpoint
+  still needs the delivery scope of its destination.
 
 `recordGranted` in `internal/httpserver/access.go` asks the authorizer to explain its decision and
 looks for a generated policy of a grant on this record. A plain `allow` is not enough, because the
-role's own policies allow every record.
+role's own policies allow every record. `destinationInScope` and `endpointInScope` take the action
+and apply it.
+
+The form `POST /admin/destinations/delete` did not check the scope at all, so a scoped Editor was
+able to delete any destination. It now checks the scope like the API.
 
 Alternatives considered:
 
@@ -43,8 +52,8 @@ Alternatives considered:
 
 ## Consequences
 
-* A scoped Editor or Viewer sees the records shared with them. Pages that list endpoints of a
-  destination also show the endpoints into a destination that the session can read.
+* A scoped Editor or Viewer sees the records shared with them, and acts on them only as far as
+  the grant allows.
 * Reads outside the scope cost one more policy evaluation per hidden record.
 * An owner outside the scope can rename and delete the destination, but not route into it. If that
   is wanted, an admin adds the channel to the role's grant.

@@ -88,7 +88,7 @@ func (s *Server) handleWebhookEndpointByID(w http.ResponseWriter, r *http.Reques
 		return
 	}
 	// Before anything else: a write checks only its new destination, not the one it moves away from.
-	if _, err := s.endpointInScope(r, id); err != nil {
+	if _, err := s.endpointInScope(r, id, action); err != nil {
 		writeError(w, r, notFoundOrInternal(err), err)
 		return
 	}
