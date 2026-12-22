@@ -164,6 +164,8 @@ for values in "$chart"/ci/*-values.yaml; do
 	if grep -qE "^ +external:" "$values" 2>/dev/null; then
 		external=$(awk '/name: .*-external$/,/^---$/' <<<"$rendered")
 		contains "$external" "$name external HTTPRoute" "value: /webhook/alertmanager" "value: /webhook/universal" "value: /teamsv2" "value: /bot/messages"
+		# An exact match would drop /webhook/universal/{endpoint} at the gateway.
+		contains "$(grep -B1 "value: /webhook/universal$" <<<"$external")" "$name universal endpoints" "type: PathPrefix"
 
 		if grep -qE "^ +internal:" "$values" 2>/dev/null; then
 			# The split shape: internal owns the catch-all, so it must not also

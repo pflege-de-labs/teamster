@@ -164,9 +164,10 @@ Enable one of the two, or neither and reach the service through `kubectl port-fo
   Gateway API `HTTPRoute`s. They need the Gateway API CRDs and a controller.
 
   `httpRoute.external` carries the paths that authenticate themselves: `/webhook/alertmanager`,
-  `/webhook/universal`, `/teamsv2/*` and `/bot/messages`. They use a shared token, a URL token, or
-  Microsoft's own signature on a bot activity, never a session. `httpRoute.internal` carries
-  everything else: the admin UI and API, gated by a session or basic auth.
+  `/webhook/universal` with the endpoints below it, `/teamsv2/*` and `/bot/messages`. They use a
+  shared token, a URL token, the signature an endpoint verifies, or Microsoft's own signature on a
+  bot activity, never a session. `httpRoute.internal` carries everything else: the admin UI and
+  API, gated by a session or basic auth.
 
   **`httpRoute.internal` is off by default, and while it is, `httpRoute.external` alone reaches
   both**. Its rule set folds in the catch-all of `httpRoute.internal`. A deployment that wants one

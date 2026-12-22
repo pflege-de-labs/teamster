@@ -8,6 +8,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Fixed
+
+* `httpRoute.external` matches `/webhook/universal` as a prefix, so universal endpoints at
+  `/webhook/universal/{endpoint}` are reachable. The exact match made the gateway answer 404. If
+  you set `httpRoute.external.matches` yourself, change the match there too.
+
 ## [0.22.1] — 2026-12-15
 
 App version 0.23.1: signing in returns to the admin page that asked for it. See the [service

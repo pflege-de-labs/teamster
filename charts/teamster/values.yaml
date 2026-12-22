@@ -573,7 +573,7 @@ httpRoute:
           type: Exact
           value: /webhook/alertmanager
       - path:
-          type: Exact
+          type: PathPrefix # also /webhook/universal/{endpoint}
           value: /webhook/universal
       - path:
           type: PathPrefix
