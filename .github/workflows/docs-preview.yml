@@ -8,7 +8,7 @@ permissions:
   contents: read
 
 env:
-  HUGO_VERSION: "0.167.0"
+  HUGO_VERSION: "0.173.2"
   SITE: https://pflege-de-labs.github.io
   DOCS_ROOT: /teamster/
 
