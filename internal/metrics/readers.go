@@ -35,8 +35,7 @@ type prometheusHandler struct {
 }
 
 func build(cfg config.MetricsConfig) (*sdkmetric.MeterProvider, *prometheusHandler, error) {
-	res, err := resource.Merge(resource.Default(), resource.NewWithAttributes(
-		semconv.SchemaURL,
+	res, err := resource.Merge(resource.Default(), resource.NewSchemaless(
 		semconv.ServiceName(cfg.ServiceName),
 	))
 	if err != nil {
