@@ -81,7 +81,9 @@ An accepted migration is never edited. It has already run somewhere.
   done above.
 * Dependency updates arrive as Renovate pull requests. Minor and patch Go bumps and action
   updates merge themselves once branch protection is satisfied; majors, base images and the Go
-  toolchain are reviewed by hand.
+  toolchain are reviewed by hand. A templ, Tailwind or sqlc bump needs `make generate` on its
+  branch, because the hosted Renovate cannot run it
+  ([ADR 0116](docs/adr/0116-renovate-stays-on-the-hosted-app.md)).
 * Workflow actions are pinned to a commit sha and container bases to a digest, with the readable
   version in a trailing comment. Never reintroduce a floating tag; Renovate does the updating.
 * Releases are cut from `main` by tagging `vX.Y.Z`, which triggers the release workflow: it

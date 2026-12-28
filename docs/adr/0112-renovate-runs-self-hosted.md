@@ -1,6 +1,6 @@
 # 0112. Renovate runs self-hosted and regenerates committed output
 
-* Status: Accepted
+* Status: Superseded by [0116](0116-renovate-stays-on-the-hosted-app.md)
 * Date: 2026-12-04
 
 ## Context
