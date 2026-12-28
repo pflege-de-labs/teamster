@@ -19,7 +19,8 @@
     "before 6am on monday"
   ],
   "postUpdateOptions": [
-    "gomodTidy"
+    "gomodTidy",
+    "gomodUpdateImportPaths"
   ],
   "prConcurrentLimit": 5,
   "rebaseWhen": "behind-base-branch",

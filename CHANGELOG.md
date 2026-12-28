@@ -10,6 +10,12 @@ reasoning behind it in the [ADRs](docs/adr/).
 
 ## [Unreleased]
 
+### Fixed
+
+* Closing an event no longer fails with `502` when its routes stopped delivering to a chat or a
+  channel while the event was open. The sender retried without end, and Alertmanager reported
+  `AlertmanagerFailedToSendAlerts`. The close now goes out with the default template of the source.
+
 ## [0.23.1] — 2026-12-15
 
 ### Fixed

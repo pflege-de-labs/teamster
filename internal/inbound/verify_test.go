@@ -6,6 +6,7 @@ import (
 	"encoding/base64"
 	"encoding/hex"
 	"errors"
+	"fmt"
 	"net/http"
 	"reflect"
 	"strconv"
@@ -21,6 +22,12 @@ var pinned = time.Unix(1_800_000_000, 0)
 
 func swSign(t *testing.T, key []byte, id string, ts time.Time, body []byte) string {
 	t.Helper()
+	if len(key) == 0 {
+		// The library refuses an empty key, but an attacker can still sign with one.
+		m := hmac.New(sha256.New, nil)
+		fmt.Fprintf(m, "%s.%d.%s", id, ts.Unix(), body)
+		return "v1," + base64.StdEncoding.EncodeToString(m.Sum(nil))
+	}
 	wh, err := standardwebhooks.NewWebhookRaw(key)
 	if err != nil {
 		t.Fatal(err)
