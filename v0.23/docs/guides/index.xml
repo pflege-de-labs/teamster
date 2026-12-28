@@ -435,7 +435,7 @@ guide sets the bot up, links people&amp;rsquo;s chats, and installs the bot for 
 never touches the other
 (&lt;a href="https://github.com/pflege-de-labs/teamster/blob/main/docs/adr/0045-channel-delivery-through-the-bot.md" target="_blank" rel="noopener"&gt;ADR 0045&lt;/a&gt;).&lt;/p&gt;
 &lt;h2 data-hextra-search-id="configure-the-bot"&gt;Configure the bot&lt;span class="hx:absolute hx:-mt-20" id="configure-the-bot"&gt;&lt;/span&gt;
-&lt;a href="#configure-the-bot" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class="hextra-steps hx:ml-4 hx:mb-12 hx:ltr:border-l hx:rtl:border-r hx:border-gray-200 hx:ltr:pl-6 hx:rtl:pr-6 hx:dark:border-neutral-800 [counter-reset:step]"&gt;
+&lt;a href="#configure-the-bot" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class="hextra-steps hx:ml-4 hx:mb-12 hx:ltr:border-l hx:rtl:border-r hx:border-gray-200 hx:ltr:pl-6 hx:rtl:pr-6 hx:dark:border-neutral-800"&gt;&lt;div class="hx:[counter-reset:step]"&gt;
 &lt;h3 data-hextra-search-id="register-the-bot"&gt;Register the bot&lt;span class="hx:absolute hx:-mt-20" id="register-the-bot"&gt;&lt;/span&gt;
 &lt;a href="#register-the-bot" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Create a Bot Framework bot with the Microsoft Teams channel enabled, and set its messaging endpoint
 to &lt;code&gt;https://&amp;lt;external-host&amp;gt;/bot/messages&lt;/code&gt;. An Entra app registration alone is not a bot.
@@ -496,7 +496,7 @@ signature. It uses the Bot Framework metadata document at &lt;code&gt;bot.metada
 &lt;a href="https://github.com/pflege-de-labs/teamster/blob/main/manifest/README.md" target="_blank" rel="noopener"&gt;&lt;code&gt;manifest/&lt;/code&gt;&lt;/a&gt;, replace its
 placeholders, and upload it to Teams admin center. Then a team owner or Teams admin adds the app to
 &lt;strong&gt;every team a route posts to&lt;/strong&gt;. Teamster cannot install the app into a team itself.&lt;/p&gt;
-&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
 &lt;p&gt;Graph finds the app by its bot, so it matches &lt;code&gt;bot.client-id&lt;/code&gt;. The manifest&amp;rsquo;s own &lt;code&gt;id&lt;/code&gt; does not
 matter here.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="check-where-the-app-is-installed"&gt;Check where the app is installed&lt;span class="hx:absolute hx:-mt-20" id="check-where-the-app-is-installed"&gt;&lt;/span&gt;
@@ -552,7 +552,7 @@ you yet, &lt;strong&gt;Set up my chat now&lt;/strong&gt; installs it (&lt;a href
 Behind Keycloak, the user&amp;rsquo;s Entra object id must reach Teamster. See &lt;a href="../keycloak/"&gt;Configure
 Keycloak&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;Otherwise:&lt;/p&gt;
-&lt;div class="hextra-steps hx:ml-4 hx:mb-12 hx:ltr:border-l hx:rtl:border-r hx:border-gray-200 hx:ltr:pl-6 hx:rtl:pr-6 hx:dark:border-neutral-800 [counter-reset:step]"&gt;
+&lt;div class="hextra-steps hx:ml-4 hx:mb-12 hx:ltr:border-l hx:rtl:border-r hx:border-gray-200 hx:ltr:pl-6 hx:rtl:pr-6 hx:dark:border-neutral-800"&gt;&lt;div class="hx:[counter-reset:step]"&gt;
 &lt;h3 data-hextra-search-id="get-a-link-code"&gt;Get a link code&lt;span class="hx:absolute hx:-mt-20" id="get-a-link-code"&gt;&lt;/span&gt;
 &lt;a href="#get-a-link-code" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Sign in to the admin UI with any role, &lt;code&gt;viewer&lt;/code&gt; and up, and open &lt;strong&gt;My notifications&lt;/strong&gt;
 (&lt;code&gt;/admin/notifications&lt;/code&gt;). Ask for a code.&lt;/p&gt;
@@ -580,7 +580,7 @@ or used code gets a reply that does not say which.&lt;/p&gt;
 &lt;h3 data-hextra-search-id="point-a-route-at-the-chat"&gt;Point a route at the chat&lt;span class="hx:absolute hx:-mt-20" id="point-a-route-at-the-chat"&gt;&lt;/span&gt;
 &lt;a href="#point-a-route-at-the-chat" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;In the route&amp;rsquo;s &lt;strong&gt;Delivers to&lt;/strong&gt;, pick the person. An editor can pick only their own chat. An admin
 can pick anyone&amp;rsquo;s. A route delivers to one channel or one person, never both.&lt;/p&gt;
-&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
 &lt;p&gt;Redeeming a code for someone who is already linked moves their alerts to the new chat and tells the
 old chat it was displaced.&lt;/p&gt;
 &lt;p&gt;In a person&amp;rsquo;s chat, a repeated open event edits the message already there, and a close arrives as a
@@ -655,7 +655,7 @@ alert, and a successful send clears the mark.&lt;/p&gt;
 &lt;a href="#install-the-bot-for-everyone" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;With &lt;code&gt;bot.global-install&lt;/code&gt;, Teamster installs the app for every enabled member of the tenant, guests
 excluded. IT can then message anyone without them linking a chat
 (&lt;a href="https://github.com/pflege-de-labs/teamster/blob/main/docs/adr/0059-install-the-teams-app-for-every-member.md" target="_blank" rel="noopener"&gt;ADR 0059&lt;/a&gt;).&lt;/p&gt;
-&lt;div class="hextra-steps hx:ml-4 hx:mb-12 hx:ltr:border-l hx:rtl:border-r hx:border-gray-200 hx:ltr:pl-6 hx:rtl:pr-6 hx:dark:border-neutral-800 [counter-reset:step]"&gt;
+&lt;div class="hextra-steps hx:ml-4 hx:mb-12 hx:ltr:border-l hx:rtl:border-r hx:border-gray-200 hx:ltr:pl-6 hx:rtl:pr-6 hx:dark:border-neutral-800"&gt;&lt;div class="hx:[counter-reset:step]"&gt;
 &lt;h3 data-hextra-search-id="publish-the-app-to-the-organization-catalog"&gt;Publish the app to the organization catalog&lt;span class="hx:absolute hx:-mt-20" id="publish-the-app-to-the-organization-catalog"&gt;&lt;/span&gt;
 &lt;a href="#publish-the-app-to-the-organization-catalog" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Upload the app package in Teams admin center. Only an app in the organization catalog can be
 installed through Graph.&lt;/p&gt;
@@ -687,7 +687,7 @@ refuses to start with neither.&lt;/p&gt;
 &lt;a href="#start-the-first-run" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Open &lt;strong&gt;Administration → People&lt;/strong&gt; (&lt;code&gt;/admin/people&lt;/code&gt;, admins only) and click &lt;strong&gt;Install for all users&lt;/strong&gt;,
 or call
 &lt;code&gt;POST /api/people/install&lt;/code&gt;. &lt;code&gt;GET /api/people/runs/latest&lt;/code&gt; reports progress.&lt;/p&gt;
-&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
 &lt;p&gt;After that:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;A run every &lt;code&gt;bot.reconcile-interval&lt;/code&gt; installs for new members and reinstalls for anyone who
@@ -962,7 +962,7 @@ flows and open alerts stay behind. Everyone signs in again. An alert open during
 second card in Teams, and its close never edits the first. Close what you can first.&lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;div class="hextra-steps hx:ml-4 hx:mb-12 hx:ltr:border-l hx:rtl:border-r hx:border-gray-200 hx:ltr:pl-6 hx:rtl:pr-6 hx:dark:border-neutral-800 [counter-reset:step]"&gt;
+&lt;div class="hextra-steps hx:ml-4 hx:mb-12 hx:ltr:border-l hx:rtl:border-r hx:border-gray-200 hx:ltr:pl-6 hx:rtl:pr-6 hx:dark:border-neutral-800"&gt;&lt;div class="hx:[counter-reset:step]"&gt;
 &lt;h3 data-hextra-search-id="export-the-configuration"&gt;Export the configuration&lt;span class="hx:absolute hx:-mt-20" id="export-the-configuration"&gt;&lt;/span&gt;
 &lt;a href="#export-the-configuration" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;With the old configuration still pointing at SQLite:&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
@@ -1011,7 +1011,7 @@ data-copied-label="Copied!"
 &lt;/div&gt;
 &lt;h3 data-hextra-search-id="start-teamster"&gt;Start Teamster&lt;span class="hx:absolute hx:-mt-20" id="start-teamster"&gt;&lt;/span&gt;
 &lt;a href="#start-teamster" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Start the server against Postgres, and scale it out if you want more replicas.&lt;/p&gt;
-&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
 &lt;p&gt;The bundle and its limits are covered in &lt;a href="../backup-and-migration/"&gt;Back up and move the configuration&lt;/a&gt;.&lt;/p&gt;</description></item><item><title>Back up and move the configuration</title><link>https://pflege-de-labs.github.io/teamster/v0.23/docs/guides/backup-and-migration/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://pflege-de-labs.github.io/teamster/v0.23/docs/guides/backup-and-migration/</guid><description>
 &lt;p&gt;Teamster&amp;rsquo;s configuration moves as one JSON bundle. Use it to back up an installation, keep the
 configuration in a repository, or carry it to another installation or database.&lt;/p&gt;
@@ -1170,7 +1170,7 @@ one card. Teamster updates the card while its alerts fire and closes it when the
 &lt;p&gt;You need a running Teamster and a token that can send to the Alertmanager webhook. See &lt;a href="../webhook-tokens/"&gt;Authenticate
 a webhook sender&lt;/a&gt; to issue one.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="configure-the-receiver"&gt;Configure the receiver&lt;span class="hx:absolute hx:-mt-20" id="configure-the-receiver"&gt;&lt;/span&gt;
-&lt;a href="#configure-the-receiver" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class="hextra-steps hx:ml-4 hx:mb-12 hx:ltr:border-l hx:rtl:border-r hx:border-gray-200 hx:ltr:pl-6 hx:rtl:pr-6 hx:dark:border-neutral-800 [counter-reset:step]"&gt;
+&lt;a href="#configure-the-receiver" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class="hextra-steps hx:ml-4 hx:mb-12 hx:ltr:border-l hx:rtl:border-r hx:border-gray-200 hx:ltr:pl-6 hx:rtl:pr-6 hx:dark:border-neutral-800"&gt;&lt;div class="hx:[counter-reset:step]"&gt;
 &lt;h3 data-hextra-search-id="issue-a-token"&gt;Issue a token&lt;span class="hx:absolute hx:-mt-20" id="issue-a-token"&gt;&lt;/span&gt;
 &lt;a href="#issue-a-token" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Sign in to the admin UI, open &lt;strong&gt;/admin/tokens&lt;/strong&gt; and name the token after the sender (for example
 &lt;code&gt;alertmanager-prod&lt;/code&gt;). Under &lt;strong&gt;May send to&lt;/strong&gt; both webhooks start ticked. Untick &lt;code&gt;/webhook/universal&lt;/code&gt;,
@@ -1269,7 +1269,7 @@ and
 from the repository, or
 &lt;a href="https://github.com/pflege-de-labs/teamster/blob/main/samples/alertmanager-group.json" target="_blank" rel="noopener"&gt;&lt;code&gt;alertmanager-group.json&lt;/code&gt;&lt;/a&gt;
 for a group of two alerts. A &lt;code&gt;200 {&amp;quot;status&amp;quot;:&amp;quot;ok&amp;quot;}&lt;/code&gt; means the notification was delivered.&lt;/p&gt;
-&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
 &lt;h2 data-hextra-search-id="what-teamster-does-with-a-notification"&gt;What Teamster does with a notification&lt;span class="hx:absolute hx:-mt-20" id="what-teamster-does-with-a-notification"&gt;&lt;/span&gt;
 &lt;a href="#what-teamster-does-with-a-notification" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
 &lt;li&gt;A notification is one event, however many alerts Alertmanager grouped into it. Its &lt;code&gt;groupKey&lt;/code&gt;
@@ -1535,7 +1535,7 @@ password-expiry notice or a ticket assigned to someone are typical uses.&lt;/p&g
 &lt;a href="../teams-bot/"&gt;Set up the Teams bot&lt;/a&gt;. With &lt;code&gt;bot.global-install&lt;/code&gt; on, Teamster can install the bot
 for people who do not have it yet.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="address-people"&gt;Address people&lt;span class="hx:absolute hx:-mt-20" id="address-people"&gt;&lt;/span&gt;
-&lt;a href="#address-people" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class="hextra-steps hx:ml-4 hx:mb-12 hx:ltr:border-l hx:rtl:border-r hx:border-gray-200 hx:ltr:pl-6 hx:rtl:pr-6 hx:dark:border-neutral-800 [counter-reset:step]"&gt;
+&lt;a href="#address-people" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class="hextra-steps hx:ml-4 hx:mb-12 hx:ltr:border-l hx:rtl:border-r hx:border-gray-200 hx:ltr:pl-6 hx:rtl:pr-6 hx:dark:border-neutral-800"&gt;&lt;div class="hx:[counter-reset:step]"&gt;
 &lt;h3 data-hextra-search-id="create-a-route-that-addresses-people"&gt;Create a route that addresses people&lt;span class="hx:absolute hx:-mt-20" id="create-a-route-that-addresses-people"&gt;&lt;/span&gt;
 &lt;a href="#create-a-route-that-addresses-people" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;In the admin UI, create or edit a route and set &lt;strong&gt;Delivers to&lt;/strong&gt; to &lt;strong&gt;Any person named in the
 message&lt;/strong&gt;. Give it a label selector for the messages that it takes, for example
@@ -1730,7 +1730,7 @@ address can be.&lt;/p&gt;
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
 &lt;h2 data-hextra-search-id="how-addresses-are-matched"&gt;How addresses are matched&lt;span class="hx:absolute hx:-mt-20" id="how-addresses-are-matched"&gt;&lt;/span&gt;
 &lt;a href="#how-addresses-are-matched" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Each address is one of three forms. Matching ignores case.&lt;/p&gt;
 &lt;table&gt;
@@ -1868,7 +1868,7 @@ them. An office closure or a company-wide notice are typical uses.&lt;/p&gt;
 &lt;p&gt;each once. Without &lt;code&gt;bot.global-install&lt;/code&gt;, that is only the people who linked a chat. Teamster still
 sends to people who blocked the bot. If the send fails, it counts them as unreachable.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="send-a-broadcast"&gt;Send a broadcast&lt;span class="hx:absolute hx:-mt-20" id="send-a-broadcast"&gt;&lt;/span&gt;
-&lt;a href="#send-a-broadcast" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class="hextra-steps hx:ml-4 hx:mb-12 hx:ltr:border-l hx:rtl:border-r hx:border-gray-200 hx:ltr:pl-6 hx:rtl:pr-6 hx:dark:border-neutral-800 [counter-reset:step]"&gt;
+&lt;a href="#send-a-broadcast" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class="hextra-steps hx:ml-4 hx:mb-12 hx:ltr:border-l hx:rtl:border-r hx:border-gray-200 hx:ltr:pl-6 hx:rtl:pr-6 hx:dark:border-neutral-800"&gt;&lt;div class="hx:[counter-reset:step]"&gt;
 &lt;h3 data-hextra-search-id="get-the-level-everyone"&gt;Get the level everyone&lt;span class="hx:absolute hx:-mt-20" id="get-the-level-everyone"&gt;&lt;/span&gt;
 &lt;a href="#get-the-level-everyone" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Broadcasting takes the message level &lt;strong&gt;anyone, and broadcast to everyone&lt;/strong&gt; (&lt;code&gt;everyone&lt;/code&gt; in the API),
 which includes naming anyone. Admins hold it. An admin grants it to others under &lt;strong&gt;Who may message
@@ -1952,7 +1952,7 @@ updates or closes it.&lt;/p&gt;
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
 &lt;h2 data-hextra-search-id="follow-its-progress"&gt;Follow its progress&lt;span class="hx:absolute hx:-mt-20" id="follow-its-progress"&gt;&lt;/span&gt;
 &lt;a href="#follow-its-progress" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Ask the &lt;code&gt;status_url&lt;/code&gt; with a token of the same creator:&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
@@ -1999,7 +1999,7 @@ token is part of the URL.&lt;/p&gt;
 &lt;a href="#issue-a-token" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Anyone who can use a webhook can issue a token for it. Editors and admins can do this for both
 webhooks, and anyone else for the webhooks granted to them. Granting webhook access is covered in
 &lt;a href="../roles/#let-someone-use-the-webhooks"&gt;Manage roles and access&lt;/a&gt;.&lt;/p&gt;
-&lt;div class="hextra-steps hx:ml-4 hx:mb-12 hx:ltr:border-l hx:rtl:border-r hx:border-gray-200 hx:ltr:pl-6 hx:rtl:pr-6 hx:dark:border-neutral-800 [counter-reset:step]"&gt;
+&lt;div class="hextra-steps hx:ml-4 hx:mb-12 hx:ltr:border-l hx:rtl:border-r hx:border-gray-200 hx:ltr:pl-6 hx:rtl:pr-6 hx:dark:border-neutral-800"&gt;&lt;div class="hx:[counter-reset:step]"&gt;
 &lt;h3 data-hextra-search-id="create-it"&gt;Create it&lt;span class="hx:absolute hx:-mt-20" id="create-it"&gt;&lt;/span&gt;
 &lt;a href="#create-it" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Open &lt;strong&gt;Access → Access tokens&lt;/strong&gt; (&lt;strong&gt;/admin/tokens&lt;/strong&gt;). Name the token after the sender, for example
 &lt;code&gt;alertmanager-prod&lt;/code&gt;, and tick the webhooks it can send to. Tick only the one the sender uses.&lt;/p&gt;
@@ -2009,7 +2009,7 @@ cannot show it again. Put it in the sender&amp;rsquo;s secret store.&lt;/p&gt;
 &lt;h3 data-hextra-search-id="configure-the-sender"&gt;Configure the sender&lt;span class="hx:absolute hx:-mt-20" id="configure-the-sender"&gt;&lt;/span&gt;
 &lt;a href="#configure-the-sender" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;See &lt;a href="../alertmanager/"&gt;Send alerts from Alertmanager&lt;/a&gt; or
 &lt;a href="../universal-webhook/"&gt;Send events with the universal webhook&lt;/a&gt;.&lt;/p&gt;
-&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
 &lt;p&gt;MCP tokens for AI assistants are a separate kind, minted on the same page. See &lt;a href="../mcp/"&gt;Connect an AI
 assistant over MCP&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;You see and revoke the tokens you created. Webhook admins and admins see and revoke everyone&amp;rsquo;s. The
@@ -2230,7 +2230,7 @@ accepts the payloads that webhook accepts, so moving a sender means changing one
 &lt;p&gt;The endpoint is &lt;code&gt;POST /teamsv2/{team}/{channel}/{token}&lt;/code&gt;. There is no header: the URL is the
 credential, as it was before.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="move-the-sender"&gt;Move the sender&lt;span class="hx:absolute hx:-mt-20" id="move-the-sender"&gt;&lt;/span&gt;
-&lt;a href="#move-the-sender" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class="hextra-steps hx:ml-4 hx:mb-12 hx:ltr:border-l hx:rtl:border-r hx:border-gray-200 hx:ltr:pl-6 hx:rtl:pr-6 hx:dark:border-neutral-800 [counter-reset:step]"&gt;
+&lt;a href="#move-the-sender" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class="hextra-steps hx:ml-4 hx:mb-12 hx:ltr:border-l hx:rtl:border-r hx:border-gray-200 hx:ltr:pl-6 hx:rtl:pr-6 hx:dark:border-neutral-800"&gt;&lt;div class="hx:[counter-reset:step]"&gt;
 &lt;h3 data-hextra-search-id="create-the-destination"&gt;Create the destination&lt;span class="hx:absolute hx:-mt-20" id="create-the-destination"&gt;&lt;/span&gt;
 &lt;a href="#create-the-destination" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;The channel the sender posts into must exist as a destination in Teamster. Create it under
 &lt;strong&gt;Configuration → Destinations&lt;/strong&gt; with &lt;strong&gt;New destination&lt;/strong&gt; if it does not.&lt;/p&gt;
@@ -2265,7 +2265,7 @@ data-copied-label="Copied!"
 &lt;/div&gt;
 &lt;p&gt;A &lt;code&gt;200&lt;/code&gt; means the message was delivered. The body is the universal webhook&amp;rsquo;s report, such as
 &lt;code&gt;{&amp;quot;status&amp;quot;:&amp;quot;ok&amp;quot;}&lt;/code&gt;.&lt;/p&gt;
-&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
 &lt;p&gt;If the URL is lost or leaks, press &lt;strong&gt;New token&lt;/strong&gt; on the endpoint&amp;rsquo;s page. It replaces the token, and
 the old URL stops working at once. The page shows the new URL once, as it did on creation.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="change-share-or-delete-an-endpoint"&gt;Change, share or delete an endpoint&lt;span class="hx:absolute hx:-mt-20" id="change-share-or-delete-an-endpoint"&gt;&lt;/span&gt;
@@ -2389,7 +2389,7 @@ content out differently. Two presets do this:&lt;/p&gt;
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;div class="hextra-steps hx:ml-4 hx:mb-12 hx:ltr:border-l hx:rtl:border-r hx:border-gray-200 hx:ltr:pl-6 hx:rtl:pr-6 hx:dark:border-neutral-800 [counter-reset:step]"&gt;
+&lt;div class="hextra-steps hx:ml-4 hx:mb-12 hx:ltr:border-l hx:rtl:border-r hx:border-gray-200 hx:ltr:pl-6 hx:rtl:pr-6 hx:dark:border-neutral-800"&gt;&lt;div class="hx:[counter-reset:step]"&gt;
 &lt;h3 data-hextra-search-id="create-the-template"&gt;Create the template&lt;span class="hx:absolute hx:-mt-20" id="create-the-template"&gt;&lt;/span&gt;
 &lt;a href="#create-the-template" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Press &lt;strong&gt;New template&lt;/strong&gt; under &lt;strong&gt;Configuration → Templates&lt;/strong&gt; and pick one of the presets under &lt;strong&gt;Start
 from a preset&lt;/strong&gt;. Check it in the preview against &lt;strong&gt;Teams V2 webhook card with long facts&lt;/strong&gt;.&lt;/p&gt;
@@ -2397,14 +2397,14 @@ from a preset&lt;/strong&gt;. Check it in the preview against &lt;strong&gt;Team
 &lt;a href="#use-it" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Choose the template in the endpoint&amp;rsquo;s form. Or choose it as the Teams V2 template under &lt;strong&gt;Default
 template per webhook&lt;/strong&gt;. That fixes every endpoint without a template of its own. See &lt;a href="../templates/#set-the-default-template-per-webhook"&gt;Write
 templates&lt;/a&gt;.&lt;/p&gt;
-&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
 &lt;p&gt;The presets are never stored on their own: a new installation&amp;rsquo;s Teams V2 default still passes the
 card through. Only the card&amp;rsquo;s texts, facts and &lt;code&gt;Action.OpenUrl&lt;/code&gt; links survive. See
 &lt;a href="../../reference/template-data/#cardparts"&gt;&lt;code&gt;cardParts&lt;/code&gt;&lt;/a&gt;.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="send-the-messages-to-more-channels"&gt;Send the messages to more channels&lt;span class="hx:absolute hx:-mt-20" id="send-the-messages-to-more-channels"&gt;&lt;/span&gt;
 &lt;a href="#send-the-messages-to-more-channels" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Every endpoint has a route that sends its messages to the endpoint&amp;rsquo;s own destination. Add routes
 that select the same messages to deliver them somewhere else as well.&lt;/p&gt;
-&lt;div class="hextra-steps hx:ml-4 hx:mb-12 hx:ltr:border-l hx:rtl:border-r hx:border-gray-200 hx:ltr:pl-6 hx:rtl:pr-6 hx:dark:border-neutral-800 [counter-reset:step]"&gt;
+&lt;div class="hextra-steps hx:ml-4 hx:mb-12 hx:ltr:border-l hx:rtl:border-r hx:border-gray-200 hx:ltr:pl-6 hx:rtl:pr-6 hx:dark:border-neutral-800"&gt;&lt;div class="hx:[counter-reset:step]"&gt;
 &lt;h3 data-hextra-search-id="find-the-endpoints-route"&gt;Find the endpoint&amp;rsquo;s route&lt;span class="hx:absolute hx:-mt-20" id="find-the-endpoints-route"&gt;&lt;/span&gt;
 &lt;a href="#find-the-endpoints-route" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Open &lt;strong&gt;Configuration → Routes&lt;/strong&gt;. The route named &lt;code&gt;webhook &amp;lt;team&amp;gt;/&amp;lt;channel&amp;gt;&lt;/code&gt; is marked
 &lt;strong&gt;Managed by webhook &lt;code&gt;&amp;lt;team&amp;gt;/&amp;lt;channel&amp;gt;&lt;/code&gt;&lt;/strong&gt;. Its selector is &lt;code&gt;teamster_source=teamsv2&lt;/code&gt;,
@@ -2417,7 +2417,7 @@ the message.&lt;/p&gt;
 &lt;p&gt;To add a condition, make the route a child of the endpoint&amp;rsquo;s route and add a label of its own to the
 selector. To receive everything that the endpoint&amp;rsquo;s route receives, leave the selector empty. A
 child delivers as well as its parent. It cannot be greedy.&lt;/p&gt;
-&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
 &lt;div class="hx:overflow-x-auto hx:mt-6 hx:flex hx:rounded-lg hx:border hx:py-2 hx:ltr:pr-4 hx:rtl:pl-4 hx:contrast-more:border-current hx:contrast-more:dark:border-current hx:border-blue-200 hx:bg-blue-100 hx:text-blue-900 hx:dark:border-blue-200/30 hx:dark:bg-blue-900/30 hx:dark:text-blue-200"&gt;
 &lt;div class="hx:ltr:pl-3 hx:ltr:pr-2 hx:rtl:pr-3 hx:rtl:pl-2"&gt;&lt;svg height=1.2em class="hx:inline-block hx:align-middle" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/&gt;&lt;/svg&gt;&lt;/div&gt;
 &lt;div class="hx:w-full hx:min-w-0 hx:leading-7"&gt;
@@ -2478,7 +2478,7 @@ template. Open one to see its page with a summary, its source, &lt;strong&gt;Use
 defaults that use it) and the rendered preview. Every field a template can read is listed in
 &lt;a href="../../reference/template-data/"&gt;Template data&lt;/a&gt;.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="write-a-template"&gt;Write a template&lt;span class="hx:absolute hx:-mt-20" id="write-a-template"&gt;&lt;/span&gt;
-&lt;a href="#write-a-template" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class="hextra-steps hx:ml-4 hx:mb-12 hx:ltr:border-l hx:rtl:border-r hx:border-gray-200 hx:ltr:pl-6 hx:rtl:pr-6 hx:dark:border-neutral-800 [counter-reset:step]"&gt;
+&lt;a href="#write-a-template" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class="hextra-steps hx:ml-4 hx:mb-12 hx:ltr:border-l hx:rtl:border-r hx:border-gray-200 hx:ltr:pl-6 hx:rtl:pr-6 hx:dark:border-neutral-800"&gt;&lt;div class="hx:[counter-reset:step]"&gt;
 &lt;h3 data-hextra-search-id="start-from-a-preset"&gt;Start from a preset&lt;span class="hx:absolute hx:-mt-20" id="start-from-a-preset"&gt;&lt;/span&gt;
 &lt;a href="#start-from-a-preset" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Press &lt;strong&gt;New template&lt;/strong&gt; and pick one under &lt;strong&gt;Start from a preset&lt;/strong&gt;. It fills the name, title, text,
 card and webhooks in one go, which is quicker than starting empty.&lt;/p&gt;
@@ -2565,7 +2565,7 @@ The last sample is a one-off message to one recipient with the attributes &lt;co
 &lt;h3 data-hextra-search-id="attach-it"&gt;Attach it&lt;span class="hx:absolute hx:-mt-20" id="attach-it"&gt;&lt;/span&gt;
 &lt;a href="#attach-it" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Pick the template on a route, the global default route, or a Teams V2 endpoint. See
 &lt;a href="../../concepts/routing/"&gt;How routing works&lt;/a&gt;.&lt;/p&gt;
-&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
 &lt;h2 data-hextra-search-id="read-webhook-specific-fields-safely"&gt;Read webhook-specific fields safely&lt;span class="hx:absolute hx:-mt-20" id="read-webhook-specific-fields-safely"&gt;&lt;/span&gt;
 &lt;a href="#read-webhook-specific-fields-safely" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Fields only one webhook knows live in its extension: &lt;code&gt;.Event.Alertmanager&lt;/code&gt; or &lt;code&gt;.Event.Universal&lt;/code&gt;.
 The extension is nil for every other webhook, and reaching into a nil one fails to render.&lt;/p&gt;
@@ -2863,7 +2863,7 @@ data-copied-label="Copied!"
 configured after you add a provider, because they are the way in when the provider is unreachable or
 the claim is wrong. A user cannot disable the local login.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="add-an-oidc-provider"&gt;Add an OIDC provider&lt;span class="hx:absolute hx:-mt-20" id="add-an-oidc-provider"&gt;&lt;/span&gt;
-&lt;a href="#add-an-oidc-provider" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class="hextra-steps hx:ml-4 hx:mb-12 hx:ltr:border-l hx:rtl:border-r hx:border-gray-200 hx:ltr:pl-6 hx:rtl:pr-6 hx:dark:border-neutral-800 [counter-reset:step]"&gt;
+&lt;a href="#add-an-oidc-provider" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class="hextra-steps hx:ml-4 hx:mb-12 hx:ltr:border-l hx:rtl:border-r hx:border-gray-200 hx:ltr:pl-6 hx:rtl:pr-6 hx:dark:border-neutral-800"&gt;&lt;div class="hx:[counter-reset:step]"&gt;
 &lt;h3 data-hextra-search-id="register-a-client"&gt;Register a client&lt;span class="hx:absolute hx:-mt-20" id="register-a-client"&gt;&lt;/span&gt;
 &lt;a href="#register-a-client" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Register Teamster with the provider. A public client using PKCE needs no secret. Register the
 redirect URI exactly: &lt;code&gt;https://&amp;lt;teamster-host&amp;gt;/admin/auth/callback&lt;/code&gt;. For Keycloak, follow
@@ -2969,7 +2969,7 @@ sent. It shows every role, the granted scopes, the groups and the token each was
 in, with the local login or the provider. It remembers the page for 10 minutes and only for a page
 on the Teamster host. Otherwise you land on &lt;strong&gt;/admin&lt;/strong&gt;. The redirect URI at the provider stays
 &lt;code&gt;/admin/auth/callback&lt;/code&gt;, so you register nothing new.&lt;/p&gt;
-&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
 &lt;p&gt;A role is decided at sign-in and travels with the session. A change at the provider applies the
 next time that person signs in, or when the session expires after &lt;code&gt;auth.session-ttl&lt;/code&gt;.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;/admin/logout&lt;/strong&gt; ends the Teamster session only. The provider&amp;rsquo;s session survives, so signing back
@@ -3035,7 +3035,7 @@ role from a Keycloak role. Optionally, they can pick from their own Teams and ch
 for posting cards and are unrelated. The Teamster side is described in
 &lt;a href="../signing-in/"&gt;Configure sign-in to the admin UI&lt;/a&gt;.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="create-the-client-and-roles"&gt;Create the client and roles&lt;span class="hx:absolute hx:-mt-20" id="create-the-client-and-roles"&gt;&lt;/span&gt;
-&lt;a href="#create-the-client-and-roles" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class="hextra-steps hx:ml-4 hx:mb-12 hx:ltr:border-l hx:rtl:border-r hx:border-gray-200 hx:ltr:pl-6 hx:rtl:pr-6 hx:dark:border-neutral-800 [counter-reset:step]"&gt;
+&lt;a href="#create-the-client-and-roles" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class="hextra-steps hx:ml-4 hx:mb-12 hx:ltr:border-l hx:rtl:border-r hx:border-gray-200 hx:ltr:pl-6 hx:rtl:pr-6 hx:dark:border-neutral-800"&gt;&lt;div class="hx:[counter-reset:step]"&gt;
 &lt;h3 data-hextra-search-id="create-the-client"&gt;Create the client&lt;span class="hx:absolute hx:-mt-20" id="create-the-client"&gt;&lt;/span&gt;
 &lt;a href="#create-the-client" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;In the realm that holds your operators, create a client:&lt;/p&gt;
 &lt;table&gt;
@@ -3124,7 +3124,7 @@ common way to lock everyone out, and the local login is then the only way back i
 &lt;a href="#sign-in-and-check" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Sign in at &lt;strong&gt;/admin&lt;/strong&gt;. &lt;strong&gt;User info&lt;/strong&gt;, in the menu under your name, lists every role the token
 carried. Keycloak&amp;rsquo;s own realm roles, such as &lt;code&gt;offline_access&lt;/code&gt; and &lt;code&gt;default-roles-&amp;lt;realm&amp;gt;&lt;/code&gt;, appear
 there too. No policy mentions them, so they grant nothing.&lt;/p&gt;
-&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
 &lt;p&gt;No mapper changes are needed. Keycloak&amp;rsquo;s built-in role mappers put the roles in the access token.
 Teamster reads the claim from the ID token first, then from userinfo, then from the access token.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="put-the-roles-in-the-id-token-instead"&gt;Put the roles in the ID token instead&lt;span class="hx:absolute hx:-mt-20" id="put-the-roles-in-the-id-token-instead"&gt;&lt;/span&gt;
@@ -3162,7 +3162,7 @@ the login against Entra.&lt;/p&gt;
 &lt;p&gt;Two logins are involved, and each asks for its own scopes. Teamster asks Keycloak for
 &lt;code&gt;auth.oidc-scopes&lt;/code&gt;. Do not change that setting. Keycloak asks Entra for the scopes on the identity
 provider link, and that is where the Graph scopes go.&lt;/p&gt;
-&lt;div class="hextra-steps hx:ml-4 hx:mb-12 hx:ltr:border-l hx:rtl:border-r hx:border-gray-200 hx:ltr:pl-6 hx:rtl:pr-6 hx:dark:border-neutral-800 [counter-reset:step]"&gt;
+&lt;div class="hextra-steps hx:ml-4 hx:mb-12 hx:ltr:border-l hx:rtl:border-r hx:border-gray-200 hx:ltr:pl-6 hx:rtl:pr-6 hx:dark:border-neutral-800"&gt;&lt;div class="hx:[counter-reset:step]"&gt;
 &lt;h3 data-hextra-search-id="configure-the-entra-link-in-keycloak"&gt;Configure the Entra link in Keycloak&lt;span class="hx:absolute hx:-mt-20" id="configure-the-entra-link-in-keycloak"&gt;&lt;/span&gt;
 &lt;a href="#configure-the-entra-link-in-keycloak" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;On &lt;strong&gt;Identity providers →&lt;/strong&gt; your Entra link &lt;strong&gt;→ Settings&lt;/strong&gt;:&lt;/p&gt;
 &lt;table&gt;
@@ -3238,7 +3238,7 @@ data-copied-label="Copied!"
 &lt;h3 data-hextra-search-id="sign-in-again"&gt;Sign in again&lt;span class="hx:absolute hx:-mt-20" id="sign-in-again"&gt;&lt;/span&gt;
 &lt;a href="#sign-in-again" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Each admin signs out of Teamster and back in. A token stored before the change lacks the scopes or
 the role.&lt;/p&gt;
-&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
 &lt;p&gt;To check a user, open &lt;strong&gt;Clients → &lt;code&gt;teamster&lt;/code&gt; → Client scopes → Evaluate&lt;/strong&gt;, pick the user and look at
 the generated access token. It must carry
 &lt;code&gt;&amp;quot;resource_access&amp;quot;: {&amp;quot;broker&amp;quot;: {&amp;quot;roles&amp;quot;: [&amp;quot;read-token&amp;quot;]}}&lt;/code&gt;.&lt;/p&gt;
@@ -3928,7 +3928,7 @@ data-copied-label="Copied!"
 &lt;p&gt;&lt;code&gt;GET /api/sharing?type=Template&amp;amp;id=&amp;lt;id&amp;gt;&lt;/code&gt; lists a record&amp;rsquo;s permissions, and
 &lt;code&gt;DELETE /api/sharing/&amp;lt;id&amp;gt;&lt;/code&gt; revokes one.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="share-several-records-at-once"&gt;Share several records at once&lt;span class="hx:absolute hx:-mt-20" id="share-several-records-at-once"&gt;&lt;/span&gt;
-&lt;a href="#share-several-records-at-once" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class="hextra-steps hx:ml-4 hx:mb-12 hx:ltr:border-l hx:rtl:border-r hx:border-gray-200 hx:ltr:pl-6 hx:rtl:pr-6 hx:dark:border-neutral-800 [counter-reset:step]"&gt;
+&lt;a href="#share-several-records-at-once" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class="hextra-steps hx:ml-4 hx:mb-12 hx:ltr:border-l hx:rtl:border-r hx:border-gray-200 hx:ltr:pl-6 hx:rtl:pr-6 hx:dark:border-neutral-800"&gt;&lt;div class="hx:[counter-reset:step]"&gt;
 &lt;h3 data-hextra-search-id="pick-a-kind-of-resource"&gt;Pick a kind of resource&lt;span class="hx:absolute hx:-mt-20" id="pick-a-kind-of-resource"&gt;&lt;/span&gt;
 &lt;a href="#pick-a-kind-of-resource" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Open &lt;strong&gt;Access overview&lt;/strong&gt; (&lt;strong&gt;/admin/access&lt;/strong&gt;), choose a &lt;strong&gt;Kind of resource&lt;/strong&gt; (Templates,
 Destinations, Routes, Webhook endpoints or Groups) and press &lt;strong&gt;Show&lt;/strong&gt;. Only records you can &lt;code&gt;share&lt;/code&gt;
@@ -3939,7 +3939,7 @@ panel below the form, where you change or revoke single grants. &lt;strong&gt;Ed
 &lt;h3 data-hextra-search-id="choose-who-and-what"&gt;Choose who and what&lt;span class="hx:absolute hx:-mt-20" id="choose-who-and-what"&gt;&lt;/span&gt;
 &lt;a href="#choose-who-and-what" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Choose the principal under &lt;strong&gt;Give to&lt;/strong&gt;, or under &lt;strong&gt;Someone not listed&lt;/strong&gt;, tick what they &lt;strong&gt;May&lt;/strong&gt; do
 and press &lt;strong&gt;Grant on selected&lt;/strong&gt;.&lt;/p&gt;
-&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
 &lt;p&gt;Saving replaces what that principal holds on each ticked record, all or nothing. If you cannot grant
 it on one record, Teamster saves nothing and the error names that record as the list shows it. As on
 a single record, a group must exist. Teamster accepts a user or provider group that has not signed
@@ -3965,7 +3965,7 @@ data-copied-label="Copied!"
 &lt;/div&gt;
 &lt;p&gt;&lt;code&gt;DELETE&lt;/code&gt; on the same path enables the user again. &lt;code&gt;GET /api/users?q=&amp;lt;text&amp;gt;&lt;/code&gt; searches the list.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="limit-a-role-to-some-teams-and-channels"&gt;Limit a role to some Teams and channels&lt;span class="hx:absolute hx:-mt-20" id="limit-a-role-to-some-teams-and-channels"&gt;&lt;/span&gt;
-&lt;a href="#limit-a-role-to-some-teams-and-channels" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class="hextra-steps hx:ml-4 hx:mb-12 hx:ltr:border-l hx:rtl:border-r hx:border-gray-200 hx:ltr:pl-6 hx:rtl:pr-6 hx:dark:border-neutral-800 [counter-reset:step]"&gt;
+&lt;a href="#limit-a-role-to-some-teams-and-channels" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class="hextra-steps hx:ml-4 hx:mb-12 hx:ltr:border-l hx:rtl:border-r hx:border-gray-200 hx:ltr:pl-6 hx:rtl:pr-6 hx:dark:border-neutral-800"&gt;&lt;div class="hx:[counter-reset:step]"&gt;
 &lt;h3 data-hextra-search-id="open-permissions"&gt;Open Channel scopes&lt;span class="hx:absolute hx:-mt-20" id="open-permissions"&gt;&lt;/span&gt;
 &lt;a href="#open-permissions" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Open &lt;strong&gt;Access → Channel scopes&lt;/strong&gt; (&lt;strong&gt;/admin/permissions&lt;/strong&gt;) as an admin and pick a role.&lt;/p&gt;
 &lt;h3 data-hextra-search-id="tick-what-it-may-reach"&gt;Tick what it may reach&lt;span class="hx:absolute hx:-mt-20" id="tick-what-it-may-reach"&gt;&lt;/span&gt;
@@ -3973,7 +3973,7 @@ data-copied-label="Copied!"
 later. Ticking channels individually grants only those.&lt;/p&gt;
 &lt;h3 data-hextra-search-id="save"&gt;Save&lt;span class="hx:absolute hx:-mt-20" id="save"&gt;&lt;/span&gt;
 &lt;a href="#save" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Saving replaces what the role had, in one transaction.&lt;/p&gt;
-&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
 &lt;div class="hx:overflow-x-auto hx:mt-6 hx:flex hx:rounded-lg hx:border hx:py-2 hx:ltr:pr-4 hx:rtl:pl-4 hx:contrast-more:border-current hx:contrast-more:dark:border-current hx:border-blue-200 hx:bg-blue-100 hx:text-blue-900 hx:dark:border-blue-200/30 hx:dark:bg-blue-900/30 hx:dark:text-blue-200"&gt;
 &lt;div class="hx:ltr:pl-3 hx:ltr:pr-2 hx:rtl:pr-3 hx:rtl:pl-2"&gt;&lt;svg height=1.2em class="hx:inline-block hx:align-middle" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/&gt;&lt;/svg&gt;&lt;/div&gt;
 &lt;div class="hx:w-full hx:min-w-0 hx:leading-7"&gt;
@@ -4117,7 +4117,7 @@ data-copied-label="Copied!"
 &lt;/div&gt;
 &lt;p&gt;Each event is one JSON line. On Kubernetes, &lt;code&gt;-&lt;/code&gt; hands the events to your log pipeline.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="publish-events-to-nats-jetstream"&gt;Publish events to NATS JetStream&lt;span class="hx:absolute hx:-mt-20" id="publish-events-to-nats-jetstream"&gt;&lt;/span&gt;
-&lt;a href="#publish-events-to-nats-jetstream" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class="hextra-steps hx:ml-4 hx:mb-12 hx:ltr:border-l hx:rtl:border-r hx:border-gray-200 hx:ltr:pl-6 hx:rtl:pr-6 hx:dark:border-neutral-800 [counter-reset:step]"&gt;
+&lt;a href="#publish-events-to-nats-jetstream" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class="hextra-steps hx:ml-4 hx:mb-12 hx:ltr:border-l hx:rtl:border-r hx:border-gray-200 hx:ltr:pl-6 hx:rtl:pr-6 hx:dark:border-neutral-800"&gt;&lt;div class="hx:[counter-reset:step]"&gt;
 &lt;h3 data-hextra-search-id="set-the-server"&gt;Set the server&lt;span class="hx:absolute hx:-mt-20" id="set-the-server"&gt;&lt;/span&gt;
 &lt;a href="#set-the-server" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-yaml" data-lang="yaml"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nt"&gt;audit&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt;
@@ -4149,7 +4149,7 @@ example &lt;a href="#declare-the-stream-with-nack"&gt;with NACK&lt;/a&gt;. The s
 &lt;code&gt;teamster.audit.Route.route.delete&lt;/code&gt;. Subscribe to &lt;code&gt;teamster.audit.&amp;gt;&lt;/code&gt; for everything, or to
 &lt;code&gt;teamster.audit.*.route.&amp;gt;&lt;/code&gt; for route changes. The event id is the &lt;code&gt;Nats-Msg-Id&lt;/code&gt;, so the stream drops
 a retried duplicate.&lt;/p&gt;
-&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
 &lt;p&gt;A NATS server that is down does not stop Teamster. Events wait in a queue of &lt;code&gt;audit.queue-size&lt;/code&gt;
 (default &lt;code&gt;1024&lt;/code&gt;) per sink, and are dropped and counted when it is full. &lt;code&gt;audit.nats.timeout&lt;/code&gt;
 (default &lt;code&gt;5s&lt;/code&gt;) bounds connecting and creating the stream.&lt;/p&gt;
@@ -4595,7 +4595,7 @@ both. You need &lt;code&gt;cosign&lt;/code&gt; installed, and Docker with &lt;co
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;h2 data-hextra-search-id="verify-an-image"&gt;Verify an image&lt;span class="hx:absolute hx:-mt-20" id="verify-an-image"&gt;&lt;/span&gt;
-&lt;a href="#verify-an-image" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class="hextra-steps hx:ml-4 hx:mb-12 hx:ltr:border-l hx:rtl:border-r hx:border-gray-200 hx:ltr:pl-6 hx:rtl:pr-6 hx:dark:border-neutral-800 [counter-reset:step]"&gt;
+&lt;a href="#verify-an-image" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class="hextra-steps hx:ml-4 hx:mb-12 hx:ltr:border-l hx:rtl:border-r hx:border-gray-200 hx:ltr:pl-6 hx:rtl:pr-6 hx:dark:border-neutral-800"&gt;&lt;div class="hx:[counter-reset:step]"&gt;
 &lt;h3 data-hextra-search-id="check-the-signature"&gt;Check the signature&lt;span class="hx:absolute hx:-mt-20" id="check-the-signature"&gt;&lt;/span&gt;
 &lt;a href="#check-the-signature" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;cosign verify &lt;span class="se"&gt;\
@@ -4634,7 +4634,7 @@ data-copied-label="Copied!"
 &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
 &lt;h2 data-hextra-search-id="verify-a-binary"&gt;Verify a binary&lt;span class="hx:absolute hx:-mt-20" id="verify-a-binary"&gt;&lt;/span&gt;
 &lt;a href="#verify-a-binary" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Each release on &lt;a href="https://github.com/pflege-de-labs/teamster/releases" target="_blank" rel="noopener"&gt;GitHub&lt;/a&gt; has these files:&lt;/p&gt;
 &lt;ul&gt;
@@ -4643,7 +4643,7 @@ data-copied-label="Copied!"
 &lt;li&gt;A &lt;code&gt;checksums.txt&lt;/code&gt; covering all of them.&lt;/li&gt;
 &lt;li&gt;Its signature bundle &lt;code&gt;checksums.txt.bundle&lt;/code&gt;.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;div class="hextra-steps hx:ml-4 hx:mb-12 hx:ltr:border-l hx:rtl:border-r hx:border-gray-200 hx:ltr:pl-6 hx:rtl:pr-6 hx:dark:border-neutral-800 [counter-reset:step]"&gt;
+&lt;div class="hextra-steps hx:ml-4 hx:mb-12 hx:ltr:border-l hx:rtl:border-r hx:border-gray-200 hx:ltr:pl-6 hx:rtl:pr-6 hx:dark:border-neutral-800"&gt;&lt;div class="hx:[counter-reset:step]"&gt;
 &lt;h3 data-hextra-search-id="download"&gt;Download&lt;span class="hx:absolute hx:-mt-20" id="download"&gt;&lt;/span&gt;
 &lt;a href="#download" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Download the binary you want, for example &lt;code&gt;teamster-linux-amd64&lt;/code&gt;, with &lt;code&gt;checksums.txt&lt;/code&gt; and
 &lt;code&gt;checksums.txt.bundle&lt;/code&gt;, into one directory.&lt;/p&gt;
@@ -4682,7 +4682,7 @@ data-copied-label="Copied!"
 &lt;/div&gt;
 &lt;p&gt;&lt;code&gt;--ignore-missing&lt;/code&gt; skips the assets you did not download. On macOS without GNU coreutils, use
 &lt;code&gt;shasum -a 256 --ignore-missing -c checksums.txt&lt;/code&gt;.&lt;/p&gt;
-&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
 &lt;p&gt;The binary reports its version with &lt;code&gt;teamster --version&lt;/code&gt;. See &lt;a href="../../reference/cli/"&gt;CLI&lt;/a&gt;.&lt;/p&gt;</description></item><item><title>Connect an AI assistant over MCP</title><link>https://pflege-de-labs.github.io/teamster/v0.23/docs/guides/mcp/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://pflege-de-labs.github.io/teamster/v0.23/docs/guides/mcp/</guid><description>
 &lt;p&gt;Let an AI assistant such as Claude Code read your templates, destinations and routes through
 Teamster&amp;rsquo;s MCP endpoint. Optionally, it can also change them. It acts as the person who gave it a
@@ -4711,7 +4711,7 @@ write even if a client calls one, whatever the token or its user allows.&lt;/p&g
 &lt;h2 data-hextra-search-id="mint-a-token"&gt;Mint a token&lt;span class="hx:absolute hx:-mt-20" id="mint-a-token"&gt;&lt;/span&gt;
 &lt;a href="#mint-a-token" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Every signed-in user, a viewer included, can mint an MCP token. It is separate from the
 &lt;a href="../webhook-tokens/"&gt;webhook tokens&lt;/a&gt; on the same page.&lt;/p&gt;
-&lt;div class="hextra-steps hx:ml-4 hx:mb-12 hx:ltr:border-l hx:rtl:border-r hx:border-gray-200 hx:ltr:pl-6 hx:rtl:pr-6 hx:dark:border-neutral-800 [counter-reset:step]"&gt;
+&lt;div class="hextra-steps hx:ml-4 hx:mb-12 hx:ltr:border-l hx:rtl:border-r hx:border-gray-200 hx:ltr:pl-6 hx:rtl:pr-6 hx:dark:border-neutral-800"&gt;&lt;div class="hx:[counter-reset:step]"&gt;
 &lt;h3 data-hextra-search-id="create-it"&gt;Create it&lt;span class="hx:absolute hx:-mt-20" id="create-it"&gt;&lt;/span&gt;
 &lt;a href="#create-it" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Open &lt;strong&gt;Access → Access tokens&lt;/strong&gt; (&lt;strong&gt;/admin/tokens&lt;/strong&gt;) and find &lt;strong&gt;MCP access tokens&lt;/strong&gt;. Name the token
 after the client, for example &lt;code&gt;claude-code-laptop&lt;/code&gt;. Names are unique per user. Choose the
@@ -4719,7 +4719,7 @@ after the client, for example &lt;code&gt;claude-code-laptop&lt;/code&gt;. Names
 &lt;h3 data-hextra-search-id="copy-it"&gt;Copy it&lt;span class="hx:absolute hx:-mt-20" id="copy-it"&gt;&lt;/span&gt;
 &lt;a href="#copy-it" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Teamster shows the token once. It starts with &lt;code&gt;tmcp_&lt;/code&gt;. Teamster stores only a digest, so it cannot
 show the token again. Put it in the client&amp;rsquo;s secret store.&lt;/p&gt;
-&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
 &lt;p&gt;You see and revoke the tokens you minted, with &lt;strong&gt;Revoke&lt;/strong&gt;. Webhook admins and admins see and revoke
 everyone&amp;rsquo;s. A revoked token is refused from its next request.&lt;/p&gt;
 &lt;p&gt;Minting and revoking are recorded in the &lt;a href="../audit-trail/"&gt;audit trail&lt;/a&gt;.&lt;/p&gt;
