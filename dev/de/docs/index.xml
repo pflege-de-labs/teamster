@@ -8330,6 +8330,11 @@ erreichen kann.&lt;/li&gt;
 wer angemeldet ist und mit welcher Teamster-Rolle. &lt;strong&gt;Benutzerinfo&lt;/strong&gt; im Menü unter dem Namen zeigt
 alles, was der Anbieter gesendet hat. Es zeigt jede Rolle, die gewährten Scopes, die Gruppen und das
 Token, in dem jede Angabe gefunden wurde.&lt;/p&gt;
+&lt;p&gt;Wenn Sie abgemeldet einen Link zu einer Seite der Verwaltung öffnen, bringt Teamster Sie nach der
+Anmeldung auf diese Seite, bei der lokalen Anmeldung wie beim Anbieter. Teamster merkt sich die
+Seite 10 Minuten lang und nur, wenn sie auf dem Teamster-Host liegt. Sonst landen Sie auf
+&lt;strong&gt;/admin&lt;/strong&gt;. Die Redirect-URI beim Anbieter bleibt &lt;code&gt;/admin/auth/callback&lt;/code&gt;, Sie müssen also nichts
+neu registrieren.&lt;/p&gt;
 &lt;/div&gt;
 &lt;p&gt;Die Rolle wird bei der Anmeldung festgelegt und reist mit der Sitzung. Eine Änderung beim Anbieter
 gilt, sobald sich die Person das nächste Mal anmeldet oder die Sitzung nach &lt;code&gt;auth.session-ttl&lt;/code&gt;
