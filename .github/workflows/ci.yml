@@ -14,7 +14,7 @@ jobs:
   # need Postgres and NATS, which a called workflow cannot start, so they run in `test` below and
   # the shared job only compiles them.
   checks:
-    uses: pflege-de-labs/github-workflows/.github/workflows/go-checks.yml@2cf5d3bd6cabe68176ae9a62b29177b3aa365ca2 # v1.2.0
+    uses: pflege-de-labs/github-workflows/.github/workflows/go-checks.yml@cdedb3bad158c080e98a22fab96b099280b758b5 # v2.0.0
     with:
       go-version: stable
       test-command: go test -run '^$' ./...
@@ -105,7 +105,7 @@ jobs:
       - run: make test-js
 
   chart:
-    uses: pflege-de-labs/github-workflows/.github/workflows/helm-lint.yml@2cf5d3bd6cabe68176ae9a62b29177b3aa365ca2 # v1.2.0
+    uses: pflege-de-labs/github-workflows/.github/workflows/helm-lint.yml@cdedb3bad158c080e98a22fab96b099280b758b5 # v2.0.0
     with:
       chart: charts/teamster
       # Both deployment shapes render; then assert what comes out and that every unsupported combination is refused.
@@ -115,7 +115,7 @@ jobs:
   # merge, and keeps it out of the main image.
   build:
     needs: checks
-    uses: pflege-de-labs/github-workflows/.github/workflows/image-build.yml@2cf5d3bd6cabe68176ae9a62b29177b3aa365ca2 # v1.2.0
+    uses: pflege-de-labs/github-workflows/.github/workflows/image-build.yml@cdedb3bad158c080e98a22fab96b099280b758b5 # v2.0.0
     permissions:
       contents: read
       packages: write
@@ -140,7 +140,7 @@ jobs:
   secobserve:
     needs: build
     if: github.event_name != 'pull_request'
-    uses: pflege-de-labs/github-workflows/.github/workflows/secobserve-image.yml@2cf5d3bd6cabe68176ae9a62b29177b3aa365ca2 # v1.2.0
+    uses: pflege-de-labs/github-workflows/.github/workflows/secobserve-image.yml@cdedb3bad158c080e98a22fab96b099280b758b5 # v2.0.0
     permissions:
       contents: read
       packages: read
