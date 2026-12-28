@@ -20,7 +20,7 @@ postet jede Karte. Siehe &lt;a href="../../guides/teams-bot/"&gt;Den Teams-Bot e
 schlägt mit einem &lt;code&gt;502&lt;/code&gt; fehl, der meldet, dass der Bot nicht konfiguriert ist.&lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;div class="hextra-steps hx:ml-4 hx:mb-12 hx:ltr:border-l hx:rtl:border-r hx:border-gray-200 hx:ltr:pl-6 hx:rtl:pr-6 hx:dark:border-neutral-800 [counter-reset:step]"&gt;
+&lt;div class="hextra-steps hx:ml-4 hx:mb-12 hx:ltr:border-l hx:rtl:border-r hx:border-gray-200 hx:ltr:pl-6 hx:rtl:pr-6 hx:dark:border-neutral-800"&gt;&lt;div class="hx:[counter-reset:step]"&gt;
 &lt;h3 data-hextra-search-id="write-a-configuration-file"&gt;Eine Konfigurationsdatei schreiben&lt;span class="hx:absolute hx:-mt-20" id="write-a-configuration-file"&gt;&lt;/span&gt;
 &lt;a href="#write-a-configuration-file" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Legen Sie in einem leeren Verzeichnis die Datei &lt;code&gt;config.yaml&lt;/code&gt; an:&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
@@ -212,7 +212,7 @@ data-copied-label="Kopiert!"
 &lt;/div&gt;
 &lt;p&gt;Die vorhandene Karte wechselt in den aufgelösten Zustand. Teamster postet keine zweite Karte, weil
 es sich merkt, welche Karte zu dem Key gehört.&lt;/p&gt;
-&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
 &lt;h2 data-hextra-search-id="next-steps"&gt;Nächste Schritte&lt;span class="hx:absolute hx:-mt-20" id="next-steps"&gt;&lt;/span&gt;
 &lt;a href="#next-steps" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
 &lt;li&gt;Prometheus anbinden: &lt;a href="../../guides/alertmanager/"&gt;Alarme aus Alertmanager senden&lt;/a&gt;.&lt;/li&gt;
@@ -343,7 +343,7 @@ standardmäßig verwendet.&lt;/p&gt;
 &lt;a href="#before-you-start" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Sie benötigen die Graph- und Bot-Registrierungen aus dem
 &lt;a href="https://pflege-de-labs.github.io/teamster/pr-preview/pr-445/de/docs/getting-started/quick-start/"&gt;Schnellstart&lt;/a&gt;, Helm 3 und einen Namespace für die
 Installation.&lt;/p&gt;
-&lt;div class="hextra-steps hx:ml-4 hx:mb-12 hx:ltr:border-l hx:rtl:border-r hx:border-gray-200 hx:ltr:pl-6 hx:rtl:pr-6 hx:dark:border-neutral-800 [counter-reset:step]"&gt;
+&lt;div class="hextra-steps hx:ml-4 hx:mb-12 hx:ltr:border-l hx:rtl:border-r hx:border-gray-200 hx:ltr:pl-6 hx:rtl:pr-6 hx:dark:border-neutral-800"&gt;&lt;div class="hx:[counter-reset:step]"&gt;
 &lt;h3 data-hextra-search-id="install-the-chart"&gt;Das Chart installieren&lt;span class="hx:absolute hx:-mt-20" id="install-the-chart"&gt;&lt;/span&gt;
 &lt;a href="#install-the-chart" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;helm install teamster oci://ghcr.io/pflege-de-labs/charts/teamster &lt;span class="se"&gt;\
@@ -392,7 +392,7 @@ data-copied-label="Kopiert!"
 &lt;p&gt;Öffnen Sie &lt;a href="http://localhost:8080/admin" target="_blank" rel="noopener"&gt;http://localhost:8080/admin&lt;/a&gt; und melden Sie sich als &lt;code&gt;admin&lt;/code&gt; mit dem gesetzten Passwort
 an. Fahren Sie dann mit den Schritten für Ziel, Route und Token aus dem
 &lt;a href="https://pflege-de-labs.github.io/teamster/pr-preview/pr-445/de/docs/getting-started/quick-start/" target="_blank" rel="noopener"&gt;Schnellstart&lt;/a&gt; fort.&lt;/p&gt;
-&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
 &lt;h2 data-hextra-search-id="what-the-chart-deploys"&gt;Was das Chart bereitstellt&lt;span class="hx:absolute hx:-mt-20" id="what-the-chart-deploys"&gt;&lt;/span&gt;
 &lt;a href="#what-the-chart-deploys" class="subheading-anchor" aria-label="Permalink für diesen Abschnitt"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;Ein StatefulSet mit einem Replikat&lt;/strong&gt; als Standard. Der Zustand liegt in einer SQLite-Datei auf
