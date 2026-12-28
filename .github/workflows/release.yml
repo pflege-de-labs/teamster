@@ -11,14 +11,14 @@ permissions:
 jobs:
   # A release is cut from main. A tag elsewhere would publish code that never went through a pull request.
   guard:
-    uses: pflege-de-labs/github-workflows/.github/workflows/release-guard.yml@2cf5d3bd6cabe68176ae9a62b29177b3aa365ca2 # v1.2.0
+    uses: pflege-de-labs/github-workflows/.github/workflows/release-guard.yml@cdedb3bad158c080e98a22fab96b099280b758b5 # v2.0.0
 
   # The release rebuilds its artifacts, so the tagged commit is gated here rather than relying on
   # the CI run of whatever was pushed to main. The build compiles the committed templ, sqlc and
   # Tailwind output, so a tag must not ship output its sources no longer produce.
   verify:
     needs: guard
-    uses: pflege-de-labs/github-workflows/.github/workflows/go-checks.yml@2cf5d3bd6cabe68176ae9a62b29177b3aa365ca2 # v1.2.0
+    uses: pflege-de-labs/github-workflows/.github/workflows/go-checks.yml@cdedb3bad158c080e98a22fab96b099280b758b5 # v2.0.0
     with:
       go-version: stable
       test-command: go test -run '^$' ./...
@@ -61,7 +61,7 @@ jobs:
 
   image:
     needs: [verify, test]
-    uses: pflege-de-labs/github-workflows/.github/workflows/image-release.yml@2cf5d3bd6cabe68176ae9a62b29177b3aa365ca2 # v1.2.0
+    uses: pflege-de-labs/github-workflows/.github/workflows/image-release.yml@cdedb3bad158c080e98a22fab96b099280b758b5 # v2.0.0
     permissions:
       contents: read
       packages: write
@@ -74,7 +74,7 @@ jobs:
   # release it shipped in. It reports and never fails the release.
   secobserve:
     needs: image
-    uses: pflege-de-labs/github-workflows/.github/workflows/secobserve-image.yml@2cf5d3bd6cabe68176ae9a62b29177b3aa365ca2 # v1.2.0
+    uses: pflege-de-labs/github-workflows/.github/workflows/secobserve-image.yml@cdedb3bad158c080e98a22fab96b099280b758b5 # v2.0.0
     permissions:
       contents: read
       packages: read
@@ -123,7 +123,7 @@ jobs:
 
   binaries:
     needs: [verify, test]
-    uses: pflege-de-labs/github-workflows/.github/workflows/go-binaries.yml@2cf5d3bd6cabe68176ae9a62b29177b3aa365ca2 # v1.2.0
+    uses: pflege-de-labs/github-workflows/.github/workflows/go-binaries.yml@cdedb3bad158c080e98a22fab96b099280b758b5 # v2.0.0
     permissions:
       contents: write
       id-token: write
