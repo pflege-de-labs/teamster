@@ -29,11 +29,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0 # enableGitInfo reads each page's last commit
-      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
         if: github.event.action != 'closed'
         with:
           go-version-file: go.mod
-      - uses: peaceiris/actions-hugo@2752ce1d29631191ea3f27c23495fa06139a5b78 # v3.2.1
+      - uses: peaceiris/actions-hugo@d1c81a15d4e6dca7086a17b9c2565cb70fd576bf # v3.3.0
         if: github.event.action != 'closed'
         with:
           hugo-version: ${{ env.HUGO_VERSION }}
@@ -43,7 +43,7 @@ jobs:
           HUGO_PARAMS_DOCVERSION: pr-${{ github.event.number }}
           HUGO_PARAMS_DOCSROOT: ${{ env.DOCS_ROOT }}
         run: hugo --gc --minify --buildDrafts --baseURL "$SITE${DOCS_ROOT}pr-preview/pr-${{ github.event.number }}/"
-      - uses: rossjrw/pr-preview-action@ffa7509e91a3ec8dfc2e5536c4d5c1acdf7a6de9 # v1.8.1
+      - uses: rossjrw/pr-preview-action@873417d2df72380da1f3978378fb58560bcde976 # v1.8.2
         with:
           source-dir: public
           preview-branch: gh-pages
