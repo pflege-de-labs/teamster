@@ -9,7 +9,7 @@
   "baseBranchPatterns": [
     "main",
     "pages",
-    "/^pages-v/"
+    "pages-v0.23"
   ],
   "pre-commit": {
     "enabled": true

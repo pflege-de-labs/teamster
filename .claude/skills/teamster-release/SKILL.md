@@ -31,7 +31,7 @@ git log --oneline "$(git describe --tags --abbrev=0 --match 'v*')"..origin/main
 
 ## The release pull request
 
-Create a worktree from `origin/main`, with a branch `docs/release-X.Y.Z`. Change these four files
+Create a worktree from `origin/main`, with a branch `docs/release-X.Y.Z`. Change these files
 and nothing else:
 
 1. `CHANGELOG.md`
@@ -49,6 +49,9 @@ and nothing else:
    - Change the link list as in step 1, but with `teamster-C.D.E` tags.
 3. `charts/teamster/Chart.yaml`: `version: C.D.E` and `appVersion: "X.Y.Z"`.
 4. `plugins/teamster/.claude-plugin/plugin.json`: `"version": "X.Y.Z"`.
+5. `renovate.json`, only for a new minor: set the `pages-vX.Y` entry in `baseBranchPatterns` to the
+   new minor. Renovate updates only the newest docs branch, and a test compares it with the
+   changelog.
 
 If the release adds a `TEAMSTER_*` credential, add it to the key list in the comment above
 `credentials:` in `charts/teamster/values.yaml`.

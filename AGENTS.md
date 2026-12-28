@@ -88,7 +88,8 @@ An accepted migration is never edited. It has already run somewhere.
   re-runs lint and tests on the tagged commit, rebuilds the image and binaries, attaches SBOMs
   and signs everything with cosign. Before tagging, move the changelog's `Unreleased` entries
   under a heading for the new version and set `version` in
-  `plugins/teamster/.claude-plugin/plugin.json` to it; chart releases (`teamster-X.Y.Z`) do the
+  `plugins/teamster/.claude-plugin/plugin.json` to it. For a new minor, also move the `pages-vX.Y`
+  entry of `baseBranchPatterns` in `renovate.json`; chart releases (`teamster-X.Y.Z`) do the
   same in the chart changelog.
 * Before tagging a release, check that every `Unreleased` changelog entry is covered by a merged
   docs pull request on `pages`. The documentation of a minor is frozen from `pages` when the

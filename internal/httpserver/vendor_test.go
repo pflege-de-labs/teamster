@@ -9,6 +9,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"strings"
 	"testing"
 )
@@ -225,7 +226,8 @@ func TestTheManifestRecordsEnoughToRefetch(t *testing.T) {
 }
 
 type renovateConfig struct {
-	CustomManagers []renovateCustomManager `json:"customManagers"`
+	BaseBranchPatterns []string                `json:"baseBranchPatterns"`
+	CustomManagers     []renovateCustomManager `json:"customManagers"`
 }
 
 type renovateCustomManager struct {
@@ -379,5 +381,33 @@ func TestTheImportMapResolvesEveryModuleImport(t *testing.T) {
 				t.Errorf("%s imports %q, which the import map does not resolve", module, imported[1])
 			}
 		}
+	}
+}
+
+// Renovate cannot select the newest docs branch, so a minor release has to move it by hand.
+func TestRenovateCoversOnlyTheNewestDocsBranch(t *testing.T) {
+	t.Parallel()
+
+	changelog, err := os.ReadFile("../../CHANGELOG.md")
+	if err != nil {
+		t.Fatalf("read CHANGELOG.md: %v", err)
+	}
+	newest := regexp.MustCompile(`(?m)^## \[(\d+\.\d+)\.\d+\]`).FindSubmatch(changelog)
+	if newest == nil {
+		t.Fatal("CHANGELOG.md has no released version")
+	}
+
+	renovateRaw, err := os.ReadFile("../../renovate.json")
+	if err != nil {
+		t.Fatalf("read renovate.json: %v", err)
+	}
+	var cfg renovateConfig
+	if err := json.Unmarshal(renovateRaw, &cfg); err != nil {
+		t.Fatalf("unmarshal renovate.json: %v", err)
+	}
+
+	want := []string{"main", "pages", "pages-v" + string(newest[1])}
+	if !slices.Equal(cfg.BaseBranchPatterns, want) {
+		t.Errorf("renovate.json baseBranchPatterns = %q, want %q", cfg.BaseBranchPatterns, want)
 	}
 }
