@@ -3,7 +3,7 @@ export GOWORK := off
 
 COVERAGE_MIN ?= 75
 TAILWIND_VERSION ?= v4.3.5
-SQLC_VERSION ?= v1.31.1
+SQLC_VERSION ?= v1.32.0
 POSTGRES_IMAGE ?= postgres:18-alpine
 POSTGRES_DSN ?= postgres://teamster:teamster@127.0.0.1:15432/teamster?sslmode=disable
 NATS_IMAGE ?= nats:2-alpine
