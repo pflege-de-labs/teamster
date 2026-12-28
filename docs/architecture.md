@@ -236,6 +236,9 @@ the chat came from. `sendToChat` and `sendToChatOnce` claim, send and edit again
 never ask who it belongs to. The target of a linked recipient is keyed by the recipient id
 (`recipientChat`). `closeEvent` finds the target of a row again with `chatForKey`.
 
+A close walks the rows that the open left, not the routes of today. When no route delivers to a chat
+or a channel any more, `unroutedClose` closes the message with the default template of the source.
+
 The diagram above shows `State` in `{open, closed}`. Only these values put a message through the
 claim protocol. An empty `State` takes a third, untracked path. Teamster renders the message and
 resolves the destination or recipient. Then it makes one channel post or `bot.SendMessage`, without

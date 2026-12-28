@@ -539,12 +539,7 @@ func (s *Server) closeChannelCards(ctx context.Context, ev models.Event, plan []
 			continue
 		}
 
-		delivery, err := s.channelDeliveryFor(ctx, card, plan)
-		if err != nil {
-			failures = append(failures, err)
-			continue
-		}
-
+		delivery := s.channelDeliveryFor(ctx, card, plan)
 		rendered, err := s.renderMessage(ctx, ev, delivery)
 		if err != nil {
 			failures = append(failures, err)
@@ -595,12 +590,7 @@ func (s *Server) closeChatMessages(ctx context.Context, ev models.Event, plan []
 			continue
 		}
 
-		delivery, err := recipientDeliveryFor(card.RecipientID, plan)
-		if err != nil {
-			failures = append(failures, err)
-			continue
-		}
-
+		delivery := recipientDeliveryFor(card.RecipientID, plan)
 		target, err := s.chatForKey(ctx, card.RecipientID)
 		if err != nil {
 			if errors.Is(err, store.ErrNotFound) {
@@ -677,7 +667,7 @@ func (s *Server) closeChatMessages(ctx context.Context, ev models.Event, plan []
 // person has deliveries of both, and handing a channel card the recipient one
 // would render it against a template chosen for a chat -- picked, at that, by
 // nothing better than position in the slice.
-func (s *Server) channelDeliveryFor(ctx context.Context, card models.ActiveEvent, plan []routing.Delivery) (routing.Delivery, error) {
+func (s *Server) channelDeliveryFor(ctx context.Context, card models.ActiveEvent, plan []routing.Delivery) routing.Delivery {
 	channels := deliveriesOfKind(plan, routing.DeliveryChannel)
 	for _, delivery := range channels {
 		destination, err := s.store.GetDestination(ctx, delivery.DestinationID)
@@ -685,39 +675,46 @@ func (s *Server) channelDeliveryFor(ctx context.Context, card models.ActiveEvent
 			continue
 		}
 		if destination.TeamID == card.TeamID && destination.ChannelID == card.ChannelID {
-			return delivery, nil
+			return delivery
 		}
 	}
 	if len(channels) == 0 {
-		return routing.Delivery{}, fmt.Errorf("no route renders the card in channel %s", card.ChannelID)
+		return unroutedClose(routing.DeliveryChannel)
 	}
-	return channels[0], nil
+	return channels[0]
 }
 
 // recipientDeliveryFor is the same for a chat message, and needs no store
 // lookup: a delivery names the recipient the row is keyed by directly.
-func recipientDeliveryFor(recipientID string, plan []routing.Delivery) (routing.Delivery, error) {
+func recipientDeliveryFor(recipientID string, plan []routing.Delivery) routing.Delivery {
 	// A person's row is closed by the addressed route that opened it, or the
 	// first one the plan still has.
 	if oid, ok := strings.CutPrefix(recipientID, personKeyPrefix); ok {
 		addressed := deliveriesOfKind(plan, routing.DeliveryAddressed)
-		if len(addressed) == 0 {
-			return routing.Delivery{}, fmt.Errorf("no route renders the message to %s", oid)
+		delivery := unroutedClose(routing.DeliveryAddressed)
+		if len(addressed) > 0 {
+			delivery = addressed[0]
 		}
-		delivery := addressed[0]
 		delivery.PersonID = oid
-		return delivery, nil
+		return delivery
 	}
 	recipients := deliveriesOfKind(plan, routing.DeliveryRecipient)
 	for _, delivery := range recipients {
 		if delivery.RecipientID == recipientID {
-			return delivery, nil
+			return delivery
 		}
 	}
 	if len(recipients) == 0 {
-		return routing.Delivery{}, fmt.Errorf("no route renders the message to recipient %s", recipientID)
+		return unroutedClose(routing.DeliveryRecipient)
 	}
-	return recipients[0], nil
+	return recipients[0]
+}
+
+// unroutedClose closes a message whose kind the plan no longer has. It names
+// no template, so the source's default renders it. Failing instead would have
+// the sender retry for good, since no retry brings the route back.
+func unroutedClose(kind routing.DeliveryKind) routing.Delivery {
+	return routing.Delivery{Kind: kind, RouteName: "(no route)"}
 }
 
 func deliveriesOfKind(plan []routing.Delivery, kind routing.DeliveryKind) []routing.Delivery {
