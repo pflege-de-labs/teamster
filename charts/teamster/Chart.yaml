@@ -13,5 +13,5 @@ keywords:
   - webhook
 # The chart is versioned independently of the application; appVersion tracks the
 # teamster release whose image the defaults point at.
-version: 0.22.1
-appVersion: "0.23.1"
+version: 0.22.2
+appVersion: "0.23.2"

@@ -8,6 +8,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.22.2] — 2026-12-29
+
+App version 0.23.2: closing an event no longer fails with `502` when its routes stopped delivering to
+a chat or a channel while the event was open. See the [service changelog](../../CHANGELOG.md).
+
 ### Fixed
 
 * `httpRoute.external` matches `/webhook/universal` as a prefix, so universal endpoints at
@@ -264,7 +269,8 @@ an Ingress or HTTPRoute, configuration and credentials from values, `extraObject
 an optional startupProbe, and `helm test`
 ([ADR 0016](../../docs/adr/0016-helm-chart.md)).
 
-[Unreleased]: https://github.com/pflege-de-labs/teamster/compare/teamster-0.22.1...HEAD
+[Unreleased]: https://github.com/pflege-de-labs/teamster/compare/teamster-0.22.2...HEAD
+[0.22.2]: https://github.com/pflege-de-labs/teamster/compare/teamster-0.22.1...teamster-0.22.2
 [0.22.1]: https://github.com/pflege-de-labs/teamster/compare/teamster-0.22.0...teamster-0.22.1
 [0.22.0]: https://github.com/pflege-de-labs/teamster/compare/teamster-0.21.0...teamster-0.22.0
 [0.21.0]: https://github.com/pflege-de-labs/teamster/compare/teamster-0.20.1...teamster-0.21.0
